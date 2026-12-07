@@ -25,8 +25,12 @@ describe("marketplace split and FX conversion", () => {
   });
 
   it("rounds commission half-up and gives the remainder to the seller", () => {
-    const r = computeMarketplaceSplit([{ sellerId: "s", grossCents: 1001, commissionBps: 1250 }]);
-    expect(r.sellers[0]).toMatchObject({ commissionCents: 125, netCents: 876 });
+    const r1 = computeMarketplaceSplit([{ sellerId: "s", grossCents: 1001, commissionBps: 1250 }]);
+    expect(r1.sellers[0]).toMatchObject({ commissionCents: 125, netCents: 876 });
+
+    // Exact .5 boundary: 1004 * 1250 / 10000 = 125.5 -> rounds half-up to 126
+    const r2 = computeMarketplaceSplit([{ sellerId: "s", grossCents: 1004, commissionBps: 1250 }]);
+    expect(r2.sellers[0]).toMatchObject({ commissionCents: 126, netCents: 878 });
   });
 
   it("merges lines of the same seller and rejects conflicting commissions", () => {
@@ -57,13 +61,24 @@ describe("marketplace split and FX conversion", () => {
     expect(() =>
       computeMarketplaceSplit([{ sellerId: "s", grossCents: 100, commissionBps: -1 }]),
     ).toThrow(InvalidAmountError);
+    expect(() =>
+      computeMarketplaceSplit([{ sellerId: "s", grossCents: 100, commissionBps: 12.5 }]),
+    ).toThrow(InvalidAmountError);
+    expect(() =>
+      computeMarketplaceSplit([{ sellerId: "   ", grossCents: 100, commissionBps: 1200 }]),
+    ).toThrow(InvalidAmountError);
     expect(() => computeMarketplaceSplit([])).toThrow(InvalidAmountError);
   });
 
   it("converts 10000 USD cents at 0.92 to 9200 EUR cents", () => {
     expect(convertToSettlementCents(10000, 920_000)).toBe(9200);
     expect(convertToSettlementCents(999, 1_170_000)).toBe(1169);
+    // Exact .5 boundary: 5 * 500_000 / 1_000_000 = 2.5 -> 3
+    expect(convertToSettlementCents(5, 500_000)).toBe(3);
     expect(() => convertToSettlementCents(10000, 0)).toThrow(InvalidAmountError);
+    expect(() => convertToSettlementCents(10000, -100)).toThrow(InvalidAmountError);
+    expect(() => convertToSettlementCents(10000, 1.5)).toThrow(InvalidAmountError);
     expect(() => convertToSettlementCents(10.5, 920_000)).toThrow(InvalidAmountError);
   });
 });
+

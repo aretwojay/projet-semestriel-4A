@@ -25,14 +25,14 @@ export class InvalidAmountError extends Error {
 }
 
 function assertPositiveInteger(value: number, label: string): void {
-  if (!Number.isInteger(value) || value <= 0) {
-    throw new InvalidAmountError(`${label} must be a positive integer`);
+  if (!Number.isSafeInteger(value) || value <= 0) {
+    throw new InvalidAmountError(`${label} must be a positive safe integer`);
   }
 }
 
 function assertCommissionBps(bps: number): void {
-  if (!Number.isInteger(bps) || bps < 0 || bps > 5000) {
-    throw new InvalidAmountError("commissionBps must be an integer between 0 and 5000");
+  if (!Number.isSafeInteger(bps) || bps < 0 || bps > 5000) {
+    throw new InvalidAmountError("commissionBps must be a safe integer between 0 and 5000");
   }
 }
 
@@ -49,6 +49,9 @@ export function computeMarketplaceSplit(lines: readonly SellerLine[]): Marketpla
   const grouped = new Map<string, { grossCents: number; commissionBps: number }>();
 
   for (const line of lines) {
+    if (line.sellerId.trim().length === 0) {
+      throw new InvalidAmountError("sellerId must be a non-empty string");
+    }
     assertPositiveInteger(line.grossCents, `grossCents for ${line.sellerId}`);
     assertCommissionBps(line.commissionBps);
 
@@ -102,3 +105,4 @@ export function convertToSettlementCents(amountCents: number, rateMicros: number
   assertPositiveInteger(rateMicros, "rateMicros");
   return Math.round((amountCents * rateMicros) / 1_000_000);
 }
+

@@ -11,6 +11,11 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/domain/**"],
+      thresholds: {
+        lines: 80,
+        branches: 80,
+        functions: 80,
+      },
     },
   },
 });

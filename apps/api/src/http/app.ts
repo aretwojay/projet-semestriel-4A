@@ -5,6 +5,7 @@ import { pinoHttp } from "pino-http";
 import type { AppConfig } from "../config.js";
 import { correlationMiddleware } from "./correlation.js";
 import { notFoundHandler, problemMiddleware } from "./problem.js";
+import { refundRouter } from "./refunds.js";
 
 export interface AppDeps {
   config: AppConfig;
@@ -30,6 +31,8 @@ export function buildApp(deps: AppDeps): express.Express {
   app.get("/health", (_req, res) => {
     res.json({ status: "ok" });
   });
+
+  app.use("/v1/transactions", refundRouter(deps.pool));
 
   app.use(notFoundHandler);
   app.use(problemMiddleware);

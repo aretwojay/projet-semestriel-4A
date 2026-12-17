@@ -1,0 +1,12 @@
+seller_id,merchant_id,seller_name,category,registered_at,monthly_sales_avg,seller_profile,seller_is_fraud,seller_fraud_scenario
+V01,M01,TechAtelier,refurbished_phones,2025-03-12,900,honest,0,none
+V02,M01,AudioPlus,audio,2025-06-02,700,honest,0,none
+V03,M01,GamerCorner,gaming_accessories,2025-09-15,600,honest,0,none
+V04,M01,MaisonConnectee,smart_home,2026-01-10,350,honest,0,none
+V05,M01,FlashDeals Tech,clearance,2026-02-03,400,honest_spiky,0,none
+V06,M01,EcranPrime,screens_consoles,2026-05-20,300,fraud,1,fake_seller
+V07,M01,PixelTroc,components,2026-04-08,150,fraud,1,phantom_sales
+T01,M02,ScenLive,concerts,2025-04-20,1200,honest,0,none
+T02,M02,FestiPass,festivals,2025-08-11,900,honest,0,none
+T03,M02,SportTicket75,sports,2025-11-03,500,honest,0,none
+T04,M02,BilletsExpress,high_demand_tickets,2026-07-01,300,fraud,1,collusion

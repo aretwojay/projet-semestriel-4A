@@ -1,0 +1,3 @@
+merchant_id,merchant_name,sector,avg_basket,commission_rate,chargeback_fee,lost_customer_value
+M01,VoltMarket,electronic,180.00,0.080,15.00,25.00
+M02,TicketNest,ticketing,70.00,0.100,15.00,20.00

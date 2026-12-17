@@ -1,0 +1,37 @@
+fichier,colonne,type,description,exemple
+transactions,transaction_id,entier,"Identifiant unique, séquentiel à partir de 100001 dans l'ordre de event_time.",100001
+transactions,merchant_id,texte,Marchand de la transaction (config/merchants.csv).,M01
+transactions,seller_id,texte,"Vendeur de la marketplace (config/sellers.csv), toujours rattaché à merchant_id.",V01
+transactions,customer_id,texte,Client acheteur (table customers).,C00272
+transactions,event_time,horodatage (seconde),"Date et heure de l'achat. Jamais avant customers.created_at, ni avant sellers.registered_at.",2026-01-01 02:55:41
+transactions,amount,décimal (2 chiffres),"Montant en EUR. Transactions légitimes : loi log-normale autour du panier moyen du marchand, bornée de 9 EUR au plafond du marchand. Les fraudes peuvent sortir de cette plage (card_testing : 0,50 à 5 EUR).",117.02
+transactions,currency,texte,Devise. Toujours EUR.,EUR
+transactions,card_hash,texte (24 hex),"Carte bancaire pseudonymisée : HMAC-SHA256 tronqué, clé PSEUDO_KEY. Aucune donnée en clair.",961e66126abb24870e5c83e5
+transactions,card_country,code pays ISO 3166-1 alpha-2,Pays d'émission de la carte (pays du client).,FR
+transactions,ip_hash,texte (24 hex),"Adresse IP pseudonymisée (HMAC-SHA256 tronqué, clé PSEUDO_KEY).",ec3b702375807237eea5ef78
+transactions,ip_country,code pays ISO 3166-1 alpha-2,"Pays de l'adresse IP. Hors Europe (US, BR, TR) pour stolen_card et account_takeover.",FR
+transactions,device_hash,texte (24 hex),"Appareil pseudonymisé (HMAC-SHA256 tronqué, clé PSEUDO_KEY).",a32b6ddbda3b2211de447bfc
+transactions,email_hash,texte (24 hex),"E-mail du client pseudonymisé (HMAC-SHA256 tronqué, clé PSEUDO_KEY).",125999d9fa3b01cb64d137ba
+transactions,shipping_country,code pays ISO 3166-1 alpha-2,Pays de livraison.,FR
+transactions,shipping_address_hash,texte (24 hex),"Adresse de livraison pseudonymisée (HMAC-SHA256 tronqué, clé PSEUDO_KEY).",6b255c604ae0610fb6dddda4
+transactions,is_fraud,entier (0 ou 1),"Étiquette de fraude : 1 = frauduleuse. Environ 0,5 % des lignes avec --fraud-rate 0.005.",0
+transactions,fraud_scenario,texte,"Scénario de fraude : none si is_fraud = 0, sinon fake_seller, phantom_sales, collusion, card_testing, stolen_card, account_takeover ou friendly_fraud.",none
+transactions,label_available_at,horodatage (seconde),"Date à laquelle l'étiquette est connue : event_time + 90 jours pour une transaction légitime, + 7 à 90 jours selon le scénario pour une fraude. À utiliser pour éviter la fuite d'information à l'entraînement.",2026-04-01 02:55:41
+customers,customer_id,texte,Identifiant client (C suivi de 5 chiffres).,C00001
+customers,created_at,horodatage (seconde),Date de création du compte. Toujours antérieure à tous les achats du client.,2024-08-16 13:25:04
+merchants (config),merchant_id,texte,Identifiant du marchand. Renommé depuis merchand_id (raw_samples/merchand_table.csv).,M01
+merchants (config),merchant_name,texte,Nom du marchand. Renommé depuis merchand_name.,VoltMarket
+merchants (config),sector,texte,Secteur d'activité. Descriptif : non lu par le générateur.,electronic
+merchants (config),avg_basket,décimal,Panier moyen des transactions légitimes en EUR. Lu par le générateur.,180.00
+merchants (config),commission_rate,décimal,Taux de commission du marchand. Non lu par le générateur.,0.080
+merchants (config),chargeback_fee,décimal,Frais par rétrofacturation en EUR. Non lu par le générateur.,15.00
+merchants (config),lost_customer_value,décimal,Valeur estimée d'un client perdu en EUR. Non lu par le générateur.,25.00
+sellers (config),seller_id,texte,Identifiant du vendeur.,V01
+sellers (config),merchant_id,texte,Marchand auquel le vendeur est rattaché.,M01
+sellers (config),seller_name,texte,Nom du vendeur. Descriptif.,TechAtelier
+sellers (config),category,texte,Catégorie de produits. Descriptif.,refurbished_phones
+sellers (config),registered_at,date (AAAA-MM-JJ),Date d'inscription du vendeur : aucune vente avant cette date.,2025-03-12
+sellers (config),monthly_sales_avg,entier,Ventes mensuelles moyennes. Sert de poids pour répartir les ventes entre vendeurs.,900
+sellers (config),seller_profile,texte,"Profil : honest, honest_spiky ou fraud. Descriptif : le pic de ventes de V05 est codé en dur dans le générateur.",honest
+sellers (config),seller_is_fraud,entier (0 ou 1),"1 = vendeur frauduleux : quelques semaines de ventes normales après son inscription, puis les ventes de son scénario de fraude.",0
+sellers (config),seller_fraud_scenario,texte,"none, fake_seller, phantom_sales ou collusion. Un seul vendeur par scénario.",none

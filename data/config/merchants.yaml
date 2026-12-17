@@ -1,0 +1,93 @@
+# Jeux de marchands du générateur, choisis avec --set rose | contrat.
+#
+# Paramètres par marchand (utilisés par src/generator) :
+#   avg_basket   panier moyen visé des transactions légitimes (EUR)
+#   dispersion   écart-type du log du montant (loi log-normale)
+#   daily_volume transactions par jour visées pour la version finale
+#                (~500 000 / an pour le jeu complet) ; le volume demandé (--n)
+#                est réparti entre marchands et jours au prorata
+#   seasonality  12 coefficients mensuels, janvier -> décembre (1.0 = mois moyen)
+#   countries    répartition des pays des clients (carte, IP, livraison)
+#
+# Vendeurs : monthly_sales_avg sert de poids de répartition des ventes, et un
+# vendeur ne vend qu'après registered_at. seller_fraud_scenario rattache un
+# vendeur à un scénario de fraude vendeur (fake_seller, phantom_sales, collusion).
+# Les autres champs (commission_rate, category...) sont descriptifs.
+
+rose:
+  # Reprend raw_samples/merchand_table.csv et raw_samples/seller_table.csv.
+  period: {start: "2026-01-01", end: "2026-12-31"}
+  merchants:
+    - merchant_id: M01
+      merchant_name: VoltMarket
+      sector: electronic
+      avg_basket: 180.0
+      dispersion: 0.8
+      daily_volume: 850
+      seasonality: [1.2, 0.7, 0.9, 1.0, 1.0, 1.1, 0.9, 0.8, 0.7, 0.8, 1.5, 1.4]
+      countries: {FR: 0.70, BE: 0.13, DE: 0.10, GB: 0.05, ES: 0.02}
+      commission_rate: 0.080
+      chargeback_fee: 15.00
+      lost_customer_value: 25.00
+      sellers:
+        - {seller_id: V01, seller_name: TechAtelier, category: refurbished_phones, registered_at: "2025-03-12", monthly_sales_avg: 900, seller_profile: honest, seller_is_fraud: 0, seller_fraud_scenario: none}
+        - {seller_id: V02, seller_name: AudioPlus, category: audio, registered_at: "2025-06-02", monthly_sales_avg: 700, seller_profile: honest, seller_is_fraud: 0, seller_fraud_scenario: none}
+        - {seller_id: V03, seller_name: GameCorner, category: gaming_accessories, registered_at: "2025-09-15", monthly_sales_avg: 600, seller_profile: honest, seller_is_fraud: 0, seller_fraud_scenario: none}
+        - {seller_id: V04, seller_name: MaisonConnectee, category: smart_home, registered_at: "2026-01-10", monthly_sales_avg: 350, seller_profile: honest, seller_is_fraud: 0, seller_fraud_scenario: none}
+        - {seller_id: V05, seller_name: FlashDealsTech, category: clearance, registered_at: "2026-02-03", monthly_sales_avg: 400, seller_profile: honest_spiky, seller_is_fraud: 0, seller_fraud_scenario: none}
+        - {seller_id: V06, seller_name: EcranPrime, category: screens_consoles, registered_at: "2026-05-20", monthly_sales_avg: 300, seller_profile: fraud, seller_is_fraud: 1, seller_fraud_scenario: fake_seller}
+        - {seller_id: V07, seller_name: PixelTroc, category: components, registered_at: "2026-04-08", monthly_sales_avg: 150, seller_profile: fraud, seller_is_fraud: 1, seller_fraud_scenario: phantom_sales}
+
+    - merchant_id: M02
+      merchant_name: TicketNest
+      sector: ticketing
+      avg_basket: 70.0
+      dispersion: 0.55
+      daily_volume: 520
+      seasonality: [0.7, 0.7, 1.0, 0.8, 0.8, 1.1, 1.8, 1.4, 1.3, 0.6, 0.9, 0.9]
+      countries: {FR: 0.74, DE: 0.11, BE: 0.06, GB: 0.06, ES: 0.03}
+      commission_rate: 0.100
+      chargeback_fee: 15.00
+      lost_customer_value: 20.00
+      sellers:
+        - {seller_id: T01, seller_name: ScenLive, category: concerts, registered_at: "2025-04-20", monthly_sales_avg: 1200, seller_profile: honest, seller_is_fraud: 0, seller_fraud_scenario: none}
+        - {seller_id: T02, seller_name: FestiPass, category: festivals, registered_at: "2025-08-11", monthly_sales_avg: 900, seller_profile: honest, seller_is_fraud: 0, seller_fraud_scenario: none}
+        - {seller_id: T03, seller_name: SportTicket, category: sports, registered_at: "2025-11-03", monthly_sales_avg: 500, seller_profile: honest, seller_is_fraud: 0, seller_fraud_scenario: none}
+        - {seller_id: T04, seller_name: BilletsExpress, category: high_demand_tickets, registered_at: "2026-07-01", monthly_sales_avg: 300, seller_profile: fraud, seller_is_fraud: 1, seller_fraud_scenario: collusion}
+
+contrat:
+  # Marchands du contrat. Pays, saisonnalité, dates d'inscription et vendeurs
+  # frauduleux (seller_08..10) sont des hypothèses à valider avec l'équipe.
+  period: {start: "2026-01-01", end: "2026-12-31"}
+  merchants:
+    - merchant_id: bytemarket
+      merchant_name: ByteMarket
+      sector: marketplace
+      avg_basket: 129.0
+      dispersion: 0.7
+      daily_volume: 1000
+      seasonality: [1.1, 0.8, 0.9, 0.9, 1.0, 1.0, 0.9, 0.8, 0.9, 1.0, 1.4, 1.3]
+      countries: {FR: 0.75, BE: 0.10, DE: 0.08, GB: 0.04, ES: 0.03}
+      sellers:
+        - {seller_id: seller_01, seller_name: Seller 01, registered_at: "2024-09-02", monthly_sales_avg: 1500, seller_is_fraud: 0, seller_fraud_scenario: none}
+        - {seller_id: seller_02, seller_name: Seller 02, registered_at: "2024-11-18", monthly_sales_avg: 1200, seller_is_fraud: 0, seller_fraud_scenario: none}
+        - {seller_id: seller_03, seller_name: Seller 03, registered_at: "2025-01-07", monthly_sales_avg: 1000, seller_is_fraud: 0, seller_fraud_scenario: none}
+        - {seller_id: seller_04, seller_name: Seller 04, registered_at: "2025-03-21", monthly_sales_avg: 900, seller_is_fraud: 0, seller_fraud_scenario: none}
+        - {seller_id: seller_05, seller_name: Seller 05, registered_at: "2025-06-10", monthly_sales_avg: 800, seller_is_fraud: 0, seller_fraud_scenario: none}
+        - {seller_id: seller_06, seller_name: Seller 06, registered_at: "2025-09-01", monthly_sales_avg: 600, seller_is_fraud: 0, seller_fraud_scenario: none}
+        - {seller_id: seller_07, seller_name: Seller 07, registered_at: "2026-01-15", monthly_sales_avg: 500, seller_is_fraud: 0, seller_fraud_scenario: none}
+        - {seller_id: seller_08, seller_name: Seller 08, registered_at: "2026-04-15", monthly_sales_avg: 300, seller_is_fraud: 1, seller_fraud_scenario: fake_seller}
+        - {seller_id: seller_09, seller_name: Seller 09, registered_at: "2026-03-02", monthly_sales_avg: 200, seller_is_fraud: 1, seller_fraud_scenario: phantom_sales}
+        - {seller_id: seller_10, seller_name: Seller 10, registered_at: "2026-06-10", monthly_sales_avg: 300, seller_is_fraud: 1, seller_fraud_scenario: collusion}
+
+    - merchant_id: novatech_gear
+      merchant_name: NovaTech Gear
+      sector: electronic
+      avg_basket: 89.0
+      dispersion: 0.6
+      daily_volume: 370
+      seasonality: [1.1, 0.8, 0.9, 0.9, 1.0, 1.0, 0.9, 0.8, 0.9, 1.0, 1.4, 1.3]
+      countries: {FR: 0.75, BE: 0.10, DE: 0.08, GB: 0.04, ES: 0.03}
+      sellers:
+        # Vente directe : un seul vendeur, le marchand lui-même (hypothèse).
+        - {seller_id: novatech_direct, seller_name: NovaTech Gear, registered_at: "2024-01-01", monthly_sales_avg: 1, seller_is_fraud: 0, seller_fraud_scenario: none}

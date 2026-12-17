@@ -1,0 +1,6 @@
+# Générateur de transactions synthétiques (data/src/generator)
+numpy>=1.26
+pandas>=2.2
+pyarrow>=15.0
+# Tests (data/tests)
+pytest>=8.0

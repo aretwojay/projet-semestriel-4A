@@ -1,0 +1,275 @@
+openapi: 3.1.0
+info:
+  title: Byte Public Payment API
+  version: 1.0.0
+  description: >
+    Contrat de l'API publique de la plateforme de paiement Byte (Angle B — Marketplace).
+    Authentification OAuth2 client_credentials, montants en centimes entiers, idempotence sur les créations.
+servers:
+  - url: https://api.byte-pay.local
+    description: Local / Demo Environment
+security:
+  - bearerAuth: []
+paths:
+  /oauth/token:
+    post:
+      summary: Obtain short-lived JWT via OAuth2 client_credentials
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [grant_type, client_id, client_secret]
+              properties:
+                grant_type:
+                  type: string
+                  enum: [client_credentials]
+                client_id:
+                  type: string
+                  example: app_bytemarket_live_01
+                client_secret:
+                  type: string
+                  format: password
+      responses:
+        "200":
+          description: Access token issued (15 min TTL)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [access_token, token_type, expires_in]
+                properties:
+                  access_token: { type: string }
+                  token_type: { type: string, enum: [Bearer] }
+                  expires_in: { type: integer, example: 900 }
+        "401":
+          $ref: "#/components/responses/ProblemError"
+
+  /v1/transactions:
+    post:
+      summary: Create a payment transaction (supports Angle B marketplace split)
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CorrelationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTransactionRequest"
+      responses:
+        "201":
+          description: Transaction created with hosted checkout URL
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransactionSummary"
+        "409":
+          $ref: "#/components/responses/ProblemError"
+    get:
+      summary: List transactions (automatically scoped to merchant or isolated sellerId)
+      parameters:
+        - name: cursor
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: status
+          in: query
+          schema: { type: string }
+      responses:
+        "200":
+          description: Paginated transaction list
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, nextCursor]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/TransactionSummary" }
+                  nextCursor:
+                    type: [string, "null"]
+
+  /v1/transactions/{transactionId}:
+    get:
+      summary: Get transaction detail with operations and seller split
+      parameters:
+        - name: transactionId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Transaction detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransactionSummary"
+        "404":
+          $ref: "#/components/responses/ProblemError"
+
+  /v1/transactions/{transactionId}/refunds:
+    post:
+      summary: Request a partial or full refund (proportional or targeted by sellerId)
+      parameters:
+        - name: transactionId
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRefundRequest"
+      responses:
+        "202":
+          description: Refund operation accepted and queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OperationSummary"
+        "422":
+          $ref: "#/components/responses/ProblemError"
+
+  /v1/payment-links:
+    post:
+      summary: Create a standalone Payment Link and QR code payload
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePaymentLinkRequest"
+      responses:
+        "201":
+          description: Payment link and QR URL generated
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, url, qrPayload, expiresAt]
+                properties:
+                  id: { type: string }
+                  url: { type: string, format: uri }
+                  qrPayload: { type: string }
+                  expiresAt: { type: string, format: date-time }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 8, maxLength: 128 }
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: false
+      schema: { type: string }
+
+  responses:
+    ProblemError:
+      description: RFC 7807 Problem Details error
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            required: [type, title, status, detail]
+            properties:
+              type: { type: string }
+              title: { type: string }
+              status: { type: integer }
+              detail: { type: string }
+              correlationId: { type: string }
+
+  schemas:
+    SellerLineItem:
+      type: object
+      required: [sellerId, grossCents]
+      properties:
+        sellerId: { type: string, example: seller_01 }
+        grossCents: { type: integer, minimum: 1, example: 12900 }
+        commissionBps: { type: integer, minimum: 0, maximum: 5000, example: 1200 }
+
+    CreateTransactionRequest:
+      type: object
+      required: [orderRef, amountCents, currency, sellers]
+      properties:
+        orderRef: { type: string, example: "#BYT-48292" }
+        amountCents: { type: integer, minimum: 1, example: 12900 }
+        currency: { type: string, enum: [EUR, USD, GBP, CHF] }
+        buyerEmail: { type: string, format: email }
+        billingCountry: { type: string, minLength: 2, maxLength: 2 }
+        shippingCountry: { type: string, minLength: 2, maxLength: 2 }
+        sellers:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/SellerLineItem" }
+
+    TransactionSummary:
+      type: object
+      required: [id, orderRef, amountCents, currency, status, checkoutUrl, correlationId]
+      properties:
+        id: { type: string }
+        orderRef: { type: string }
+        amountCents: { type: integer }
+        currency: { type: string }
+        status: { type: string }
+        checkoutUrl: { type: string, format: uri }
+        correlationId: { type: string }
+        fraudScore: { type: [integer, "null"] }
+        degradedMode: { type: boolean }
+
+    CreateRefundRequest:
+      type: object
+      required: [mode, totalAmountCents]
+      properties:
+        mode: { type: string, enum: [PROPORTIONAL, TARGETED] }
+        totalAmountCents: { type: integer, minimum: 1 }
+        reason: { type: string }
+        lines:
+          type: array
+          items:
+            type: object
+            required: [sellerId, amountCents]
+            properties:
+              sellerId: { type: string }
+              amountCents: { type: integer, minimum: 1 }
+
+    OperationSummary:
+      type: object
+      required: [id, transactionId, type, amountCents, status]
+      properties:
+        id: { type: string }
+        transactionId: { type: string }
+        type: { type: string, enum: [CAPTURE, REFUND] }
+        amountCents: { type: integer }
+        status: { type: string, enum: [PENDING, PROCESSING, SUCCEEDED, FAILED] }
+
+    CreatePaymentLinkRequest:
+      type: object
+      required: [label, amountCents, currency, sellers]
+      properties:
+        label: { type: string, example: "Atelier Maison - Commande directe" }
+        amountCents: { type: integer, minimum: 1 }
+        currency: { type: string, enum: [EUR, USD, GBP, CHF] }
+        expiresInMinutes: { type: integer, minimum: 5, maximum: 43200, default: 1440 }
+        sellers:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/SellerLineItem" }

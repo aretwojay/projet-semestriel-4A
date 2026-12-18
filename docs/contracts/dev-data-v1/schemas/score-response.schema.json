@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://byte.dev/contracts/dev-data/1.0.0/score-response.schema.json",
+  "title": "FraudScoringResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "scoringId",
+    "transactionId",
+    "globalScore",
+    "featureScores",
+    "sellerRiskScores",
+    "modelVersion",
+    "latencyMs"
+  ],
+  "properties": {
+    "contractVersion": {
+      "type": "string",
+      "pattern": "^1\\.\\d+\\.\\d+$",
+      "description": "Version SemVer du contrat. Toute version 1.x.y est acceptée ; une version 1.x.y ou 3.x.y est rejetée en 422."
+    },
+    "scoringId": {
+      "type": "string",
+      "pattern": "^sc_[a-f0-9]{32}$",
+      "description": "Identifiant unique du scoring (journal d'audit Data), renvoyé dans /v1/feedback."
+    },
+    "transactionId": {
+      "type": "string",
+      "pattern": "^tx_[a-f0-9]{32}$"
+    },
+    "globalScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "featureScores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "country",
+        "device",
+        "velocity",
+        "history",
+        "seller_risk"
+      ],
+      "properties": {
+        "amount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "country": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "device": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "velocity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "history": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Historique acheteur et carte (ancienneté, achats et litiges passés)."
+        },
+        "seller_risk": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Maximum des sellerRiskScores[].score du panier."
+        }
+      },
+      "description": "Scores par famille de données (0..100), issus des contributions SHAP positives regroupées par famille."
+    },
+    "sellerRiskScores": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sellerId",
+          "score"
+        ],
+        "properties": {
+          "sellerId": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]{3,64}$"
+          },
+          "score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Score de risque du vendeur (0 = sûr, 100 = vendeur frauduleux certain)."
+          },
+          "reasonCodes": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Z0-9_]{3,40}$",
+              "description": "Code explicatif court ; catalogue dans x-reason-codes."
+            }
+          }
+        }
+      },
+      "description": "Exactement un score par vendeur présent dans sellerSplits (angle B)."
+    },
+    "reasonCodes": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z0-9_]{3,40}$",
+        "description": "Code explicatif court ; catalogue dans x-reason-codes."
+      }
+    },
+    "modelVersion": {
+      "type": "string",
+      "pattern": "^[a-z]+-\\d+\\.\\d+\\.\\d+$"
+    },
+    "latencyMs": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

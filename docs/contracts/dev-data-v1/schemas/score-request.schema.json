@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://byte.dev/contracts/dev-data/1.0.0/score-request.schema.json",
+  "title": "FraudScoringRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "transactionId",
+    "correlationId",
+    "merchantId",
+    "isMarketplace",
+    "sellerSplits",
+    "amountCents",
+    "currency",
+    "settlementCurrency",
+    "settlementAmountCents",
+    "buyerEmailHash",
+    "billingCountry",
+    "shippingCountry",
+    "ipCountry",
+    "ipHash",
+    "deviceFingerprintHash",
+    "cardFingerprint",
+    "cardBin6",
+    "cardBrand",
+    "isNewBuyer",
+    "timestampIso",
+    "cardCountry",
+    "buyerAccountAgeDays",
+    "isGuestCheckout"
+  ],
+  "properties": {
+    "contractVersion": {
+      "type": "string",
+      "pattern": "^1\\.\\d+\\.\\d+$",
+      "description": "Version SemVer du contrat. Toute version 1.x.y est acceptée ; une version 1.x.y ou 3.x.y est rejetée en 422."
+    },
+    "transactionId": {
+      "type": "string",
+      "pattern": "^tx_[a-f0-9]{32}$"
+    },
+    "correlationId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{8,64}$"
+    },
+    "merchantId": {
+      "type": "string",
+      "pattern": "^merch_[a-z0-9_]{3,40}$",
+      "description": "Identifiant du référentiel (section 2). Ajouter un marchand ne change pas le schéma."
+    },
+    "isMarketplace": {
+      "type": "boolean",
+      "description": "true : panier multi-vendeurs (angle B). false : vente directe, un seul sellerSplits."
+    },
+    "sellerSplits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sellerId",
+          "grossCents",
+          "sellerCountry",
+          "sellerCategory",
+          "sellerOnboardedAt"
+        ],
+        "properties": {
+          "sellerId": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]{3,64}$"
+          },
+          "grossCents": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sellerCountry": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$"
+          },
+          "sellerCategory": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sellerOnboardedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date d'inscription du vendeur sur la marketplace, UTC."
+          }
+        }
+      },
+      "description": "Invariants (section 4.5) : somme des grossCents = amountCents ; sellerId uniques ; tous les vendeurs appartiennent à merchantId."
+    },
+    "amountCents": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Montant total du panier dans currency, en centimes entiers."
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "EUR",
+        "USD",
+        "GBP",
+        "CHF"
+      ]
+    },
+    "settlementCurrency": {
+      "type": "string",
+      "enum": [
+        "EUR",
+        "USD",
+        "GBP",
+        "CHF"
+      ]
+    },
+    "settlementAmountCents": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "buyerEmailHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "billingCountry": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "shippingCountry": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "ipCountry": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "ipHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "deviceFingerprintHash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "HMAC-SHA256(PSEUDONYM_PEPPER, deviceSignal), hex 64 car."
+    },
+    "cardFingerprint": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "cardBin6": {
+      "type": "string",
+      "pattern": "^[0-9]{6}$"
+    },
+    "cardBrand": {
+      "type": "string",
+      "enum": [
+        "VISA",
+        "MASTERCARD",
+        "AMEX",
+        "UNKNOWN"
+      ]
+    },
+    "cardCountry": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$",
+      "description": "pays d'émission de la carte, déduit du BIN côté Dev."
+    },
+    "velocityTx1h": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Optionnel : Data recalcule la vélocité dans son stockage ; si envoyée, sert de contrôle croisé."
+    },
+    "velocityTx24h": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Optionnel : Data recalcule la vélocité dans son stockage ; si envoyée, sert de contrôle croisé."
+    },
+    "isNewBuyer": {
+      "type": "boolean"
+    },
+    "buyerAccountAgeDays": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "Ancienneté du compte acheteur en jours entiers (0 = créé aujourd'hui). Obligatoirement null si isGuestCheckout = true, entier sinon."
+    },
+    "isGuestCheckout": {
+      "type": "boolean",
+      "description": "true si paiement sans compte acheteur."
+    },
+    "timestampIso": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "isGuestCheckout"
+        ],
+        "properties": {
+          "isGuestCheckout": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "buyerAccountAgeDays": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "buyerAccountAgeDays": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "isMarketplace"
+        ],
+        "properties": {
+          "isMarketplace": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sellerSplits": {
+            "maxItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

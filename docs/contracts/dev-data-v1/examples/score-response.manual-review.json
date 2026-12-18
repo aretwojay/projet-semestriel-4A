@@ -1,0 +1,25 @@
+{
+  "contractVersion": "1.0.0",
+  "scoringId": "sc_7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d",
+  "transactionId": "tx_01937f4a8b2c7d419e6a5c1b22048310",
+  "globalScore": 28,
+  "featureScores": {
+    "amount": 20,
+    "country": 82,
+    "device": 22,
+    "velocity": 15,
+    "history": 21,
+    "seller_risk": 18
+  },
+  "sellerRiskScores": [
+    {
+      "sellerId": "seller_04",
+      "score": 18
+    }
+  ],
+  "reasonCodes": [
+    "IP_BILLING_MISMATCH"
+  ],
+  "modelVersion": "hgb-1.0.0",
+  "latencyMs": 44.1
+}

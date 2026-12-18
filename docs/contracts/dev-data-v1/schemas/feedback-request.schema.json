@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://byte.dev/contracts/dev-data/1.0.0/feedback-request.schema.json",
+  "title": "FraudFeedbackRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "feedbackId",
+    "contractVersion",
+    "transactionId",
+    "scoringId",
+    "correlationId",
+    "eventType",
+    "finalDecision",
+    "degradedMode",
+    "pspOutcome",
+    "threeDsOutcome",
+    "refundAmountCents",
+    "cumulativeRefundedCents",
+    "refundReason",
+    "disputed",
+    "disputeReason",
+    "disputeOutcome",
+    "disputeAmountCents",
+    "occurredAt"
+  ],
+  "properties": {
+    "feedbackId": {
+      "type": "string",
+      "pattern": "^fb_[a-f0-9]{32}$"
+    },
+    "contractVersion": {
+      "type": "string",
+      "pattern": "^1\\.\\d+\\.\\d+$",
+      "description": "Version SemVer du contrat. Toute version 1.x.y est acceptée ; une version 1.x.y ou 3.x.y est rejetée en 422."
+    },
+    "transactionId": {
+      "type": "string",
+      "pattern": "^tx_[a-f0-9]{32}$"
+    },
+    "scoringId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^sc_[a-f0-9]{32}$",
+      "description": "scoringId reçu de /v1/score. Obligatoirement null si degradedMode = true, renseigné sinon."
+    },
+    "correlationId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{8,64}$"
+    },
+    "eventType": {
+      "type": "string",
+      "enum": [
+        "DECISION_FINALIZED",
+        "PSP_SETTLED",
+        "REFUND_SETTLED",
+        "DISPUTE_OPENED",
+        "DISPUTE_RESOLVED"
+      ]
+    },
+    "finalDecision": {
+      "type": "string",
+      "enum": [
+        "ACCEPT",
+        "CHALLENGE_3DS",
+        "MANUAL_REVIEW_APPROVED",
+        "MANUAL_REVIEW_REJECTED",
+        "REFUSE"
+      ]
+    },
+    "degradedMode": {
+      "type": "boolean"
+    },
+    "pspOutcome": {
+      "type": "string",
+      "enum": [
+        "CAPTURED",
+        "BANK_REFUSAL",
+        "INSUFFICIENT_FUNDS",
+        "TIMEOUT",
+        "NOT_SENT"
+      ]
+    },
+    "threeDsOutcome": {
+      "type": "string",
+      "enum": [
+        "SUCCEEDED",
+        "FAILED",
+        "ABANDONED",
+        "NOT_REQUIRED"
+      ],
+      "description": "Résultat de l'authentification forte simulée (NOT_REQUIRED si pas de 3-D Secure)."
+    },
+    "refundAmountCents": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Montant de CETTE opération de remboursement. >= 1 si eventType = REFUND_SETTLED, 0 sinon. Égal à la somme des sellerReversals[].grossRefundCents."
+    },
+    "cumulativeRefundedCents": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total remboursé sur la transaction après cet événement (opération courante incluse). Jamais supérieur au montant capturé. N'inclut pas les contestations."
+    },
+    "refundReason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "CUSTOMER_REQUEST",
+        "FRAUD_SUSPECTED",
+        "SELLER_ISSUE",
+        "DUPLICATE",
+        "OTHER",
+        null
+      ],
+      "description": "Cause du remboursement (FRAUD_SUSPECTED sert d'étiquette de fraude à Data). Renseignée si eventType = REFUND_SETTLED, null sinon."
+    },
+    "sellerReversals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sellerId",
+          "grossRefundCents"
+        ],
+        "properties": {
+          "sellerId": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]{3,64}$"
+          },
+          "grossRefundCents": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "description": "Part d'UNE opération de remboursement imputée à un vendeur."
+      },
+      "description": "Détail par vendeur de CETTE opération de remboursement. Requis et non vide si eventType = REFUND_SETTLED, vide ou absent sinon."
+    },
+    "disputed": {
+      "type": "boolean"
+    },
+    "disputeReason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "FRAUDULENT_USE",
+        "NOT_RECEIVED",
+        "NOT_AS_DESCRIBED",
+        "DUPLICATE",
+        "OTHER",
+        null
+      ],
+      "description": "Motif de contestation ; null si disputed = false."
+    },
+    "disputeOutcome": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "PENDING",
+        "WON",
+        "LOST",
+        null
+      ],
+      "description": "Issue de la contestation (WON = gagnée par le marchand, LOST = perdue) ; null si disputed = false."
+    },
+    "disputeAmountCents": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "description": "Montant contesté (chargeback simulé), distinct des remboursements. Renseigné si disputed = true, null sinon."
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "eventType"
+        ],
+        "properties": {
+          "eventType": {
+            "const": "REFUND_SETTLED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "sellerReversals"
+        ],
+        "properties": {
+          "refundAmountCents": {
+            "minimum": 1
+          },
+          "cumulativeRefundedCents": {
+            "minimum": 1
+          },
+          "sellerReversals": {
+            "minItems": 1
+          },
+          "refundReason": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "refundAmountCents": {
+            "const": 0
+          },
+          "sellerReversals": {
+            "maxItems": 0
+          },
+          "refundReason": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "disputed"
+        ],
+        "properties": {
+          "disputed": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "disputeReason": {
+            "type": "string"
+          },
+          "disputeOutcome": {
+            "type": "string"
+          },
+          "disputeAmountCents": {
+            "type": "integer"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "disputeReason": {
+            "type": "null"
+          },
+          "disputeOutcome": {
+            "type": "null"
+          },
+          "disputeAmountCents": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "eventType"
+        ],
+        "properties": {
+          "eventType": {
+            "const": "DISPUTE_OPENED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "disputed": {
+            "const": true
+          },
+          "disputeOutcome": {
+            "const": "PENDING"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "eventType"
+        ],
+        "properties": {
+          "eventType": {
+            "const": "DISPUTE_RESOLVED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "disputed": {
+            "const": true
+          },
+          "disputeOutcome": {
+            "enum": [
+              "WON",
+              "LOST"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "degradedMode"
+        ],
+        "properties": {
+          "degradedMode": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "scoringId": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "scoringId": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

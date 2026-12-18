@@ -1,106 +1,152 @@
-# Byte (`byte`) — Direction Artistique & Design System Officiel
+# Byte (`byte`) — Direction artistique et design system
 
-> **Référence visuelle source :**
-> - Planche de marque complète : [byte-brand-board.jpg](assets/byte-brand-board.jpg)
-> - Icône applicative : [byte-app-icon.jpg](assets/byte-app-icon.jpg)
+> **Références visuelles :**
+>
+> - Planche de marque : [byte-brand-board.jpg](assets/byte-brand-board.jpg)
+> - Icône de l'application : [byte-app-icon.jpg](assets/byte-app-icon.jpg)
+> - Mise en œuvre de référence : le prototype `docs/prototype/prototype.html`
 
-Ce document fait foi pour l'ensemble des interfaces **Byte** (`docs/prototype`, `packages/ui`, `apps/checkout`, `apps/backoffice`, `apps/merchant-test-site` et Storybook). Toute nouvelle maquette ou composant React/Tailwind doit consommer exclusivement ces tokens et respecter ces règles d'accessibilité **RGAA / WCAG 2.1 AA–AAA**.
+Ce document fait foi pour toutes les interfaces **Byte** : le prototype, `packages/ui`, `apps/checkout`, `apps/backoffice`, `apps/merchant-test-site` et Storybook. Toute maquette ou tout composant React/Tailwind utilise uniquement ces tokens et respecte les règles d'accessibilité **RGAA / WCAG 2.1 AA**.
+
+En cas de doute, **la planche de marque fait foi** sur ce document.
 
 ---
 
-## 1. Identité de Marque & Piliers UX
+## 1. Identité de marque
 
-- **Nom de la marque :** **`byte`** (affiché en bas de casse en police `Abel`, accompagné du symbole double-aile en `#D6FF3E`).
-- **Signatures officielles :**
-  - Principale : *« Le paiement qui fait avancer vos ambitions »*
-  - Institutionnelle : *« Paiements sécurisés pour demain »*
-- **3 Piliers UX :**
-  1. **Simple** — *Une expérience fluide* : checkout en un écran, moyens de paiement clairs, liens et QR codes instantanés.
-  2. **Sécurisé** — *La confiance à chaque paiement* : badge rassurant `Paiement sécurisé`, authentification forte 3-D Secure adaptative, masquage Luhn, signatures HMAC.
-  3. **Intelligent** — *L'IA au service de votre croissance* : score de risque lisible (`18 / 100 — Risque faible`), règles paramétrables par donnée et assistant IA explicatif sans exposition de PII/PAN.
+- **Nom :** `byte`, toujours en bas de casse, suivi du symbole double aile en Vert Byte `#D6FF3E`.
+- **Signatures :**
+  - principale : *« Le paiement qui fait avancer vos ambitions »* ;
+  - institutionnelle : *« Paiements sécurisés pour demain »*.
+- **Trois piliers UX :**
+  1. **Simple** — *Une expérience fluide* : paiement en un écran, moyens de paiement clairs, liens et QR codes.
+  2. **Sécurisé** — *La confiance à chaque paiement* : badge « Paiement sécurisé », 3-D Secure adaptatif, aucune donnée de carte conservée.
+  3. **Intelligent** — *L'IA au service de votre croissance* : score de risque lisible (« 18 / 100 — Risque faible »), règles par donnée, explications sans donnée personnelle.
 
-### Variantes du Logo & Spécification SVG Standardisée
+### 1.1 Logo
 
-- **Sur fond sombre (`#0F0F10`) :** Mot-symbole `byte` en Blanc (`#FFFFFF`) + double-aile en Vert Byte (`#D6FF3E`).
-- **Sur fond clair (`#FAF7F0` / `#FFFFFF`) :** Mot-symbole `byte` en Charbon (`#0F0F10`) + double-aile en Vert Byte (`#D6FF3E`).
-- **Icône App (`squircle`):** Fond Charbon `#0F0F10` avec léger halo périphérique Vert Byte `#D6FF3E` et double-aile centrée `#D6FF3E`.
+- **Mot-symbole :** `byte` en **Oswald 600** (condensé gras), interlettrage `-0.035em`, interligne `0.82`.
+- **Double aile :** deux feuilles inclinées, coins arrondis en haut à gauche et en bas à droite, comme sur l'icône. Elle se place **en haut à droite du « e »**, à la manière d'une apostrophe, à **0,42 fois la taille du texte** (`width` et `height : 0.42em`, `margin-left : 0.03em`, `margin-top : -0.06em`).
+- **Sur fond sombre** (`#0F0F10`) : mot-symbole Ivoire `#FAF7F0` ou Blanc, aile Vert Byte.
+- **Sur fond clair** (`#FAF7F0`, `#FFFFFF`) : mot-symbole Charbon `#0F0F10`, aile Vert Byte.
+- **Verrouillage avec la signature** (couverture, supports) : signature en capitales Inter Light, interlettrage `0.22em`, séparée du logo par un filet vertical Gris chaud.
+- **Icône de l'application :** carré arrondi Charbon, léger halo Vert Byte sur le contour, double aile centrée.
 
 ```xml
-<!-- Symbole double-aile byte (géométrie vectorielle normalisée) -->
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-  <path d="M13 6H27L21 15H7L13 6Z" fill="#D6FF3E" />
-  <path d="M9 17H23L17 26H3L9 17Z" fill="#D6FF3E" />
+<!-- Symbole double aile byte (référence : icône de l'application) -->
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+  <path d="M31 2 23.2 12.6Q21.6 14.6 19 14.6H5.6l5.9-9.8Q13.2 2 16.2 2Z" fill="#D6FF3E" />
+  <path d="M25.6 17.4 17.8 28Q16.2 30 13.6 30H.2l5.9-9.8q1.7-2.8 4.7-2.8Z" fill="#D6FF3E" />
 </svg>
 ```
 
----
+```html
+<!-- Logo complet : mot-symbole + aile -->
+<span class="logo" role="img" aria-label="byte">
+  <span class="wordmark">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg>
+</span>
+```
 
-## 2. Design Tokens — Palette de Couleurs
+### 1.2 Style graphique
 
-### 2.1 Palette Principale
-
-| Token Sémantique | Variable CSS | Token Tailwind | Hex | Rôle & Usage Strict |
-| :--- | :--- | :--- | :---: | :--- |
-| **Charbon** | `--byte-charcoal` | `byte-charcoal` | `#0F0F10` | Fond principal dark (Hero, Sidebar back-office), texte principal sur fond clair, texte sur bouton Vert Byte |
-| **Ivoire** | `--byte-ivory` | `byte-ivory` | `#FAF7F0` | Fond secondaire clair, surface globale du back-office, de la marketplace et du checkout hébergé |
-| **Vert Byte** | `--byte-lime` | `byte-lime` | `#D6FF3E` | Accent principal, CTA primaires (`Payer 129,00 €`, `Découvrir`), barres de croissance, ailes du logo |
-| **Gris chaud** | `--byte-warm-gray` | `byte-warm-gray` | `#A7A49D` | Labels sur fond sombre, bordures douces, séries comparatives de graphiques |
-| **Graphite** | `--byte-graphite` | `byte-graphite` | `#2A2A2E` | Surface secondaire sombre, cartes dark mode, séparateurs en thème sombre |
-| **Blanc** | `--byte-white` | `byte-white` | `#FFFFFF` | Cartes de contenu sur fond Ivoire (`#FAF7F0`), contraste pur, texte principal sur fond Charbon |
-
-### 2.2 Couleurs Sémantiques & Cartes de Statut
-
-| Statut | Variable CSS | Hex Accent | Surface Carte (Clair) | Bordure | Texte Sémantique & Exemple |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| **Succès** | `--byte-success` | `#22C55E` | `#ECFDF5` | `#A7F3D0` | *Paiement accepté* — « La transaction a été validée. » |
-| **Erreur** | `--byte-error` | `#EF4444` | `#FEF2F2` | `#FECACA` | *Paiement refusé* — « Risque de fraude détecté. » |
-| **Attention** | `--byte-warning` | `#F59E0B` | `#FFFBEB` | `#FDE68A` | *En vérification* — « Analyse en cours par notre système. » |
-| **Info / Risque** | `--byte-info` | `#3B82F6` | `#EFF6FF` | `#BFDBFE` | *Score de risque* — « `18 / 100` — Risque faible » |
+- Fonds Charbon avec **rubans sombres en volume**, bordés d'un **liseré Vert Byte lumineux** (dégradé et léger flou), pour les couvertures, le hero de la marketplace et les écrans de marque.
+- Le Vert Byte reste un **accent** : boutons principaux, aile du logo, pic d'un graphique, élément actif. Jamais en grande surface derrière du texte courant.
 
 ---
 
-## 3. Typographie & Échelle Modulaire
+## 2. Couleurs
+
+### 2.1 Palette principale
+
+| Token | Hex | Usage |
+| :--- | :---: | :--- |
+| `byte-charcoal` | `#0F0F10` | Fond sombre (couverture, menu du back-office, hero), texte principal sur fond clair, texte sur bouton Vert Byte |
+| `byte-ink` | `#18181B` | Fond du back-office en thème sombre |
+| `byte-ivory` | `#FAF7F0` | Fond clair principal (back-office, marketplace, page de paiement) |
+| `byte-ivory-deep` | `#F3EFE6` | Fond secondaire clair, survols sur Ivoire |
+| `byte-lime` | `#D6FF3E` | Accent : boutons principaux, aile du logo, pic de graphique |
+| `byte-lime-hover` | `#C8F529` | Survol des boutons Vert Byte |
+| `byte-warm-gray` | `#A7A49D` | Textes secondaires **sur fond sombre**, séries secondaires de graphiques, filets |
+| `byte-warm-gray-accessible` | `#5C5954` | Textes secondaires **sur fond clair** (remplace `#A7A49D`) |
+| `byte-graphite` | `#2A2A2E` | Surfaces sombres secondaires, cartes en thème sombre |
+| `byte-graphite-hover` | `#3A3A40` | Survols sur Graphite |
+| `byte-white` | `#FFFFFF` | Cartes sur fond Ivoire, champs de saisie |
+| `byte-line` | `#E7E3DA` | Bordures des cartes et séparateurs |
+| `byte-line-strong` | `#D4CFC4` | Bordures des champs de saisie |
+
+### 2.2 Couleurs sémantiques
+
+Chaque statut a quatre tokens : l'accent, la surface de la carte, sa bordure et le texte lisible sur cette surface.
+
+| Statut | Accent | Surface | Bordure | Texte | Exemple |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Succès** | `#22C55E` | `#ECFDF5` | `#A7F3D0` | `#15803D` | *Paiement accepté* — « La transaction a été validée. » |
+| **Attention** | `#F59E0B` | `#FFFBEB` | `#FDE68A` | `#92400E` | *En vérification* — « Analyse en cours par notre système. » |
+| **Erreur** | `#EF4444` | `#FEF2F2` | `#FECACA` | `#B91C1C` | *Paiement refusé* — « Risque de fraude détecté. » |
+| **Info / risque** | `#3B82F6` | `#EFF6FF` | `#BFDBFE` | `#1D4ED8` | *Score de risque* — « 18 / 100 — Risque faible » |
+
+Tokens Tailwind : `byte-success`, `byte-success-surface`, `byte-success-border`, `byte-success-text`, et de même pour `warning`, `error` et `info`.
+
+---
+
+## 3. Typographie
 
 ```html
-<!-- Chargement sobre (preconnect + display=swap) -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
-  href="https://fonts.googleapis.com/css2?family=Abel&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+  href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
   rel="stylesheet"
 />
 ```
 
-| Rôle Typographique | Famille | Poids | Tailles | Usage |
+| Rôle | Famille | Graisse | Tailles | Usage |
 | :--- | :--- | :---: | :--- | :--- |
-| **Identité & Display** | `Abel` | 400 | `32px–48px` (`2rem–3rem`) | Mot-symbole `byte`, titres hero, grands montants KPI (`128 450 €`) et total checkout (`129,00 €`) |
-| **Titres UI** | `Abel` / `Inter` | 400 / 600 | `18px–24px` (`1.125rem–1.5rem`) | En-têtes de section (*« Bonjour, Alex »*, *« Vendeurs populaires »*) |
-| **Corps & Interface** | `Inter` | 400, 500, 600 | `13px–16px` (`0.8125rem–1rem`) | Navigation sidebar, libellés de champs, tableaux de transactions, cartes de statut |
-| **Identifiants & Code** | `JetBrains Mono` | 400, 500 | `12px–13px` | Références `#BYT-48292`, `tx_...`, `APP_ID`, empreintes HMAC, masques carte `•••• 4242` |
+| **Logo** | `Oswald` | 600 | selon le contexte | Le mot-symbole `byte` **uniquement** |
+| **Titres et chiffres** | `Inter` | 600–700 | 24–40 px (écran), jusqu'à 48 px pour un hero | « Bonjour, Alex », « Vendeurs populaires », indicateurs (`128 450 €`), montants (`129,00 €`), score (`18 / 100`) |
+| **Texte et interface** | `Inter` | 400–500 | 13–16 px | Menus, libellés, tableaux, cartes de statut |
+| **Signature** | `Inter` | 300 | 11–20 px, capitales, interlettrage `0.22em` | Verrouillage logo + signature |
+| **Identifiants et code** | `JetBrains Mono` | 400–500 | 11–13 px | `#BYT-48292`, `tx_…`, `APP_ID`, empreintes, `•••• 4242` |
+
+> Les titres et les chiffres sont en **Inter gras**, comme sur la planche : une police fine fait perdre la hiérarchie. Oswald est réservé au logo.
 
 ---
 
-## 4. Matrice d'Accessibilité RGAA / WCAG 2.1 AA & AAA
+## 4. Accessibilité (RGAA / WCAG 2.1 AA)
 
-| Paire Premier Plan / Arrière-plan | Ratio Calculé | Niveau | Règle d'Application |
-| :--- | :---: | :---: | :--- |
-| `#0F0F10` (Charbon) sur `#FAF7F0` (Ivoire) | **18.1 : 1** | **AAA** | Texte principal dans tout le back-office, marketplace et checkout |
-| `#0F0F10` (Charbon) sur `#FFFFFF` (Blanc) | **19.3 : 1** | **AAA** | Valeurs KPI, titres de cartes, champs de saisie |
-| `#0F0F10` (Charbon) sur `#D6FF3E` (Vert Byte) | **16.4 : 1** | **AAA** | **Règle impérative :** tout libellé ou icône sur bouton/badge `#D6FF3E` doit être en `#0F0F10` (jamais blanc) |
-| `#FFFFFF` (Blanc) sur `#0F0F10` (Charbon) | **19.3 : 1** | **AAA** | Texte sur sidebar, hero marketplace et thème sombre |
-| `#D6FF3E` (Vert Byte) sur `#0F0F10` (Charbon) | **16.4 : 1** | **AAA** | Accent actif dans la sidebar, ailes du logo, indicateurs dark mode |
-| `#A7A49D` (Gris chaud) sur `#0F0F10` (Charbon) | **7.9 : 1** | **AAA** | Sous-titres et labels secondaires sur fond sombre |
-| `#5C5954` (Gris chaud accessible) sur `#FFFFFF` / `#FAF7F0` | **6.8 : 1** | **AA / AAA** | Remplace `#A7A49D` pour les textes secondaires lisibles sur fond clair ; `#A7A49D` reste réservé aux bordures/graphiques étiquetés |
+| Premier plan / fond | Contraste | Règle |
+| :--- | :---: | :--- |
+| Charbon sur Ivoire | 17,9 : 1 | Texte principal |
+| Charbon sur Blanc | 19,2 : 1 | Indicateurs, titres de cartes, champs |
+| **Charbon sur Vert Byte** | 16,6 : 1 | **Règle impérative :** texte et icônes sur Vert Byte toujours en Charbon, jamais en blanc |
+| Blanc ou Ivoire sur Charbon | 17,9 à 19,2 : 1 | Menu, hero, thème sombre |
+| Gris chaud `#A7A49D` sur Charbon | 7,7 : 1 | Textes secondaires sur fond sombre |
+| Gris chaud accessible `#5C5954` sur Blanc / Ivoire | 6,5 à 7,0 : 1 | Textes secondaires sur fond clair |
+| Gris chaud accessible `#5C5954` sur Graphite | 2,05 : 1 | **Interdit** : en thème sombre, utiliser `#A7A49D` |
+| Texte sémantique sur sa surface | 4,8 à 6,2 : 1 | Par exemple `#15803D` sur `#ECFDF5` |
 
-- **Focus clavier visible :** Anneau `outline: 2px solid #0F0F10` avec `outline-offset: 2px` sur fond clair, et `outline: 2px solid #D6FF3E` sur fond Charbon (`#0F0F10`).
-- **Indépendance à la couleur :** Chaque statut sémantique (`Succès`, `Erreur`, `Attention`, `Info`) associe systématiquement couleur + icône SVG dédiée + libellé textuel explicite.
+**Icônes dans les pastilles de statut** (contraste graphique ≥ 3 : 1) :
+
+| Statut | Pastille | Icône | Contraste |
+| :--- | :---: | :---: | :---: |
+| Succès | `#15803D` | blanche | ≈ 5 : 1 |
+| Attention | `#F59E0B` | **Charbon** | ≈ 9 : 1 |
+| Erreur | `#EF4444` | blanche | ≈ 3,8 : 1 |
+| Info | `#3B82F6` | blanche | ≈ 3,7 : 1 |
+
+> Une icône blanche sur `#22C55E` ou sur `#F59E0B` ne fait que 2,2 à 2,3 : 1 : à éviter.
+
+- **Focus clavier :** `outline: 2px solid #0F0F10; outline-offset: 2px` sur fond clair, contour Vert Byte sur fond sombre.
+- **Jamais la couleur seule :** chaque statut associe couleur, icône et libellé. Les évolutions des indicateurs portent une flèche et un signe (`↑ +12 %`, `↓ −32 %`).
+- **Tailles de texte :** 12 px minimum, sauf les graduations des graphiques.
+- **Lien d'évitement** « Aller au contenu », `aria-current` sur l'écran actif, `aria-pressed` sur les boutons à bascule, description textuelle des graphiques.
 
 ---
 
-## 5. Configuration Tailwind CSS & Variables CSS (`packages/ui`)
+## 5. Configuration Tailwind (`packages/ui`)
 
 ```ts
-// tailwind.config.ts (partagé entre packages/ui, apps/checkout, apps/backoffice, apps/merchant-test-site)
+// tailwind.config.ts — partagé par packages/ui, apps/checkout, apps/backoffice, apps/merchant-test-site
 export default {
   darkMode: "class",
   theme: {
@@ -108,20 +154,26 @@ export default {
       colors: {
         byte: {
           charcoal: "#0F0F10",
+          ink: "#18181B",
           ivory: "#FAF7F0",
+          "ivory-deep": "#F3EFE6",
           lime: "#D6FF3E",
+          "lime-hover": "#C8F529",
           "warm-gray": "#A7A49D",
           "warm-gray-accessible": "#5C5954",
           graphite: "#2A2A2E",
+          "graphite-hover": "#3A3A40",
           white: "#FFFFFF",
-          success: "#22C55E",
-          error: "#EF4444",
-          warning: "#F59E0B",
-          info: "#3B82F6",
+          line: "#E7E3DA",
+          "line-strong": "#D4CFC4",
+          success: "#22C55E", "success-surface": "#ECFDF5", "success-border": "#A7F3D0", "success-text": "#15803D",
+          warning: "#F59E0B", "warning-surface": "#FFFBEB", "warning-border": "#FDE68A", "warning-text": "#92400E",
+          error: "#EF4444", "error-surface": "#FEF2F2", "error-border": "#FECACA", "error-text": "#B91C1C",
+          info: "#3B82F6", "info-surface": "#EFF6FF", "info-border": "#BFDBFE", "info-text": "#1D4ED8",
         },
       },
       fontFamily: {
-        display: ["Abel", "sans-serif"],
+        brand: ["Oswald", "Arial Narrow", "sans-serif"], // logo uniquement
         sans: ["Inter", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
       },
@@ -135,38 +187,38 @@ export default {
 };
 ```
 
+> Aucune couleur écrite en dur dans les classes (`bg-[#D6FF3E]`) : toujours un token (`bg-byte-lime`). Seule exception : les couleurs de marques tierces (logo Visa, Mastercard).
+
 ---
 
-## 6. Blueprints des 4 Écrans de Référence
+## 6. Écrans de référence
 
-### 6.1 Back-Office (`apps/backoffice`)
-- **Structure :** Sidebar fixe à gauche en Charbon `#0F0F10` (`240px`), logo `byte` blanc/lime en tête, navigation (*Tableau de bord*, *Transactions*, *Vendeurs*, *Fraude*, *Remboursements*, *Paramètres*) avec item actif sur fond Graphite `#2A2A2E` / bordure ou pastille `#D6FF3E`.
-- **Zone principale :** Fond Ivoire `#FAF7F0`, barre supérieure blanche `#FFFFFF` avec cloche de notifications temps réel SSE et profil utilisateur (*Alex Martin — Administrateur*).
-- **En-tête :** *« Bonjour, Alex — Voici un aperçu de votre activité aujourd'hui. »* + sélecteur de période (`1–30 Nov 2026`).
-- **Grille KPI (4 cartes `bg-white rounded-2xl border border-[#E7E3DA]`) :**
-  1. *Volume total* : `128 450 €` (`+12%`)
-  2. *Transactions* : `1 248` (`+8%`)
-  3. *Taux d'acceptation* : `97,2 %` (`+1,4%`)
-  4. *Alertes fraude* : `12` (`-32%`)
-- **Visualisations :** Histogramme *Volume des transactions* (barres `#0F0F10`, `#D6FF3E`, `#A7A49D`) + Donut *Répartition par statut* (`1 248 transactions` : Acceptées `97,2%`, Vérification `1,9%`, Refusées `0,9%`).
+### 6.1 Back-office (`apps/backoffice`)
 
-### 6.2 Page de Paiement Hébergée (`apps/checkout`)
-- **Conteneur centré (`max-w-[440px]`)** sur fond Ivoire `#FAF7F0`, carte principale Blanc `#FFFFFF` (`rounded-2xl shadow-sm`).
-- **En-tête :** Logo `byte` + badge vert `#ECFDF5` / `#22C55E` `🔒 Paiement sécurisé`.
-- **Résumé marchand :** Nom du marchand / vendeur (`Atelier Maison`), référence (`Commande #BYT-48292`), montant en `Abel` (`129,00 €`). Option d'accent marchand encadrée dans les limites du Design System.
-- **Sélecteur de moyen de paiement :** Cartes empilées radio (`Carte bancaire` avec icônes Visa/Mastercard, `Apple Pay`, `Google Pay`) et champs carte accessibles (`<label for>`, `aria-invalid`, `role="alert"`).
-- **CTA Primaire :** Pleine largeur, `bg-[#D6FF3E] hover:bg-[#c8f529] text-[#0F0F10] font-semibold py-3.5 rounded-xl` — libellé **`Payer 129,00 €`**.
-- **Pied rassurant :** *« Vos paiements sont sécurisés et protégés par Byte. »*
+- **Menu latéral** Charbon (230–240 px) : logo en tête, liens avec icône au trait (*Tableau de bord, Transactions, Vendeurs, Fraude, Remboursements, Paramètres*). **L'élément actif est une pastille blanche, texte Charbon.** Compteurs en pastille (vendeurs, alertes fraude en Vert Byte).
+- **En-tête directement sur le fond Ivoire** (pas dans une carte) : « Bonjour, Alex » en Inter gras, sous-titre, cloche des notifications et avatar en haut à droite, sélecteur de période dessous.
+- **4 indicateurs** en cartes blanches (`rounded-card`, bordure `byte-line`) : libellé, chiffre en Inter gras (≈ 26 px), évolution en pastille (`↑ +12 %` vert ; une hausse défavorable ou une baisse en rouge, par exemple « Alertes fraude ↓ −32 % »).
+- **Histogramme « Volume des transactions » :** barres fines **groupées** par jour (Charbon, Vert Byte, Gris chaud), grille horizontale graduée, légende.
+- **Donut « Répartition par statut » :** total au centre (« 1248 transactions »), légende avec icône et pourcentage.
+- **File de validation manuelle**, placée juste sous les indicateurs : scores par famille en jauges, score dépassant son seuil encadré en rouge avec ▲, motif obligatoire.
 
-### 6.3 Marketplace & Site Marchand de Test (`apps/merchant-test-site`)
-- **Header :** Logo `byte`, barre de recherche arrondie *« Rechercher un produit, un vendeur... »*, icônes compte & panier multi-vendeurs.
-- **Hero Sombre :** Carte pleine largeur `#0F0F10` avec motif de rubans/ondes fluides `#D6FF3E` / `#FAF7F0`, titre *« Des créateurs inspirants, des paiements sécurisés. »*, sous-titre *« Achetez en toute confiance sur notre marketplace. »*, bouton pilule `#D6FF3E` texte `#0F0F10` **`Découvrir`**.
-- **Catégories :** 8 pastilles horizontales (*Mode, Maison, High-tech, Beauté, Sport, Culture, Enfants, Autres*).
-- **Vendeurs populaires :** Cartes blanches avec photo produit, nom du vendeur, catégorie et note (`Atelier Maison` — *Maison & Déco* ★ `4,8`, `TechLab` — *High-tech* ★ `4,9`, `L'Atelier Mode` — *Mode* ★ `4,7`).
+### 6.2 Page de paiement (`apps/checkout`)
 
-### 6.4 Cartes de Statut & Score de Risque (`packages/ui`)
-- 4 variantes normalisées combinant icône dans un badge circulaire coloré, titre gras `#0F0F10` et sous-titre descriptif :
-  1. `Paiement accepté` (`#22C55E`) — *La transaction a été validée.*
-  2. `En vérification` (`#F59E0B`) — *Analyse en cours par notre système.*
-  3. `Paiement refusé` (`#EF4444`) — *Risque de fraude détecté.*
-  4. `Score de risque` (`#3B82F6`) — **`18 / 100`** — *Risque faible* (extensible avec jauge des scores par donnée pour le moteur de fraude Data).
+- Présentée **dans un cadre de téléphone** (≈ 380 × 800) sur fond Charbon pour les démonstrations ; en production, carte centrée de 440 px maximum sur fond Ivoire.
+- En-tête : logo + badge « Paiement sécurisé » (cadenas, surface succès).
+- **Carte marchand** blanche : nom, référence (`Commande #BYT-48292`), montant en Inter gras ; pour une marketplace, la répartition par vendeur dessous.
+- **Moyens de paiement** en lignes blanches avec icône à gauche (carte, Apple Pay, Google Pay) et logos à droite ; la ligne choisie a une bordure Charbon. Les champs carte n'apparaissent que pour « Carte bancaire » (`<label for>`, `aria-invalid`, `role="alert"`).
+- **Bouton principal** pleine largeur Vert Byte, texte Charbon : « Payer 129,00 € ».
+- Pied rassurant avec icône bouclier : « Vos paiements sont sécurisés et protégés par Byte. »
+
+### 6.3 Marketplace et site marchand de test (`apps/merchant-test-site`)
+
+- **En-tête :** logo, recherche arrondie centrée (« Rechercher un produit, un vendeur… »), panier avec compteur, avatar.
+- **Hero Charbon** avec rayons lumineux Vert Byte, titre en Inter gras blanc (« Des créateurs inspirants, des paiements sécurisés. »), bouton pilule Vert Byte « Découvrir ».
+- **8 catégories en tuiles rondes avec icône** au-dessus du libellé (*Mode, Maison, High-tech, Beauté, Sport, Culture, Enfants, Autres*).
+- **Vendeurs populaires :** cartes blanches avec visuel produit, nom, catégorie et note (★ 4,8).
+
+### 6.4 Cartes de statut (`packages/ui`)
+
+- Quatre variantes : surface et bordure du statut, **icône dans une pastille ronde pleine** (couleurs de la section 4), titre gras Charbon, sous-titre en gris accessible.
+- **Score de risque :** « 18 / 100 » en Inter gras, « Risque faible » aligné à droite, jauge de progression dessous.

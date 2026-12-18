@@ -1,0 +1,21 @@
+{
+  "feedbackId": "fb_00112233445566778899aabbccddeeff",
+  "contractVersion": "2.0.0",
+  "transactionId": "tx_01937f4a8b2c7d419e6a5c1b22048292",
+  "scoringId": "sc_5f2c9a1b7d3e4f60a8b9c0d1e2f3a4b5",
+  "correlationId": "corr_01937f4a8b2c7d419e6a5c1b22048292",
+  "eventType": "DISPUTE_RESOLVED",
+  "finalDecision": "ACCEPT",
+  "degradedMode": false,
+  "pspOutcome": "CAPTURED",
+  "threeDsOutcome": "NOT_REQUIRED",
+  "refundAmountCents": 0,
+  "cumulativeRefundedCents": 6000,
+  "refundReason": null,
+  "sellerReversals": [],
+  "disputed": true,
+  "disputeReason": "FRAUDULENT_USE",
+  "disputeOutcome": "LOST",
+  "disputeAmountCents": 6900,
+  "occurredAt": "2027-01-20T10:00:00.000Z"
+}

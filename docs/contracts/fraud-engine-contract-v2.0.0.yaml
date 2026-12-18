@@ -1,0 +1,721 @@
+openapi: 3.1.0
+info:
+  title: Byte <-> Data Team Fraud Scoring Interface Contract
+  version: 2.0.0
+  description: 'Contrat d''interface officiel (Contrat de Vérité) entre l''équipe Tech Lead (Dev — Byte) et l''équipe Data.
+
+    Règle absolue : aucune lecture/écriture directe dans les bases de l''autre équipe ; données strictement minimisées et
+    pseudonymisées (zéro PAN complet, zéro CVV, zéro PII en clair).
+
+    Budget de latence : moteur Data p95 <= 150 ms et p99 <= 220 ms à 50 req/s ; timeout client Dev 250 ms avec bascule en
+    mode dégradé ; décision de bout en bout côté Dev p95 < 300 ms.
+
+    Invariants métier non exprimables en JSON Schema : voir CONTRAT-VERITE-DEV-DATA-v2.md, section 4.5.
+
+    v2.0.0 : version MAJOR, candidate à la co-signature J3 (voir CHANGELOG.md).'
+x-governance:
+  contractVersion: 2.0.0
+  versioningPolicy: 'SemVer. Les validateurs acceptent toute version 2.x.y (motif ^2\.\d+\.\d+$). MINOR : ajout rétrocompatible,
+    déployé par le récepteur avant l''émetteur. MAJOR : rupture, nouvelle co-signature et support en parallèle d''au moins
+    un sprint. Procédure : CONTRAT-VERITE-DEV-DATA-v2.md, section 7.'
+  sla:
+    engineP95LatencyMs: 150
+    engineP99LatencyMs: 220
+    clientTimeoutMs: 250
+    endToEndDecisionP95Ms: 300
+    maxDegradedModeRate: 0.01
+    loadTestRps: 50
+security:
+- internalServiceAuth: []
+paths:
+  /health:
+    get:
+      summary: Health check for the Data fraud scoring service
+      security: []
+      responses:
+        '200':
+          description: Service healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - status
+                - service
+                - contractVersion
+                - modelVersion
+                properties:
+                  status:
+                    type: string
+                    enum:
+                    - ok
+                  service:
+                    type: string
+                    example: byte-fraud-engine
+                  contractVersion:
+                    $ref: '#/components/schemas/ContractVersion'
+                  modelVersion:
+                    type: string
+                    example: hgb-1.0.0
+  /v1/score:
+    post:
+      summary: Evaluate fraud risk for a transaction before PSP dispatch
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FraudScoringRequest'
+      responses:
+        '200':
+          description: Global and per-feature risk scores (0..100)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FraudScoringResponse'
+        '400':
+          $ref: '#/components/responses/ProblemError'
+        '401':
+          $ref: '#/components/responses/ProblemError'
+        '422':
+          $ref: '#/components/responses/ProblemError'
+        '429':
+          $ref: '#/components/responses/ProblemError'
+        '500':
+          $ref: '#/components/responses/ProblemError'
+        '503':
+          $ref: '#/components/responses/ProblemError'
+  /v1/feedback:
+    post:
+      summary: Send final decision, PSP result, refunds and simulated disputes back to Data
+      parameters:
+      - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FraudFeedbackRequest'
+      responses:
+        '202':
+          description: Feedback accepted (idempotent on feedbackId)
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - accepted
+                - feedbackId
+                properties:
+                  accepted:
+                    type: boolean
+                    const: true
+                  feedbackId:
+                    type: string
+        '400':
+          $ref: '#/components/responses/ProblemError'
+        '401':
+          $ref: '#/components/responses/ProblemError'
+        '422':
+          $ref: '#/components/responses/ProblemError'
+components:
+  securitySchemes:
+    internalServiceAuth:
+      type: http
+      scheme: bearer
+      description: Internal service-to-service bearer token shared via environment variables
+  parameters:
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: true
+      schema:
+        type: string
+        pattern: ^[A-Za-z0-9_-]{8,64}$
+  responses:
+    ProblemError:
+      description: RFC 7807 Problem Details error
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            required:
+            - type
+            - title
+            - status
+            - detail
+            - correlationId
+            properties:
+              type:
+                type: string
+                example: https://byte.dev/problems/contract-violation
+              title:
+                type: string
+              status:
+                type: integer
+              detail:
+                type: string
+              correlationId:
+                type: string
+  schemas:
+    SellerSplitSignal:
+      type: object
+      additionalProperties: false
+      required:
+      - sellerId
+      - grossCents
+      - sellerCountry
+      - sellerCategory
+      - sellerOnboardedAt
+      properties:
+        sellerId:
+          type: string
+          pattern: ^[a-z0-9_]{3,64}$
+          example: seller_01
+        grossCents:
+          type: integer
+          minimum: 1
+          example: 6900
+        sellerCountry:
+          type: string
+          pattern: ^[A-Z]{2}$
+          example: FR
+        sellerCategory:
+          type: string
+          minLength: 1
+          example: Maison & Déco
+        sellerOnboardedAt:
+          type: string
+          format: date-time
+          description: Date d'inscription du vendeur sur la marketplace, UTC.
+    FraudScoringRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - contractVersion
+      - transactionId
+      - correlationId
+      - merchantId
+      - isMarketplace
+      - sellerSplits
+      - amountCents
+      - currency
+      - settlementCurrency
+      - settlementAmountCents
+      - buyerEmailHash
+      - billingCountry
+      - shippingCountry
+      - ipCountry
+      - ipHash
+      - deviceFingerprintHash
+      - cardFingerprint
+      - cardBin6
+      - cardBrand
+      - isNewBuyer
+      - timestampIso
+      - cardCountry
+      - buyerAccountAgeDays
+      - isGuestCheckout
+      properties:
+        contractVersion:
+          $ref: '#/components/schemas/ContractVersion'
+        transactionId:
+          type: string
+          pattern: ^tx_[a-f0-9]{32}$
+        correlationId:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{8,64}$
+        merchantId:
+          type: string
+          pattern: ^merch_[a-z0-9_]{3,40}$
+          example: merch_bytemarket
+          description: Identifiant du référentiel (section 2). Ajouter un marchand ne change pas le schéma.
+        isMarketplace:
+          type: boolean
+          description: 'true : panier multi-vendeurs (angle B). false : vente directe, un seul sellerSplits.'
+        sellerSplits:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/SellerSplitSignal'
+          description: 'Invariants (section 4.5) : somme des grossCents = amountCents ; sellerId uniques ; tous les vendeurs
+            appartiennent à merchantId.'
+        amountCents:
+          type: integer
+          minimum: 1
+          description: Montant total du panier dans currency, en centimes entiers.
+        currency:
+          type: string
+          enum:
+          - EUR
+          - USD
+          - GBP
+          - CHF
+        settlementCurrency:
+          type: string
+          enum:
+          - EUR
+          - USD
+          - GBP
+          - CHF
+        settlementAmountCents:
+          type: integer
+          minimum: 1
+        buyerEmailHash:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        billingCountry:
+          type: string
+          pattern: ^[A-Z]{2}$
+        shippingCountry:
+          type: string
+          pattern: ^[A-Z]{2}$
+        ipCountry:
+          type: string
+          pattern: ^[A-Z]{2}$
+        ipHash:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        deviceFingerprintHash:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+          description: HMAC-SHA256(PSEUDONYM_PEPPER, deviceSignal), hex 64 car.
+        cardFingerprint:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        cardBin6:
+          type: string
+          pattern: ^[0-9]{6}$
+        cardBrand:
+          type: string
+          enum:
+          - VISA
+          - MASTERCARD
+          - AMEX
+          - UNKNOWN
+        cardCountry:
+          type: string
+          pattern: ^[A-Z]{2}$
+          description: pays d'émission de la carte, déduit du BIN côté Dev.
+        velocityTx1h:
+          type: integer
+          minimum: 0
+          description: 'Optionnel : Data recalcule la vélocité dans son stockage ; si envoyée, sert de contrôle croisé.'
+        velocityTx24h:
+          type: integer
+          minimum: 0
+          description: 'Optionnel : Data recalcule la vélocité dans son stockage ; si envoyée, sert de contrôle croisé.'
+        isNewBuyer:
+          type: boolean
+        buyerAccountAgeDays:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+          description: Ancienneté du compte acheteur en jours entiers (0 = créé aujourd'hui). Obligatoirement null si isGuestCheckout
+            = true, entier sinon.
+        isGuestCheckout:
+          type: boolean
+          description: true si paiement sans compte acheteur.
+        timestampIso:
+          type: string
+          format: date-time
+      allOf:
+      - if:
+          required:
+          - isGuestCheckout
+          properties:
+            isGuestCheckout:
+              const: true
+        then:
+          properties:
+            buyerAccountAgeDays:
+              type: 'null'
+        else:
+          properties:
+            buyerAccountAgeDays:
+              type: integer
+      - if:
+          required:
+          - isMarketplace
+          properties:
+            isMarketplace:
+              const: false
+        then:
+          properties:
+            sellerSplits:
+              maxItems: 1
+    FraudScoringResponse:
+      type: object
+      additionalProperties: false
+      required:
+      - contractVersion
+      - scoringId
+      - transactionId
+      - globalScore
+      - featureScores
+      - sellerRiskScores
+      - modelVersion
+      - latencyMs
+      properties:
+        contractVersion:
+          $ref: '#/components/schemas/ContractVersion'
+        scoringId:
+          type: string
+          pattern: ^sc_[a-f0-9]{32}$
+          description: Identifiant unique du scoring (journal d'audit Data), renvoyé dans /v1/feedback.
+        transactionId:
+          type: string
+          pattern: ^tx_[a-f0-9]{32}$
+        globalScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+        featureScores:
+          type: object
+          additionalProperties: false
+          required:
+          - amount
+          - country
+          - device
+          - velocity
+          - history
+          - seller_risk
+          properties:
+            amount:
+              type: integer
+              minimum: 0
+              maximum: 100
+            country:
+              type: integer
+              minimum: 0
+              maximum: 100
+            device:
+              type: integer
+              minimum: 0
+              maximum: 100
+            velocity:
+              type: integer
+              minimum: 0
+              maximum: 100
+            history:
+              type: integer
+              minimum: 0
+              maximum: 100
+              description: Historique acheteur et carte (ancienneté, achats et litiges passés).
+            seller_risk:
+              type: integer
+              minimum: 0
+              maximum: 100
+              description: Maximum des sellerRiskScores[].score du panier.
+          description: Scores par famille de données (0..100), issus des contributions SHAP positives regroupées par famille.
+        sellerRiskScores:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/SellerRiskScore'
+          description: Exactement un score par vendeur présent dans sellerSplits (angle B).
+        reasonCodes:
+          type: array
+          maxItems: 10
+          items:
+            $ref: '#/components/schemas/ReasonCode'
+        modelVersion:
+          type: string
+          pattern: ^[a-z]+-\d+\.\d+\.\d+$
+          example: hgb-1.0.0
+        latencyMs:
+          type: number
+          minimum: 0
+    SellerRefundReversalSignal:
+      type: object
+      additionalProperties: false
+      required:
+      - sellerId
+      - grossRefundCents
+      properties:
+        sellerId:
+          type: string
+          pattern: ^[a-z0-9_]{3,64}$
+          example: seller_01
+        grossRefundCents:
+          type: integer
+          minimum: 1
+      description: Part d'UNE opération de remboursement imputée à un vendeur.
+    FraudFeedbackRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - feedbackId
+      - contractVersion
+      - transactionId
+      - scoringId
+      - correlationId
+      - eventType
+      - finalDecision
+      - degradedMode
+      - pspOutcome
+      - threeDsOutcome
+      - refundAmountCents
+      - cumulativeRefundedCents
+      - refundReason
+      - disputed
+      - disputeReason
+      - disputeOutcome
+      - disputeAmountCents
+      - occurredAt
+      properties:
+        feedbackId:
+          type: string
+          pattern: ^fb_[a-f0-9]{32}$
+        contractVersion:
+          $ref: '#/components/schemas/ContractVersion'
+        transactionId:
+          type: string
+          pattern: ^tx_[a-f0-9]{32}$
+        scoringId:
+          type:
+          - string
+          - 'null'
+          pattern: ^sc_[a-f0-9]{32}$
+          description: scoringId reçu de /v1/score. Obligatoirement null si degradedMode = true, renseigné sinon.
+        correlationId:
+          type: string
+          pattern: ^[A-Za-z0-9_-]{8,64}$
+        eventType:
+          type: string
+          enum:
+          - DECISION_FINALIZED
+          - PSP_SETTLED
+          - REFUND_SETTLED
+          - DISPUTE_OPENED
+          - DISPUTE_RESOLVED
+        finalDecision:
+          type: string
+          enum:
+          - ACCEPT
+          - CHALLENGE_3DS
+          - MANUAL_REVIEW_APPROVED
+          - MANUAL_REVIEW_REJECTED
+          - REFUSE
+        degradedMode:
+          type: boolean
+        pspOutcome:
+          type: string
+          enum:
+          - CAPTURED
+          - BANK_REFUSAL
+          - INSUFFICIENT_FUNDS
+          - TIMEOUT
+          - NOT_SENT
+        threeDsOutcome:
+          type: string
+          enum:
+          - SUCCEEDED
+          - FAILED
+          - ABANDONED
+          - NOT_REQUIRED
+          description: Résultat de l'authentification forte simulée (NOT_REQUIRED si pas de 3-D Secure).
+        refundAmountCents:
+          type: integer
+          minimum: 0
+          description: Montant de CETTE opération de remboursement. >= 1 si eventType = REFUND_SETTLED, 0 sinon. Égal à la
+            somme des sellerReversals[].grossRefundCents.
+        cumulativeRefundedCents:
+          type: integer
+          minimum: 0
+          description: Total remboursé sur la transaction après cet événement (opération courante incluse). Jamais supérieur
+            au montant capturé. N'inclut pas les contestations.
+        refundReason:
+          type:
+          - string
+          - 'null'
+          enum:
+          - CUSTOMER_REQUEST
+          - FRAUD_SUSPECTED
+          - SELLER_ISSUE
+          - DUPLICATE
+          - OTHER
+          - null
+          description: Cause du remboursement (FRAUD_SUSPECTED sert d'étiquette de fraude à Data). Renseignée si eventType
+            = REFUND_SETTLED, null sinon.
+        sellerReversals:
+          type: array
+          items:
+            $ref: '#/components/schemas/SellerRefundReversalSignal'
+          description: Détail par vendeur de CETTE opération de remboursement. Requis et non vide si eventType = REFUND_SETTLED,
+            vide ou absent sinon.
+        disputed:
+          type: boolean
+        disputeReason:
+          type:
+          - string
+          - 'null'
+          enum:
+          - FRAUDULENT_USE
+          - NOT_RECEIVED
+          - NOT_AS_DESCRIBED
+          - DUPLICATE
+          - OTHER
+          - null
+          description: Motif de contestation ; null si disputed = false.
+        disputeOutcome:
+          type:
+          - string
+          - 'null'
+          enum:
+          - PENDING
+          - WON
+          - LOST
+          - null
+          description: Issue de la contestation (WON = gagnée par le marchand, LOST = perdue) ; null si disputed = false.
+        disputeAmountCents:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+          description: Montant contesté (chargeback simulé), distinct des remboursements. Renseigné si disputed = true, null
+            sinon.
+        occurredAt:
+          type: string
+          format: date-time
+      allOf:
+      - if:
+          required:
+          - eventType
+          properties:
+            eventType:
+              const: REFUND_SETTLED
+        then:
+          required:
+          - sellerReversals
+          properties:
+            refundAmountCents:
+              minimum: 1
+            cumulativeRefundedCents:
+              minimum: 1
+            sellerReversals:
+              minItems: 1
+            refundReason:
+              type: string
+        else:
+          properties:
+            refundAmountCents:
+              const: 0
+            sellerReversals:
+              maxItems: 0
+            refundReason:
+              type: 'null'
+      - if:
+          required:
+          - disputed
+          properties:
+            disputed:
+              const: true
+        then:
+          properties:
+            disputeReason:
+              type: string
+            disputeOutcome:
+              type: string
+            disputeAmountCents:
+              type: integer
+        else:
+          properties:
+            disputeReason:
+              type: 'null'
+            disputeOutcome:
+              type: 'null'
+            disputeAmountCents:
+              type: 'null'
+      - if:
+          required:
+          - eventType
+          properties:
+            eventType:
+              const: DISPUTE_OPENED
+        then:
+          properties:
+            disputed:
+              const: true
+            disputeOutcome:
+              const: PENDING
+      - if:
+          required:
+          - eventType
+          properties:
+            eventType:
+              const: DISPUTE_RESOLVED
+        then:
+          properties:
+            disputed:
+              const: true
+            disputeOutcome:
+              enum:
+              - WON
+              - LOST
+      - if:
+          required:
+          - degradedMode
+          properties:
+            degradedMode:
+              const: true
+        then:
+          properties:
+            scoringId:
+              type: 'null'
+        else:
+          properties:
+            scoringId:
+              type: string
+    ContractVersion:
+      type: string
+      pattern: ^2\.\d+\.\d+$
+      example: 2.0.0
+      description: Version SemVer du contrat. Toute version 2.x.y est acceptée ; une version 1.x.y ou 3.x.y est rejetée en
+        422.
+    SellerRiskScore:
+      type: object
+      additionalProperties: false
+      required:
+      - sellerId
+      - score
+      properties:
+        sellerId:
+          type: string
+          pattern: ^[a-z0-9_]{3,64}$
+          example: seller_02
+        score:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Score de risque du vendeur (0 = sûr, 100 = vendeur frauduleux certain).
+        reasonCodes:
+          type: array
+          maxItems: 5
+          items:
+            $ref: '#/components/schemas/ReasonCode'
+    ReasonCode:
+      type: string
+      pattern: ^[A-Z0-9_]{3,40}$
+      description: Code explicatif court ; catalogue dans x-reason-codes.
+x-reason-codes:
+  AMOUNT_ABOVE_HABIT: Montant très supérieur à l'habitude de l'acheteur ou de la carte
+  AMOUNT_ABOVE_MERCHANT_AVG: Montant très supérieur au panier moyen du marchand
+  IP_BILLING_MISMATCH: Pays de l'IP différent du pays de facturation
+  CARD_IP_MISMATCH: Pays de la carte différent du pays de l'IP
+  SHIPPING_BILLING_MISMATCH: Pays de livraison différent du pays de facturation
+  NEW_DEVICE: Appareil jamais vu pour cet acheteur
+  SHARED_DEVICE: Appareil utilisé par plusieurs cartes ou e-mails
+  HIGH_VELOCITY_CARD: Nombreuses tentatives sur la même carte
+  HIGH_VELOCITY_IP: Nombreuses tentatives depuis la même IP
+  NEW_ACCOUNT: Compte acheteur très récent
+  PAST_DISPUTES: Litiges passés sur l'acheteur ou la carte
+  HIGH_SELLER_RISK: Vendeur au risque élevé
+  NEW_SELLER_HIGH_VOLUME: Vendeur récent avec un volume de ventes inhabituel
+  BUYER_SELLER_LINK: Acheteur lié au vendeur (appareil ou IP partagés)
+  CONSISTENT_GEO: Géographie cohérente (signal rassurant)
+  LOW_VELOCITY: Vélocité normale (signal rassurant)
+  RULES_FALLBACK: Score calculé par les règles de secours (modèle indisponible)

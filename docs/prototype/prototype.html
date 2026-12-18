@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>byte — Prototype interactif J3 | Plateforme de paiement marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Tokens du design system byte. Toute couleur du fichier passe par ces tokens.
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              byte: {
+                charcoal: "#0F0F10",
+                ink: "#18181B",
+                ivory: "#FAF7F0",
+                "ivory-deep": "#F3EFE6",
+                lime: "#D6FF3E",
+                "lime-hover": "#C8F529",
+                "warm-gray": "#A7A49D",
+                "warm-gray-accessible": "#5C5954",
+                graphite: "#2A2A2E",
+                "graphite-hover": "#3A3A40",
+                white: "#FFFFFF",
+                line: "#E7E3DA",
+                "line-strong": "#D4CFC4",
+                success: "#22C55E",
+                "success-surface": "#ECFDF5",
+                "success-border": "#A7F3D0",
+                "success-text": "#15803D",
+                error: "#EF4444",
+                "error-surface": "#FEF2F2",
+                "error-border": "#FECACA",
+                "error-text": "#B91C1C",
+                warning: "#F59E0B",
+                "warning-surface": "#FFFBEB",
+                "warning-border": "#FDE68A",
+                "warning-text": "#92400E",
+                info: "#3B82F6",
+                "info-surface": "#EFF6FF",
+                "info-border": "#BFDBFE",
+                "info-text": "#1D4ED8",
+                visa: "#1A1F71",
+              },
+            },
+            fontFamily: {
+              brand: ["Oswald", "Arial Narrow", "sans-serif"],
+              sans: ["Inter", "system-ui", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            borderRadius: { card: "16px", control: "12px", pill: "9999px" },
+          },
+        },
+      };
+    </script>
+    <style>
+      body { font-family: "Inter", system-ui, sans-serif; }
+      :focus-visible { outline: 2px solid #0f0f10; outline-offset: 2px; }
+      .on-dark :focus-visible, .dark :focus-visible { outline-color: #d6ff3e; }
+      /* Logo : mot-symbole condensé gras + double aile en haut à droite, comme sur la planche. */
+      .logo { display: inline-flex; align-items: flex-start; line-height: 1; }
+      .logo .wordmark { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 600; letter-spacing: -0.035em; line-height: 0.82; }
+      .logo .wing { width: 0.42em; height: 0.42em; margin-left: 0.03em; margin-top: -0.06em; flex: none; }
+      .tagline { letter-spacing: 0.22em; }
+    </style>
+  </head>
+  <body class="min-h-screen bg-byte-ivory text-byte-charcoal antialiased transition-colors duration-200 dark:bg-byte-charcoal dark:text-byte-white">
+    <svg width="0" height="0" class="absolute" aria-hidden="true">
+      <!-- Double aile : deux feuilles inclinées, coins arrondis en haut à gauche et en bas à droite (icône app). -->
+      <symbol id="byte-wing" viewBox="0 0 32 32">
+        <path d="M31 2 23.2 12.6Q21.6 14.6 19 14.6H5.6l5.9-9.8Q13.2 2 16.2 2Z" fill="#D6FF3E" />
+        <path d="M25.6 17.4 17.8 28Q16.2 30 13.6 30H.2l5.9-9.8q1.7-2.8 4.7-2.8Z" fill="#D6FF3E" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="icon-hourglass" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></symbol>
+      <symbol id="icon-gauge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 12 15.5 8.5M12 6v1.2M6 12h1.2M18 12h-1.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2" /></symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="m8.8 12 2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M13 2 5 13.5h6L10 22l9-12h-6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></symbol>
+      <symbol id="icon-bars" viewBox="0 0 24 24"><path d="M5 20v-5M10 20v-8M15 20v-11M20 20V4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15ZM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="icon-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></symbol>
+      <symbol id="icon-list" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.7" /></symbol>
+      <symbol id="icon-users" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7" /><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7" /><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7" /><rect x="13" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7" /></symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7" /></symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></symbol>
+      <symbol id="icon-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+      <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6ZM9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" fill="none" stroke="currentColor" stroke-width="1.8" /></symbol>
+      <symbol id="icon-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M3 10h18M7 15h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></symbol>
+      <symbol id="icon-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M16 12.5h2" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
+      <symbol id="cat-mode" viewBox="0 0 24 24"><path d="M9 4 4.5 6.5 6 10.5l2-1V20h8V9.5l2 1 1.5-4L15 4c-.5 1.5-1.6 2.3-3 2.3S9.5 5.5 9 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></symbol>
+      <symbol id="cat-maison" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></symbol>
+      <symbol id="cat-tech" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></symbol>
+      <symbol id="cat-beaute" viewBox="0 0 24 24"><rect x="8" y="9" width="8" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M10 9V6h4v3M11 3.5h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></symbol>
+      <symbol id="cat-sport" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12 4c2.5 2.2 3.5 5 3.5 8s-1 5.8-3.5 8M12 4c-2.5 2.2-3.5 5-3.5 8s1 5.8 3.5 8M4.5 9.5h15M4.5 14.5h15" fill="none" stroke="currentColor" stroke-width="1.3" /></symbol>
+      <symbol id="cat-culture" viewBox="0 0 24 24"><path d="M4 5.5c2.7-.8 5.3-.3 8 1.5 2.7-1.8 5.3-2.3 8-1.5V19c-2.7-.8-5.3-.3-8 1.5-2.7-1.8-5.3-2.3-8-1.5ZM12 7v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></symbol>
+      <symbol id="cat-enfants" viewBox="0 0 24 24"><circle cx="12" cy="13" r="6" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="7" cy="6.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="17" cy="6.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M10 12h.01M14 12h.01M10.5 15.5c.9.7 2.1.7 3 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+      <symbol id="cat-autres" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M8 12h.01M12 12h.01M16 12h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></symbol>
+      <linearGradient id="fold-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A2A2E" /><stop offset=".5" stop-color="#121214" /><stop offset="1" stop-color="#050506" /></linearGradient>
+      <linearGradient id="fold-sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0" /><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".16" /><stop offset="1" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient>
+      <linearGradient id="edge-lime" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D6FF3E" stop-opacity="0" /><stop offset=".5" stop-color="#D6FF3E" /><stop offset="1" stop-color="#D6FF3E" stop-opacity="0" /></linearGradient>
+      <linearGradient id="fold-ivory" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF7F0" stop-opacity=".95" /><stop offset="1" stop-color="#A7A49D" stop-opacity=".35" /></linearGradient>
+      <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" /></filter>
+    </svg>
+
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-byte-lime focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-byte-charcoal">Aller au contenu</a>
+
+    <header class="on-dark sticky top-0 z-30 border-b border-byte-graphite bg-byte-charcoal px-4 py-3 text-byte-white">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
+        <span class="logo text-[28px]" role="img" aria-label="byte"><span class="wordmark text-byte-white">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg></span>
+        <nav aria-label="Écrans du prototype" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-nav="brand" class="nav-btn">Marque</button>
+          <button type="button" data-nav="fraud-backoffice" class="nav-btn">Back-office &amp; fraude</button>
+          <button type="button" data-nav="checkout" class="nav-btn">Page de paiement</button>
+          <button type="button" data-nav="three-ds" class="nav-btn">3-D Secure</button>
+          <button type="button" data-nav="payment-link-qr" class="nav-btn">Lien &amp; QR code</button>
+          <button type="button" data-nav="marketplace" class="nav-btn">Marketplace &amp; vendeur</button>
+          <button type="button" id="theme-toggle" aria-pressed="false" class="ml-1 rounded-control border border-byte-graphite px-2.5 py-1.5 text-xs text-byte-lime hover:bg-byte-graphite">Thème sombre</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <!-- ÉCRAN 0 : COUVERTURE DE MARQUE -->
+      <section data-screen="brand" aria-labelledby="brand-title" class="screen-panel">
+        <div class="on-dark relative overflow-hidden rounded-card bg-byte-charcoal text-byte-white">
+          <svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" fill="none">
+            <path d="M-50 90C260 40 520 160 700 330 850 470 1000 560 1260 600L1260 700-50 700Z" fill="url(#fold-dark)" />
+            <path d="M-50 90C260 40 520 160 700 330 850 470 1000 560 1260 600" stroke="url(#fold-sheen)" stroke-width="40" />
+            <path d="M620 -40C760 120 860 240 1000 300 1100 345 1180 350 1260 340L1260 -40Z" fill="url(#fold-dark)" />
+            <path d="M720 -40C840 140 980 260 1260 300" stroke="url(#edge-lime)" stroke-width="10" filter="url(#glow)" />
+            <path d="M720 -40C840 140 980 260 1260 300" stroke="url(#edge-lime)" stroke-width="2.5" />
+            <path d="M-60 520C200 470 360 520 520 640" stroke="url(#edge-lime)" stroke-width="8" filter="url(#glow)" opacity=".7" />
+            <path d="M-60 520C200 470 360 520 520 640" stroke="url(#edge-lime)" stroke-width="2" opacity=".9" />
+          </svg>
+          <div class="relative px-8 pb-10 pt-16 sm:px-14 sm:pt-24">
+            <h1 id="brand-title" class="flex flex-wrap items-center gap-8">
+              <span class="logo text-[120px] sm:text-[150px]" role="img" aria-label="byte"><span class="wordmark text-byte-ivory">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg></span>
+              <span class="tagline border-l border-byte-warm-gray/60 pl-8 text-lg font-light uppercase leading-relaxed text-byte-ivory sm:text-xl">Le paiement<br />qui fait avancer<br />vos ambitions</span>
+            </h1>
+            <ul class="mt-16 grid gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-byte-warm-gray/30">
+              <li class="flex flex-col items-center px-6 text-center"><svg class="h-8 w-8 text-byte-ivory" aria-hidden="true"><use href="#icon-bolt" /></svg><p class="mt-3 text-lg font-semibold">Simple</p><p class="mt-1 text-sm text-byte-warm-gray">Une expérience fluide</p></li>
+              <li class="flex flex-col items-center px-6 text-center"><svg class="h-8 w-8 text-byte-ivory" aria-hidden="true"><use href="#icon-shield" /></svg><p class="mt-3 text-lg font-semibold">Sécurisé</p><p class="mt-1 text-sm text-byte-warm-gray">La confiance à chaque paiement</p></li>
+              <li class="flex flex-col items-center px-6 text-center"><svg class="h-8 w-8 text-byte-ivory" aria-hidden="true"><use href="#icon-bars" /></svg><p class="mt-3 text-lg font-semibold">Intelligent</p><p class="mt-1 text-sm text-byte-warm-gray">L'IA au service de votre croissance</p></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-6 grid gap-4 md:grid-cols-[auto_1fr]">
+          <div class="on-dark flex items-center justify-center rounded-card bg-byte-charcoal p-8">
+            <div class="flex h-32 w-32 items-center justify-center rounded-[30px] border border-byte-lime/40 bg-gradient-to-br from-byte-graphite to-byte-charcoal shadow-[0_0_30px_-4px_rgba(214,255,62,0.45)]" role="img" aria-label="Icône de l'application byte"><svg class="h-16 w-16" aria-hidden="true"><use href="#byte-wing" /></svg></div>
+          </div>
+          <div class="grid gap-3 rounded-card border border-byte-line bg-byte-white p-6 text-byte-charcoal sm:grid-cols-3 lg:grid-cols-6">
+            <div><div class="h-14 rounded-control border border-byte-line bg-byte-charcoal"></div><p class="mt-2 text-xs font-semibold">Charbon</p><p class="font-mono text-[11px] text-byte-warm-gray-accessible">#0F0F10</p></div>
+            <div><div class="h-14 rounded-control border border-byte-line bg-byte-ivory"></div><p class="mt-2 text-xs font-semibold">Ivoire</p><p class="font-mono text-[11px] text-byte-warm-gray-accessible">#FAF7F0</p></div>
+            <div><div class="h-14 rounded-control border border-byte-line bg-byte-lime"></div><p class="mt-2 text-xs font-semibold">Vert Byte</p><p class="font-mono text-[11px] text-byte-warm-gray-accessible">#D6FF3E</p></div>
+            <div><div class="h-14 rounded-control border border-byte-line bg-byte-warm-gray"></div><p class="mt-2 text-xs font-semibold">Gris chaud</p><p class="font-mono text-[11px] text-byte-warm-gray-accessible">#A7A49D</p></div>
+            <div><div class="h-14 rounded-control border border-byte-line bg-byte-graphite"></div><p class="mt-2 text-xs font-semibold">Graphite</p><p class="font-mono text-[11px] text-byte-warm-gray-accessible">#2A2A2E</p></div>
+            <div><div class="h-14 rounded-control border border-byte-line bg-byte-white"></div><p class="mt-2 text-xs font-semibold">Blanc</p><p class="font-mono text-[11px] text-byte-warm-gray-accessible">#FFFFFF</p></div>
+          </div>
+        </div>
+        <h2 class="mt-8 text-sm font-semibold uppercase tracking-[0.18em] text-byte-warm-gray-accessible dark:text-byte-warm-gray">Cartes de statut</h2>
+          <div class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <div class="flex items-center gap-4 rounded-card border border-byte-success-border bg-byte-success-surface p-4 text-byte-charcoal"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-byte-success-text text-byte-white"><svg class="h-6 w-6" aria-hidden="true"><use href="#icon-check" /></svg></span><div><p class="text-sm font-semibold">Paiement accepté</p><p class="mt-0.5 text-xs text-byte-warm-gray-accessible">La transaction a été validée.</p></div></div>
+            <div class="flex items-center gap-4 rounded-card border border-byte-warning-border bg-byte-warning-surface p-4 text-byte-charcoal"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-byte-warning text-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#icon-hourglass" /></svg></span><div><p class="text-sm font-semibold">En vérification</p><p class="mt-0.5 text-xs text-byte-warm-gray-accessible">Analyse en cours par notre système.</p></div></div>
+            <div class="flex items-center gap-4 rounded-card border border-byte-error-border bg-byte-error-surface p-4 text-byte-charcoal"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-byte-error text-byte-white"><svg class="h-6 w-6" aria-hidden="true"><use href="#icon-x" /></svg></span><div><p class="text-sm font-semibold">Paiement refusé</p><p class="mt-0.5 text-xs text-byte-warm-gray-accessible">Risque de fraude détecté.</p></div></div>
+            <div class="rounded-card border border-byte-info-border bg-byte-info-surface p-4 text-byte-charcoal">
+              <div class="flex items-center gap-4">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-byte-info text-byte-white"><svg class="h-6 w-6" aria-hidden="true"><use href="#icon-gauge" /></svg></span>
+                <div class="flex-1"><p class="text-sm font-semibold">Score de risque</p><p class="flex items-baseline justify-between gap-2"><span class="whitespace-nowrap text-2xl font-bold tracking-tight">18 <span class="font-medium text-byte-warm-gray-accessible">/ 100</span></span><span class="whitespace-nowrap text-xs text-byte-warm-gray-accessible">Risque faible</span></p></div>
+              </div>
+              <div class="mt-3 h-2 rounded-pill bg-byte-white" role="presentation"><div class="h-2 w-[18%] rounded-pill bg-byte-success"></div></div>
+            </div>
+          </div>
+      </section>
+
+      <!-- ÉCRAN 1 : BACK-OFFICE -->
+      <section data-screen="fraud-backoffice" aria-labelledby="bo-title" class="screen-panel hidden">
+        <div class="grid overflow-hidden rounded-card border border-byte-line bg-byte-ivory dark:border-byte-graphite dark:bg-byte-ink lg:grid-cols-[230px_1fr]">
+          <aside aria-label="Menu du back-office" class="on-dark flex flex-col justify-between bg-byte-charcoal p-5 text-byte-white">
+            <div>
+              <span class="logo mb-10 text-[34px]" role="img" aria-label="byte"><span class="wordmark text-byte-white">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg></span>
+              <ul class="space-y-1 text-sm">
+                <li><a href="#" aria-current="page" class="flex items-center gap-3 rounded-control bg-byte-white px-3 py-2.5 font-medium text-byte-charcoal shadow-sm"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-home" /></svg>Tableau de bord</a></li>
+                <li><a href="#" class="flex items-center gap-3 rounded-control px-3 py-2.5 text-byte-ivory/85 hover:bg-byte-graphite"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-list" /></svg>Transactions</a></li>
+                <li><a href="#" class="flex items-center gap-3 rounded-control px-3 py-2.5 text-byte-ivory/85 hover:bg-byte-graphite"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-users" /></svg>Vendeurs <span class="ml-auto rounded-pill bg-byte-graphite px-2 text-[11px]">13</span></a></li>
+                <li><a href="#" class="flex items-center gap-3 rounded-control px-3 py-2.5 text-byte-ivory/85 hover:bg-byte-graphite"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-pin" /></svg>Fraude <span class="ml-auto rounded-pill bg-byte-lime px-2 text-[11px] font-semibold text-byte-charcoal">3</span></a></li>
+                <li><a href="#" class="flex items-center gap-3 rounded-control px-3 py-2.5 text-byte-ivory/85 hover:bg-byte-graphite"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-clock" /></svg>Remboursements</a></li>
+                <li><a href="#" class="flex items-center gap-3 rounded-control px-3 py-2.5 text-byte-ivory/85 hover:bg-byte-graphite"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-gear" /></svg>Paramètres</a></li>
+              </ul>
+            </div>
+            <div class="mt-10 rounded-control bg-byte-graphite p-3 text-xs">
+              <p class="font-semibold">Moteur de fraude Data</p>
+              <p class="mt-1 text-byte-warm-gray">Contrat v2.0.0 · p95 ≤ 150 ms · coupure 250 ms</p>
+              <button type="button" id="degraded-toggle" aria-pressed="false" class="mt-3 w-full rounded-control bg-byte-lime px-2.5 py-2 font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Simuler un délai &gt; 250 ms</button>
+            </div>
+          </aside>
+
+          <div class="space-y-5 p-6">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <h1 id="bo-title" class="text-2xl font-semibold tracking-tight">Bonjour, Alex</h1>
+                <p class="mt-0.5 text-sm text-byte-warm-gray-accessible dark:text-byte-warm-gray">Voici un aperçu de votre activité aujourd'hui.</p>
+              </div>
+              <div class="flex flex-col items-end gap-3">
+                <div class="flex items-center gap-4">
+                  <button type="button" aria-label="Notifications : 3 nouvelles" class="relative rounded-control p-2 hover:bg-byte-ivory-deep dark:hover:bg-byte-graphite"><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-bell" /></svg><span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-byte-error" aria-hidden="true"></span></button>
+                  <div class="flex items-center gap-2.5">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-byte-charcoal text-xs font-semibold text-byte-lime ring-2 ring-byte-white dark:ring-byte-graphite" aria-hidden="true">AM</span>
+                    <div><p class="text-sm font-semibold leading-tight">Alex Martin</p><p class="text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">Administrateur</p></div>
+                  </div>
+                </div>
+                <button type="button" class="flex items-center gap-2 rounded-control border border-byte-line bg-byte-white px-3 py-2 text-xs font-medium dark:border-byte-graphite dark:bg-byte-graphite">1–30 nov. 2026 <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-chevron" /></svg></button>
+              </div>
+            </div>
+
+            <div id="degraded-banner" role="status" class="hidden items-start gap-3 rounded-card border border-byte-warning-border bg-byte-warning-surface p-4 text-sm text-byte-warning-text">
+              <svg class="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true"><use href="#icon-hourglass" /></svg>
+              <p><strong>Mode dégradé actif :</strong> le moteur de fraude n'a pas répondu sous 250 ms. Décision de repli du marchand : <span class="font-mono font-semibold">MANUAL_REVIEW</span>, marquée <span class="font-mono">degradedMode: true</span>. Aucun débit avant décision.</p>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite dark:bg-byte-graphite"><p class="text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Volume total</p><p class="mt-2 text-[26px] font-semibold tracking-tight">128 450 €</p><p class="mt-2 inline-flex rounded-pill bg-byte-success-surface px-2 py-0.5 text-xs font-semibold text-byte-success-text">↑ +12 %</p></article>
+              <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite dark:bg-byte-graphite"><p class="text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Transactions</p><p class="mt-2 text-[26px] font-semibold tracking-tight">1 248</p><p class="mt-2 inline-flex rounded-pill bg-byte-success-surface px-2 py-0.5 text-xs font-semibold text-byte-success-text">↑ +8 %</p></article>
+              <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite dark:bg-byte-graphite"><p class="text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Taux d'acceptation</p><p class="mt-2 text-[26px] font-semibold tracking-tight">97,2 %</p><p class="mt-2 inline-flex rounded-pill bg-byte-success-surface px-2 py-0.5 text-xs font-semibold text-byte-success-text">↑ +1,4 pt</p></article>
+              <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite dark:bg-byte-graphite"><p class="text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Alertes fraude</p><p class="mt-2 text-[26px] font-semibold tracking-tight">12</p><p class="mt-2 inline-flex rounded-pill bg-byte-error-surface px-2 py-0.5 text-xs font-semibold text-byte-error-text">↓ −32 %</p></article>
+            </div>
+
+            <div class="rounded-card border border-byte-line bg-byte-white p-6 dark:border-byte-graphite dark:bg-byte-graphite">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 class="text-lg font-semibold">File de validation manuelle</h2>
+                  <p class="text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">Scores fournis par le moteur de l'équipe Data. Seules les transactions acceptées ici partent au PSP.</p>
+                </div>
+                <span class="rounded-control bg-byte-ivory px-2.5 py-1 font-mono text-xs text-byte-charcoal">accepter ≤ 30 · 3DS ≤ 65 · refuser ≥ 85</span>
+              </div>
+              <div class="mt-4 rounded-control border border-byte-warning-border bg-byte-warning-surface p-4 text-byte-charcoal">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <span class="font-mono text-xs font-semibold">#BYT-48310</span>
+                    <span class="ml-2 text-sm font-semibold">449,00 € · ByteMarket</span>
+                    <p class="mt-1 text-xs text-byte-warm-gray-accessible">Règle déclenchée : <code class="font-mono">country = 82</code> (seuil 75) → validation manuelle</p>
+                    <p class="mt-2 flex flex-wrap gap-1.5">
+                      <span class="rounded-pill border border-byte-error-border bg-byte-white px-2 py-0.5 text-[11px] font-medium text-byte-error-text">IP_BILLING_MISMATCH · Incohérence pays IP / facturation</span>
+                      <span class="rounded-pill border border-byte-line bg-byte-white px-2 py-0.5 text-[11px] font-medium">NEW_DEVICE · Appareil jamais vu</span>
+                    </p>
+                  </div>
+                  <div class="text-right"><p class="text-3xl font-bold leading-none tracking-tight">72 <span class="text-lg font-medium text-byte-warm-gray-accessible">/ 100</span></p><p class="mt-1 font-mono text-[11px] text-byte-warm-gray-accessible">hgb-1.0.0 · contrat 2.0.0</p></div>
+                </div>
+                <div class="mt-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-6" role="list" aria-label="Scores par famille de données">
+                  <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs"><div class="flex justify-between"><span>Montant</span><strong>64</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[64%] rounded-pill bg-byte-warning"></div></div></div>
+                  <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs ring-2 ring-byte-error"><div class="flex justify-between"><span>Géographie</span><strong class="text-byte-error-text">82 ▲</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[82%] rounded-pill bg-byte-error"></div></div></div>
+                  <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs"><div class="flex justify-between"><span>Appareil</span><strong>45</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[45%] rounded-pill bg-byte-warning"></div></div></div>
+                  <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs"><div class="flex justify-between"><span>Vélocité</span><strong>58</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[58%] rounded-pill bg-byte-warning"></div></div></div>
+                  <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs"><div class="flex justify-between"><span>Historique</span><strong>31</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[31%] rounded-pill bg-byte-success"></div></div></div>
+                  <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs"><div class="flex justify-between"><span>Vendeur</span><strong>22</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[22%] rounded-pill bg-byte-success"></div></div></div>
+                </div>
+                <p class="mt-2 font-mono text-[11px] text-byte-warm-gray-accessible">Score par vendeur : seller_02 TechLab = 22 · Vendeur = maximum des scores vendeurs du panier</p>
+                <div class="mt-4 flex flex-wrap items-end gap-3">
+                  <div class="min-w-[220px] flex-1"><label for="review-reason" class="block text-xs font-medium">Motif de la décision (obligatoire, tracé)</label><input id="review-reason" type="text" value="Client vérifié par téléphone — commande légitime" aria-describedby="manual-review-feedback" class="mt-1 w-full rounded-lg border border-byte-line-strong bg-byte-white px-3 py-2 text-xs text-byte-charcoal" /></div>
+                  <button type="button" data-review="APPROVED" class="rounded-control bg-byte-lime px-4 py-2 text-xs font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Accepter &amp; envoyer au PSP</button>
+                  <button type="button" data-review="REJECTED" class="rounded-control bg-byte-charcoal px-4 py-2 text-xs font-semibold text-byte-white hover:bg-byte-graphite">Refuser la transaction</button>
+                </div>
+                <p id="manual-review-feedback" role="status" class="mt-2 hidden text-xs font-semibold"></p>
+              </div>
+            </div>
+
+            <div class="grid gap-4 xl:grid-cols-[1.55fr_1fr]">
+              <figure class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite dark:bg-byte-graphite">
+                <figcaption class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-sm font-semibold">Volume des transactions</span>
+                  <span class="flex gap-3 text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">
+                    <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-byte-charcoal dark:bg-byte-white" aria-hidden="true"></span>Carte</span>
+                    <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-byte-lime" aria-hidden="true"></span>Wallets</span>
+                    <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-byte-warm-gray" aria-hidden="true"></span>Lien &amp; QR</span>
+                  </span>
+                </figcaption>
+                <div class="relative mt-4 h-44" role="img" aria-label="Transactions par jour en novembre 2026, par moyen de paiement : la carte domine, pic le 27 novembre (Black Friday).">
+                  <div class="absolute inset-0 flex flex-col justify-between" aria-hidden="true">
+                    <div class="flex items-center gap-2"><span class="w-6 text-right font-mono text-[10px] text-byte-warm-gray-accessible dark:text-byte-warm-gray">60</span><span class="h-px flex-1 bg-byte-line dark:bg-byte-graphite-hover"></span></div>
+                    <div class="flex items-center gap-2"><span class="w-6 text-right font-mono text-[10px] text-byte-warm-gray-accessible dark:text-byte-warm-gray">40</span><span class="h-px flex-1 bg-byte-line dark:bg-byte-graphite-hover"></span></div>
+                    <div class="flex items-center gap-2"><span class="w-6 text-right font-mono text-[10px] text-byte-warm-gray-accessible dark:text-byte-warm-gray">20</span><span class="h-px flex-1 bg-byte-line dark:bg-byte-graphite-hover"></span></div>
+                    <div class="flex items-center gap-2"><span class="w-6 text-right font-mono text-[10px] text-byte-warm-gray-accessible dark:text-byte-warm-gray">0</span><span class="h-px flex-1 bg-byte-line dark:bg-byte-graphite-hover"></span></div>
+                  </div>
+                  <div id="volume-chart" class="absolute bottom-[7px] left-8 right-0 top-[7px] flex items-end gap-[3px]"></div>
+                </div>
+                <div class="ml-8 mt-2 flex justify-between font-mono text-[10px] text-byte-warm-gray-accessible dark:text-byte-warm-gray"><span>1</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span></div>
+              </figure>
+
+              <figure class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite dark:bg-byte-graphite">
+                <figcaption class="text-sm font-semibold">Répartition par statut</figcaption>
+                <div class="mt-4 flex items-center gap-6">
+                  <div class="relative h-36 w-36 shrink-0">
+                    <svg viewBox="0 0 42 42" class="h-full w-full -rotate-90" role="img" aria-label="1 248 transactions : 97,2 % acceptées, 1,9 % en vérification, 0,9 % refusées.">
+                      <circle cx="21" cy="21" r="15.915" fill="none" stroke="#22C55E" stroke-width="5.5" stroke-dasharray="97.2 2.8" />
+                      <circle cx="21" cy="21" r="15.915" fill="none" stroke="#F59E0B" stroke-width="5.5" stroke-dasharray="1.9 98.1" stroke-dashoffset="-97.2" />
+                      <circle cx="21" cy="21" r="15.915" fill="none" stroke="#EF4444" stroke-width="5.5" stroke-dasharray="0.9 99.1" stroke-dashoffset="-99.1" />
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center" aria-hidden="true"><span class="text-2xl font-semibold leading-none">1248</span><span class="mt-1 text-[11px] text-byte-warm-gray-accessible dark:text-byte-warm-gray">transactions</span></div>
+                  </div>
+                  <ul class="flex-1 space-y-3 text-xs">
+                    <li class="flex items-center justify-between"><span class="flex items-center gap-2"><svg class="h-3.5 w-3.5 text-byte-success" aria-hidden="true"><use href="#icon-check" /></svg>Acceptées</span><strong>97,2 %</strong></li>
+                    <li class="flex items-center justify-between"><span class="flex items-center gap-2"><svg class="h-3.5 w-3.5 text-byte-warning" aria-hidden="true"><use href="#icon-hourglass" /></svg>Vérification</span><strong>1,9 %</strong></li>
+                    <li class="flex items-center justify-between"><span class="flex items-center gap-2"><svg class="h-3.5 w-3.5 text-byte-error" aria-hidden="true"><use href="#icon-x" /></svg>Refusées</span><strong>0,9 %</strong></li>
+                  </ul>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ÉCRAN 2 : PAGE DE PAIEMENT DANS UN TÉLÉPHONE -->
+      <section data-screen="checkout" aria-labelledby="checkout-title" class="screen-panel hidden">
+        <div class="on-dark mx-auto flex max-w-3xl justify-center rounded-card bg-byte-charcoal px-6 py-10">
+          <div class="flex h-[800px] w-full max-w-[380px] flex-col overflow-hidden rounded-[48px] border-[10px] border-byte-graphite bg-byte-ivory text-byte-charcoal shadow-2xl">
+            <div class="relative flex items-center justify-between px-7 pb-2 pt-3 text-[11px] font-semibold" aria-hidden="true"><span>9:41</span><span class="absolute left-1/2 top-2 h-6 w-28 -translate-x-1/2 rounded-pill bg-byte-graphite"></span><span>5G</span></div>
+            <div class="min-h-0 flex-1 overflow-y-auto px-5 pb-5 pt-3">
+              <div class="flex items-center justify-between">
+                <span class="logo text-[30px]" role="img" aria-label="byte"><span class="wordmark">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg></span>
+                <span class="flex items-center gap-1.5 rounded-pill border border-byte-success-border bg-byte-success-surface px-2.5 py-1 text-[11px] font-medium text-byte-success-text"><svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-lock" /></svg>Paiement sécurisé</span>
+              </div>
+              <h1 id="checkout-title" class="sr-only">Payer votre commande ByteMarket</h1>
+              <div class="mt-5 rounded-card bg-byte-white p-4 shadow-sm">
+                <div class="flex items-center justify-between">
+                  <div><p class="text-sm font-semibold">ByteMarket</p><p class="font-mono text-[11px] text-byte-warm-gray-accessible">Commande #BYT-48292</p></div>
+                  <p class="text-xl font-bold tracking-tight">129,00 €</p>
+                </div>
+                <ul class="mt-3 space-y-1 border-t border-byte-line pt-3 text-xs text-byte-warm-gray-accessible" aria-label="Répartition du panier entre 3 vendeurs">
+                  <li class="flex justify-between"><span>Atelier Maison</span><span class="font-mono">69,00 €</span></li>
+                  <li class="flex justify-between"><span>TechLab</span><span class="font-mono">35,00 €</span></li>
+                  <li class="flex justify-between"><span>L'Atelier Mode</span><span class="font-mono">25,00 €</span></li>
+                </ul>
+              </div>
+              <form id="checkout-form" class="mt-4 space-y-2.5" novalidate>
+                <fieldset class="space-y-2.5">
+                  <legend class="sr-only">Moyen de paiement</legend>
+                  <label class="block cursor-pointer rounded-card border border-transparent bg-byte-white p-3.5 shadow-sm has-[:checked]:border-byte-charcoal has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-byte-charcoal">
+                    <span class="flex items-center justify-between">
+                      <span class="flex items-center gap-3 text-sm font-medium"><input name="pm" type="radio" value="card" checked class="sr-only" /><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-card" /></svg>Carte bancaire</span>
+                      <span class="flex items-center gap-1.5" aria-hidden="true"><span class="text-[13px] font-extrabold italic tracking-tight text-byte-visa">VISA</span><svg viewBox="0 0 30 18" class="h-[18px] w-[30px]"><circle cx="11" cy="9" r="7.5" fill="#EB001B" /><circle cx="19" cy="9" r="7.5" fill="#F79E1B" fill-opacity=".85" /></svg></span>
+                    </span>
+                  </label>
+                  <label class="block cursor-pointer rounded-card border border-transparent bg-byte-white p-3.5 shadow-sm has-[:checked]:border-byte-charcoal has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-byte-charcoal">
+                    <span class="flex items-center justify-between">
+                      <span class="flex items-center gap-3 text-sm font-medium"><input name="pm" type="radio" value="apple-pay" class="sr-only" /><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-wallet" /></svg>Apple Pay</span>
+                      <span class="rounded-md border border-byte-charcoal px-1.5 py-0.5 text-[11px] font-semibold" aria-hidden="true"> Pay</span>
+                    </span>
+                  </label>
+                  <label class="block cursor-pointer rounded-card border border-transparent bg-byte-white p-3.5 shadow-sm has-[:checked]:border-byte-charcoal has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-byte-charcoal">
+                    <span class="flex items-center justify-between">
+                      <span class="flex items-center gap-3 text-sm font-medium"><input name="pm" type="radio" value="google-pay" class="sr-only" /><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-wallet" /></svg>Google Pay</span>
+                      <span class="rounded-md border border-byte-line px-1.5 py-0.5 text-[11px] font-semibold" aria-hidden="true">G Pay</span>
+                    </span>
+                  </label>
+                </fieldset>
+                <div id="card-fields" class="space-y-2.5 rounded-card bg-byte-white p-3.5 shadow-sm">
+                  <div>
+                    <label for="card-pan" class="block text-[11px] font-medium text-byte-warm-gray-accessible">Numéro de carte (test, contrôle de Luhn)</label>
+                    <input id="card-pan" type="text" inputmode="numeric" autocomplete="cc-number" value="4111 1111 1111 1111" aria-describedby="card-pan-error" class="mt-1 w-full rounded-control border border-byte-line-strong px-3 py-2 font-mono text-sm aria-[invalid=true]:border-byte-error" />
+                    <p id="card-pan-error" role="alert" class="mt-1 hidden text-xs font-medium text-byte-error-text"></p>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div><label for="card-exp" class="block text-[11px] font-medium text-byte-warm-gray-accessible">Expiration</label><input id="card-exp" type="text" inputmode="numeric" autocomplete="cc-exp" value="12/29" class="mt-1 w-full rounded-control border border-byte-line-strong px-3 py-2 font-mono text-sm" /></div>
+                    <div><label for="card-cvv" class="block text-[11px] font-medium text-byte-warm-gray-accessible">Cryptogramme</label><input id="card-cvv" type="password" inputmode="numeric" autocomplete="cc-csc" value="123" aria-describedby="card-cvv-hint" class="mt-1 w-full rounded-control border border-byte-line-strong px-3 py-2 font-mono text-sm" /></div>
+                  </div>
+                  <p id="card-cvv-hint" class="text-[11px] text-byte-warm-gray-accessible">Le cryptogramme n'est jamais conservé.</p>
+                </div>
+                <button type="submit" class="!mt-4 w-full rounded-card bg-byte-lime py-3.5 text-sm font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Payer 129,00 €</button>
+              </form>
+              <div id="checkout-status" role="status" class="mt-3 hidden items-start gap-2 rounded-control border border-byte-success-border bg-byte-success-surface p-3 text-xs font-medium text-byte-success-text"><svg class="h-4 w-4 shrink-0" aria-hidden="true"><use href="#icon-check" /></svg><span></span></div>
+              <p class="mt-4 flex items-start gap-2.5 text-xs text-byte-warm-gray-accessible"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-byte-line-strong"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-shield" /></svg></span>Vos paiements sont sécurisés et protégés par Byte.</p>
+            </div>
+            <div class="flex justify-center pb-2 pt-1" aria-hidden="true"><span class="h-1 w-32 rounded-pill bg-byte-charcoal"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ÉCRAN 3 : 3-D SECURE DANS UN TÉLÉPHONE -->
+      <section data-screen="three-ds" aria-labelledby="threeds-title" class="screen-panel hidden">
+        <div class="on-dark mx-auto flex max-w-3xl justify-center rounded-card bg-byte-charcoal px-6 py-10">
+          <div class="flex h-[800px] w-full max-w-[380px] flex-col overflow-hidden rounded-[48px] border-[10px] border-byte-graphite bg-byte-ivory text-byte-charcoal shadow-2xl">
+            <div class="relative flex items-center justify-between px-7 pb-2 pt-3 text-[11px] font-semibold" aria-hidden="true"><span>9:41</span><span class="absolute left-1/2 top-2 h-6 w-28 -translate-x-1/2 rounded-pill bg-byte-graphite"></span><span>5G</span></div>
+            <div class="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pb-5 pt-3">
+              <div class="flex items-center justify-between">
+                <span class="logo text-[30px]" role="img" aria-label="byte"><span class="wordmark">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg></span>
+                <span class="flex items-center gap-1.5 rounded-pill border border-byte-info-border bg-byte-info-surface px-2.5 py-1 text-[11px] font-semibold text-byte-info-text"><svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-gauge" /></svg>Score 52 / 100</span>
+              </div>
+
+              <div class="mt-4 flex flex-col items-center text-center">
+                <span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-charcoal text-byte-lime"><svg class="h-8 w-8" aria-hidden="true"><use href="#icon-shield" /></svg></span>
+                <h1 id="threeds-title" class="mt-3 text-xl font-semibold tracking-tight">Vérification de sécurité</h1>
+                <p class="mt-1 text-sm text-byte-warm-gray-accessible">Code envoyé par SMS au <span class="whitespace-nowrap font-medium text-byte-charcoal">•• •• •• 42 18</span></p>
+              </div>
+
+              <dl class="mt-4 divide-y divide-byte-line rounded-card bg-byte-white px-4 text-sm shadow-sm">
+                <div class="flex justify-between py-2"><dt class="text-byte-warm-gray-accessible">Marchand</dt><dd class="font-medium">ByteMarket</dd></div>
+                <div class="flex justify-between py-2"><dt class="text-byte-warm-gray-accessible">Montant</dt><dd class="font-bold">195,00 €</dd></div>
+                <div class="flex justify-between py-2"><dt class="text-byte-warm-gray-accessible">Carte</dt><dd class="font-mono">VISA •••• 4242</dd></div>
+                <div class="flex justify-between py-2"><dt class="text-byte-warm-gray-accessible">Commande</dt><dd class="font-mono">#BYT-48319</dd></div>
+              </dl>
+
+              <div class="mt-5">
+                <label for="otp-code" class="block text-xs font-medium text-byte-warm-gray-accessible">Code à usage unique (simulé)</label>
+                <input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="482910" aria-describedby="otp-hint" class="mt-1 w-full rounded-control border border-byte-line-strong bg-byte-white px-3 py-3 text-center font-mono text-2xl tracking-[0.5em]" />
+                <p id="otp-hint" class="mt-2 flex items-center justify-between text-xs text-byte-warm-gray-accessible"><span class="flex items-center gap-1"><svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-clock" /></svg>Code valable <span id="otp-timer" class="font-mono font-medium text-byte-charcoal">4:59</span></span><button type="button" class="font-medium text-byte-charcoal underline underline-offset-4">Renvoyer le code</button></p>
+              </div>
+
+              <p class="mt-4 rounded-control bg-byte-ivory-deep px-3 py-2 text-xs text-byte-warm-gray-accessible">Pourquoi cette étape ? Score de risque intermédiaire (bande 31–65) : le paiement n'est ni accepté d'office, ni refusé.</p>
+
+              <div id="threeds-alert" role="status" class="mt-3 hidden items-start gap-2 rounded-control border p-3 text-xs font-semibold"><svg class="h-4 w-4 shrink-0" aria-hidden="true"><use href="#icon-check" /></svg><span></span></div>
+
+              <div class="mt-auto space-y-2.5 pt-4">
+                <button type="button" data-threeds="pass" class="w-full rounded-card bg-byte-lime py-3.5 text-sm font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Valider le paiement</button>
+                <button type="button" data-threeds="fail" class="w-full rounded-card border border-byte-line-strong bg-byte-white py-3 text-sm font-semibold text-byte-charcoal hover:bg-byte-ivory-deep">Simuler un échec</button>
+              </div>
+            </div>
+            <div class="flex justify-center pb-2 pt-1" aria-hidden="true"><span class="h-1 w-32 rounded-pill bg-byte-charcoal"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ÉCRAN 4 : LIEN & QR CODE -->
+      <section data-screen="payment-link-qr" aria-labelledby="qr-title" class="screen-panel hidden">
+        <div class="mx-auto grid max-w-3xl gap-6 rounded-card border border-byte-line bg-byte-white p-6 text-byte-charcoal md:grid-cols-2">
+          <div>
+            <span class="rounded-pill bg-byte-ivory px-3 py-1 text-xs font-semibold">Encaisser sans site marchand</span>
+            <h1 id="qr-title" class="mt-3 text-2xl font-semibold tracking-tight">Lien &amp; QR code de paiement</h1>
+            <p class="mt-1 text-sm text-byte-warm-gray-accessible">Partagez ce lien signé par e-mail ou SMS pour encaisser une commande <strong class="text-byte-charcoal">ByteMarket</strong> (3 vendeurs).</p>
+            <div class="mt-5 space-y-3">
+              <div><label for="qr-label" class="block text-xs font-medium text-byte-warm-gray-accessible">Libellé du lien</label><input id="qr-label" type="text" value="ByteMarket — Commande #BYT-48292" class="mt-1 w-full rounded-control border border-byte-line-strong px-3 py-2 text-sm" /></div>
+              <div class="rounded-control bg-byte-ivory p-3">
+                <p class="text-xs text-byte-warm-gray-accessible">Lien signé</p>
+                <div class="mt-1 flex items-center gap-2"><p id="payment-link" class="flex-1 break-all font-mono text-xs font-medium">https://pay.byte.local/l/lnk_bytemarket_48292?sig=v1_9a8f</p><button type="button" id="copy-link" aria-label="Copier le lien" class="rounded-lg p-1.5 hover:bg-byte-white"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-copy" /></svg></button></div>
+                <p id="copy-feedback" role="status" class="mt-1 hidden text-xs font-medium text-byte-success-text">Lien copié.</p>
+              </div>
+              <button type="button" data-goto="checkout" class="w-full rounded-control bg-byte-lime py-3 text-sm font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Ouvrir la page de paiement</button>
+            </div>
+          </div>
+          <div class="on-dark relative flex flex-col items-center justify-center overflow-hidden rounded-card bg-byte-charcoal p-6 text-byte-white">
+            <svg aria-hidden="true" class="pointer-events-none absolute -right-10 -top-10 h-40 w-40 opacity-25" viewBox="0 0 32 32"><use href="#byte-wing" /></svg>
+            <svg width="168" height="168" viewBox="0 0 160 160" role="img" aria-label="QR code de paiement de la commande BYT-48292" class="relative rounded-control bg-byte-white p-3">
+              <rect x="10" y="10" width="40" height="40" fill="#0F0F10" /><rect x="18" y="18" width="24" height="24" fill="#FFFFFF" /><rect x="24" y="24" width="12" height="12" fill="#0F0F10" />
+              <rect x="110" y="10" width="40" height="40" fill="#0F0F10" /><rect x="118" y="18" width="24" height="24" fill="#FFFFFF" /><rect x="124" y="24" width="12" height="12" fill="#0F0F10" />
+              <rect x="10" y="110" width="40" height="40" fill="#0F0F10" /><rect x="18" y="118" width="24" height="24" fill="#FFFFFF" /><rect x="24" y="124" width="12" height="12" fill="#0F0F10" />
+              <rect x="64" y="20" width="14" height="14" fill="#0F0F10" /><rect x="84" y="42" width="14" height="24" fill="#0F0F10" />
+              <rect x="22" y="68" width="26" height="18" fill="#0F0F10" /><rect x="112" y="68" width="28" height="16" fill="#0F0F10" />
+              <rect x="68" y="114" width="24" height="24" fill="#0F0F10" /><rect x="108" y="110" width="34" height="20" fill="#0F0F10" />
+              <rect x="62" y="62" width="36" height="36" rx="9" fill="#0F0F10" />
+              <svg x="69" y="69" width="22" height="22"><use href="#byte-wing" /></svg>
+            </svg>
+            <p class="relative mt-4 text-2xl font-bold text-byte-lime">129,00 €</p>
+            <p class="relative text-xs text-byte-warm-gray">Valable 24 h · Paiement sécurisé Byte</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ÉCRAN 5 : MARKETPLACE & ESPACE VENDEUR -->
+      <section data-screen="marketplace" aria-labelledby="market-title" class="screen-panel hidden">
+        <div class="overflow-hidden rounded-card border border-byte-line bg-byte-ivory text-byte-charcoal">
+          <div class="flex items-center gap-4 px-6 py-4">
+            <span class="logo text-[30px]" role="img" aria-label="byte"><span class="wordmark">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg></span>
+            <div class="mx-auto w-full max-w-md">
+              <label for="market-search" class="sr-only">Rechercher</label>
+              <div class="relative"><svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-byte-warm-gray-accessible" aria-hidden="true"><use href="#icon-search" /></svg><input id="market-search" type="search" placeholder="Rechercher un produit, un vendeur..." class="w-full rounded-pill border border-byte-line bg-byte-white py-2 pl-9 pr-4 text-sm placeholder:text-byte-warm-gray-accessible" /></div>
+            </div>
+            <button type="button" aria-label="Panier : 3 articles de 3 vendeurs" class="relative rounded-control p-2 hover:bg-byte-ivory-deep"><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-bag" /></svg><span class="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-byte-lime text-[10px] font-bold text-byte-charcoal" aria-hidden="true">3</span></button>
+            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-byte-charcoal text-xs font-semibold text-byte-lime" aria-hidden="true">LD</span>
+          </div>
+
+          <div class="space-y-6 px-6 pb-6">
+            <div class="on-dark relative overflow-hidden rounded-card bg-byte-charcoal px-8 py-10 text-byte-white sm:px-10">
+              <svg aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 h-full w-3/5" viewBox="0 0 500 260" preserveAspectRatio="xMaxYMid slice" fill="none">
+                <path d="M120 300C200 200 300 90 520 40L520 300Z" fill="url(#fold-dark)" />
+                <path d="M110 300C210 180 320 80 520 30" stroke="url(#edge-lime)" stroke-width="14" filter="url(#glow)" />
+                <path d="M110 300C210 180 320 80 520 30" stroke="#D6FF3E" stroke-width="2.5" stroke-opacity=".9" />
+                <path d="M330 -20C380 80 440 150 520 190" stroke="url(#fold-ivory)" stroke-width="2" />
+                <path d="M260 -20C330 90 420 170 520 230" stroke="url(#edge-lime)" stroke-width="1.5" opacity=".6" />
+                <circle cx="402" cy="88" r="40" fill="#D6FF3E" opacity=".18" filter="url(#glow)" />
+              </svg>
+              <div class="relative z-10 max-w-md">
+                <h1 id="market-title" class="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Des créateurs inspirants, des paiements sécurisés.</h1>
+                <p class="mt-3 text-sm text-byte-ivory/85">Achetez en toute confiance sur notre marketplace.</p>
+                <button type="button" data-goto="checkout" class="mt-6 rounded-pill bg-byte-lime px-6 py-2.5 text-sm font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Découvrir</button>
+              </div>
+            </div>
+
+            <ul class="grid grid-cols-4 gap-3 sm:grid-cols-8" aria-label="Catégories">
+              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-mode" /></svg></span>Mode</a></li>
+              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-maison" /></svg></span>Maison</a></li>
+              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-tech" /></svg></span>High-tech</a></li>
+              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-beaute" /></svg></span>Beauté</a></li>
+              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-sport" /></svg></span>Sport</a></li>
+              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-culture" /></svg></span>Culture</a></li>
+              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-enfants" /></svg></span>Enfants</a></li>
+              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-autres" /></svg></span>Autres</a></li>
+            </ul>
+
+            <div>
+              <div class="mb-3 flex items-center justify-between"><h2 class="text-lg font-semibold">Vendeurs populaires</h2><a href="#" class="text-xs font-medium text-byte-warm-gray-accessible hover:text-byte-charcoal">Voir tout</a></div>
+              <div class="grid gap-4 md:grid-cols-3">
+                <article class="overflow-hidden rounded-card bg-byte-white shadow-sm">
+                  <div class="relative h-40 bg-gradient-to-b from-byte-ivory-deep to-byte-line" aria-hidden="true"><svg viewBox="0 0 200 160" class="absolute inset-0 h-full w-full"><ellipse cx="100" cy="142" rx="60" ry="6" fill="#0F0F10" opacity=".12" /><path d="M72 58h56l12 34H60Z" fill="#FAF7F0" stroke="#D4CFC4" /><rect x="96" y="92" width="8" height="40" fill="#A7A49D" /><path d="M78 132h44l-4 8H82Z" fill="#5C5954" /></svg></div>
+                  <div class="p-4"><div class="flex items-center justify-between"><h3 class="text-sm font-semibold">Atelier Maison</h3><span class="flex items-center gap-1 text-xs font-semibold"><span class="text-byte-warning" aria-hidden="true">★</span>4,8<span class="sr-only"> sur 5</span></span></div><p class="mt-0.5 text-xs text-byte-warm-gray-accessible">Maison &amp; Déco</p><p class="mt-3 rounded-lg bg-byte-ivory px-2 py-1 font-mono text-[11px]">Brut 69,00 € · commission 12 % → net 60,72 €</p></div>
+                </article>
+                <article class="overflow-hidden rounded-card bg-byte-white shadow-sm">
+                  <div class="relative h-40 bg-gradient-to-b from-byte-ivory to-byte-ivory-deep" aria-hidden="true"><svg viewBox="0 0 200 160" class="absolute inset-0 h-full w-full"><ellipse cx="100" cy="140" rx="54" ry="6" fill="#0F0F10" opacity=".15" /><path d="M60 100V86a40 40 0 0 1 80 0v14" fill="none" stroke="#18181B" stroke-width="10" stroke-linecap="round" /><rect x="50" y="94" width="24" height="40" rx="10" fill="#0F0F10" /><rect x="126" y="94" width="24" height="40" rx="10" fill="#0F0F10" /></svg></div>
+                  <div class="p-4"><div class="flex items-center justify-between"><h3 class="text-sm font-semibold">TechLab</h3><span class="flex items-center gap-1 text-xs font-semibold"><span class="text-byte-warning" aria-hidden="true">★</span>4,9<span class="sr-only"> sur 5</span></span></div><p class="mt-0.5 text-xs text-byte-warm-gray-accessible">High-tech</p><p class="mt-3 rounded-lg bg-byte-ivory px-2 py-1 font-mono text-[11px]">Brut 35,00 € · commission 10 % → net 31,50 €</p></div>
+                </article>
+                <article class="overflow-hidden rounded-card bg-byte-white shadow-sm">
+                  <div class="relative h-40 bg-gradient-to-b from-byte-ivory-deep to-byte-white" aria-hidden="true"><svg viewBox="0 0 200 160" class="absolute inset-0 h-full w-full"><path d="M40 20h120" stroke="#A7A49D" stroke-width="2" /><path d="M80 20 62 32l6 22 8-4v80h28V50l8 4 6-22-18-12c-2 6-6 9-12 9s-10-3-12-9Z" fill="#C9B79C" /><path d="M128 20l-14 12 4 22 6-4v80h24V50l6 4 4-22-14-12c-1.5 5-4.5 7.5-8 7.5s-6.5-2.5-8-7.5Z" fill="#A7A49D" opacity=".9" /></svg></div>
+                  <div class="p-4"><div class="flex items-center justify-between"><h3 class="text-sm font-semibold">L'Atelier Mode</h3><span class="flex items-center gap-1 text-xs font-semibold"><span class="text-byte-warning" aria-hidden="true">★</span>4,7<span class="sr-only"> sur 5</span></span></div><p class="mt-0.5 text-xs text-byte-warm-gray-accessible">Mode</p><p class="mt-3 rounded-lg bg-byte-ivory px-2 py-1 font-mono text-[11px]">Brut 25,00 € · commission 14 % → net 21,50 €</p></div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-card border border-byte-line bg-byte-white p-6 text-byte-charcoal">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div><h2 class="text-lg font-semibold">Espace vendeur isolé</h2><p class="text-xs text-byte-warm-gray-accessible">Rôle <span class="font-mono">MARKETPLACE_SELLER</span> : le vendeur ne voit que ses propres lignes de règlement et remboursements.</p></div>
+            <div><label for="seller-scope" class="sr-only">Vendeur connecté</label><select id="seller-scope" class="rounded-control border border-byte-line-strong bg-byte-ivory px-3 py-2 text-xs font-semibold"><option value="seller_01">Connecté : Atelier Maison (seller_01)</option><option value="seller_02">Connecté : TechLab (seller_02)</option><option value="seller_03">Connecté : L'Atelier Mode (seller_03)</option></select></div>
+          </div>
+          <div class="mt-4 overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <caption class="sr-only">Règlement de la commande BYT-48292 pour le vendeur connecté</caption>
+              <thead class="text-byte-warm-gray-accessible"><tr class="border-b border-byte-line"><th scope="col" class="py-2 font-medium">Commande</th><th scope="col" class="py-2 font-medium">Brut</th><th scope="col" class="py-2 font-medium">Commission</th><th scope="col" class="py-2 font-medium">Net vendeur</th></tr></thead>
+              <tbody id="seller-ledger" class="font-mono"></tbody>
+            </table>
+          </div>
+          <p class="mt-3 flex items-center gap-1.5 text-xs text-byte-warm-gray-accessible"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-lock" /></svg>Les lignes des 2 autres vendeurs du panier sont masquées (filtre sur <span class="font-mono">jwt.sellerId</span>).</p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const NAV_ACTIVE = "nav-btn rounded-control bg-byte-lime px-3 py-1.5 text-xs font-semibold text-byte-charcoal";
+      const NAV_IDLE = "nav-btn rounded-control bg-byte-graphite px-3 py-1.5 text-xs font-medium text-byte-white hover:bg-byte-graphite-hover";
+      function switchScreen(screenId) {
+        document.querySelectorAll(".screen-panel").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.screen !== screenId));
+        document.querySelectorAll(".nav-btn").forEach((button) => {
+          const isActive = button.dataset.nav === screenId;
+          button.className = isActive ? NAV_ACTIVE : NAV_IDLE;
+          if (isActive) button.setAttribute("aria-current", "page");
+          else button.removeAttribute("aria-current");
+        });
+        window.scrollTo({ top: 0 });
+      }
+      document.querySelectorAll("[data-nav]").forEach((button) => button.addEventListener("click", () => switchScreen(button.dataset.nav)));
+      document.querySelectorAll("[data-goto]").forEach((button) => button.addEventListener("click", () => switchScreen(button.dataset.goto)));
+
+      const themeToggle = document.getElementById("theme-toggle");
+      themeToggle.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.textContent = isDark ? "Thème clair" : "Thème sombre";
+      });
+
+      // Histogramme groupé : transactions par jour et par moyen de paiement (novembre 2026)
+      const cardPerDay =    [38, 41, 44, 40, 42, 30, 27, 42, 45, 48, 43, 46, 32, 29, 44, 47, 50, 45, 49, 34, 31, 46, 51, 54, 49, 55, 60, 41, 58, 52];
+      const walletsPerDay = [12, 14, 15, 13, 14, 18, 17, 14, 16, 17, 15, 16, 19, 18, 15, 17, 18, 16, 17, 21, 20, 16, 18, 19, 17, 20, 28, 22, 21, 19];
+      const linksPerDay =   [5, 6, 6, 5, 7, 4, 3, 6, 7, 7, 6, 8, 4, 4, 7, 8, 8, 7, 9, 5, 4, 8, 9, 9, 8, 10, 14, 6, 11, 9];
+      const chartMax = 60;
+      const volumeChart = document.getElementById("volume-chart");
+      cardPerDay.forEach((card, index) => {
+        const day = document.createElement("div");
+        day.className = "flex h-full flex-1 items-end gap-px";
+        day.title = `${index + 1} nov. : ${card} carte · ${walletsPerDay[index]} wallets · ${linksPerDay[index]} lien/QR`;
+        [[card, "bg-byte-charcoal dark:bg-byte-white"], [walletsPerDay[index], "bg-byte-lime"], [linksPerDay[index], "bg-byte-warm-gray"]].forEach(([count, color]) => {
+          const bar = document.createElement("div");
+          bar.className = "flex-1 rounded-t-sm " + color;
+          bar.style.height = Math.round((count / chartMax) * 100) + "%";
+          day.appendChild(bar);
+        });
+        volumeChart.appendChild(day);
+      });
+
+      const degradedToggle = document.getElementById("degraded-toggle");
+      degradedToggle.addEventListener("click", () => {
+        const banner = document.getElementById("degraded-banner");
+        const isActive = banner.classList.toggle("hidden") === false;
+        banner.classList.toggle("flex", isActive);
+        degradedToggle.setAttribute("aria-pressed", String(isActive));
+        degradedToggle.textContent = isActive ? "Rétablir le moteur" : "Simuler un délai > 250 ms";
+      });
+
+      document.querySelectorAll("[data-review]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const reason = document.getElementById("review-reason").value.trim();
+          const feedback = document.getElementById("manual-review-feedback");
+          feedback.classList.remove("hidden");
+          if (!reason) {
+            feedback.className = "mt-2 text-xs font-semibold text-byte-error-text";
+            feedback.textContent = "Un motif est obligatoire : chaque décision manuelle est tracée.";
+            return;
+          }
+          const isApproved = button.dataset.review === "APPROVED";
+          feedback.className = "mt-2 text-xs font-semibold " + (isApproved ? "text-byte-success-text" : "text-byte-error-text");
+          feedback.textContent = isApproved
+            ? "Décision tracée (Alex Martin) : #BYT-48310 acceptée et envoyée au PSP. Retour envoyé à l'équipe Data."
+            : "Décision tracée (Alex Martin) : #BYT-48310 refusée. Retour envoyé à l'équipe Data.";
+        });
+      });
+
+      document.querySelectorAll('input[name="pm"]').forEach((radio) => {
+        radio.addEventListener("change", () => document.getElementById("card-fields").classList.toggle("hidden", radio.value !== "card"));
+      });
+
+      function passesLuhn(cardNumber) {
+        const digits = cardNumber.replace(/\D/g, "");
+        if (digits.length < 12) return false;
+        let sum = 0;
+        let shouldDouble = false;
+        for (let index = digits.length - 1; index >= 0; index--) {
+          let digit = Number(digits[index]);
+          if (shouldDouble) { digit *= 2; if (digit > 9) digit -= 9; }
+          sum += digit;
+          shouldDouble = !shouldDouble;
+        }
+        return sum % 10 === 0;
+      }
+
+      document.getElementById("checkout-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const isCard = document.querySelector('input[name="pm"]:checked').value === "card";
+        const panInput = document.getElementById("card-pan");
+        const panError = document.getElementById("card-pan-error");
+        const status = document.getElementById("checkout-status");
+        if (isCard && !passesLuhn(panInput.value)) {
+          panInput.setAttribute("aria-invalid", "true");
+          panError.textContent = "Ce numéro de carte n'est pas valide. Vérifiez les chiffres saisis.";
+          panError.classList.remove("hidden");
+          status.classList.add("hidden");
+          return;
+        }
+        panInput.removeAttribute("aria-invalid");
+        panError.classList.add("hidden");
+        status.querySelector("span").textContent = isCard
+          ? "Carte valide (Luhn), cryptogramme non conservé → score 18/100, risque faible → paiement accepté, capture envoyée au PSP."
+          : "Wallet autorisé → score 18/100, risque faible → paiement accepté, capture envoyée au PSP.";
+        status.classList.remove("hidden");
+        status.classList.add("flex");
+      });
+
+      document.querySelectorAll("[data-threeds]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const passed = button.dataset.threeds === "pass";
+          const alertBox = document.getElementById("threeds-alert");
+          alertBox.className = "mt-3 flex items-start gap-2 rounded-control border p-3 text-xs font-semibold " +
+            (passed ? "border-byte-success-border bg-byte-success-surface text-byte-success-text" : "border-byte-error-border bg-byte-error-surface text-byte-error-text");
+          alertBox.querySelector("use").setAttribute("href", passed ? "#icon-check" : "#icon-x");
+          alertBox.querySelector("span").textContent = passed
+            ? "Vérification réussie : transaction AUTHORIZED, envoyée au PSP."
+            : "Vérification échouée : transaction REFUSED, webhook payment.refused envoyé au marchand.";
+        });
+      });
+
+      // Minuteur du code 3-D Secure (simulation visuelle)
+      let otpSecondsLeft = 299;
+      setInterval(() => {
+        if (otpSecondsLeft > 0) otpSecondsLeft--;
+        const minutes = Math.floor(otpSecondsLeft / 60);
+        const seconds = String(otpSecondsLeft % 60).padStart(2, "0");
+        document.getElementById("otp-timer").textContent = `${minutes}:${seconds}`;
+      }, 1000);
+
+      document.getElementById("copy-link").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(document.getElementById("payment-link").textContent); } catch (_) { /* hors HTTPS : confirmation affichée quand même */ }
+        document.getElementById("copy-feedback").classList.remove("hidden");
+      });
+
+      const sellerLedger = {
+        seller_01: { grossCents: 6900, commissionBps: 1200 },
+        seller_02: { grossCents: 3500, commissionBps: 1000 },
+        seller_03: { grossCents: 2500, commissionBps: 1400 },
+      };
+      const formatCents = (cents) => (cents / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
+      function renderSellerLedger(sellerId) {
+        const seller = sellerLedger[sellerId] || sellerLedger.seller_01;
+        const commissionCents = Math.round((seller.grossCents * seller.commissionBps) / 10000);
+        const netCents = seller.grossCents - commissionCents;
+        document.getElementById("seller-ledger").innerHTML =
+          `<tr><td class="py-2">#BYT-48292</td><td class="py-2">${formatCents(seller.grossCents)}</td>` +
+          `<td class="py-2">${formatCents(commissionCents)} (${seller.commissionBps / 100} %)</td>` +
+          `<td class="py-2 font-semibold">${formatCents(netCents)}</td></tr>`;
+      }
+      const sellerScope = document.getElementById("seller-scope");
+      sellerScope.addEventListener("change", () => renderSellerLedger(sellerScope.value));
+
+      renderSellerLedger("seller_01");
+      switchScreen("brand");
+    </script>
+  </body>
+</html>

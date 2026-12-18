@@ -12,7 +12,7 @@ export interface AppDeps {
   logger: pino.Logger;
 }
 
-/** Assemble l'application Express : corrélation → logs → JSON → routes → 404 → erreurs RFC 7807. */
+/** Assemble l'application Express : corrélation → logs → JSON → routes → 404 → erreurs RFC 9457. */
 export function buildApp(deps: AppDeps): express.Express {
   const app = express();
   app.disable("x-powered-by");

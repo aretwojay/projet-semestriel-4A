@@ -3,7 +3,7 @@ import { ZodError } from "zod";
 
 const PROBLEM_BASE = "https://byte.dev/problems/";
 
-/** Erreur métier traduite en réponse RFC 7807 (application/problem+json). */
+/** Erreur métier traduite en réponse RFC 9457 (application/problem+json). */
 export class ProblemError extends Error {
   constructor(
     readonly status: number,

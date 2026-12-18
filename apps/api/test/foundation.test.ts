@@ -28,7 +28,7 @@ describe("API foundation", () => {
     expect(replaced.headers["x-correlation-id"]).toMatch(/^corr_/);
   });
 
-  it("unknown routes and malformed JSON return RFC 7807 problems", async () => {
+  it("unknown routes and malformed JSON return RFC 9457 problems", async () => {
     const notFound = await request(t.app).get("/nope");
     expect(notFound.status).toBe(404);
     expect(notFound.headers["content-type"]).toContain("application/problem+json");

@@ -136,7 +136,7 @@ components:
         pattern: ^[A-Za-z0-9_-]{8,64}$
   responses:
     ProblemError:
-      description: RFC 7807 Problem Details error
+      description: RFC 9457 Problem Details error
       content:
         application/problem+json:
           schema:

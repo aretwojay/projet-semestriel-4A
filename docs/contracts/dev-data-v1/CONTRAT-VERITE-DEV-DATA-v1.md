@@ -245,7 +245,7 @@ Les règles marquées **(schéma)** sont vérifiées par les schémas JSON. Les 
 | Indisponibilité / Erreur 5xx / JSON invalide |    **Dev**     |                               0 propagation d'erreur à l'acheteur                                | Bascule immédiate sur `merchantPolicy.degradedFallbackDecision` (`MANUAL_REVIEW` par défaut), `degradedMode: true` en base + alerte visible dans le back-office. |
 | Disponibilité `POST /v1/feedback`            |    **Data**    |                                       Asynchrone tolérant                                        | Retries BullMQ en backoff exponentiel (`10s`, `30s`, `2m`, `10m`, `30m`).                                                                                        |
 
-### Format d'Erreur RFC 7807 (`application/problem+json`)
+### Format d'Erreur RFC 9457 (`application/problem+json`)
 
 |  Statut HTTP  | Slug `type`                                              | Cas                                                                                                          |
 | :-----------: | :------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------- |

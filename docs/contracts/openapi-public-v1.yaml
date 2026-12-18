@@ -184,7 +184,7 @@ components:
 
   responses:
     ProblemError:
-      description: RFC 7807 Problem Details error
+      description: RFC 9457 Problem Details error
       content:
         application/problem+json:
           schema:

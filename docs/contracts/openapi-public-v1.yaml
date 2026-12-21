@@ -3,7 +3,9 @@ info:
   title: Byte Public Payment API
   version: 1.0.0
   description: >
-    Contrat de l'API publique de la plateforme de paiement Byte (Angle B — Marketplace).
+    Contrat de l'API publique de la plateforme de paiement Byte.
+    Byte est une plateforme d'encaissement (et non une marketplace) qui supporte la répartition
+    financière multi-vendeurs (Angle B — Marketplace) pour ses marchands clients.
     Authentification OAuth2 client_credentials, montants en centimes entiers, idempotence sur les créations.
 servers:
   - url: https://api.byte-pay.local
@@ -113,11 +115,11 @@ paths:
         "404":
           $ref: "#/components/responses/ProblemError"
 
-  /v1/transactions/{transactionId}/refunds:
+  /v1/captures/{captureId}/refunds:
     post:
-      summary: Request a partial or full refund (proportional or targeted by sellerId)
+      summary: Request a partial or full refund anchored on a succeeded capture (proportional or targeted by sellerId)
       parameters:
-        - name: transactionId
+        - name: captureId
           in: path
           required: true
           schema: { type: string }
@@ -229,7 +231,21 @@ components:
         orderRef: { type: string }
         amountCents: { type: integer }
         currency: { type: string }
-        status: { type: string }
+        status:
+          type: string
+          enum:
+            [
+              PENDING,
+              FRAUD_ANALYZING,
+              MANUAL_REVIEW,
+              PROCESSING,
+              CAPTURED,
+              PARTIALLY_REFUNDED,
+              REFUNDED,
+              REFUSED,
+              EXPIRED,
+            ]
+        captureId: { type: [string, "null"] }
         checkoutUrl: { type: string, format: uri }
         correlationId: { type: string }
         fraudScore: { type: [integer, "null"] }
@@ -257,9 +273,10 @@ components:
       properties:
         id: { type: string }
         transactionId: { type: string }
+        captureId: { type: [string, "null"] }
         type: { type: string, enum: [CAPTURE, REFUND] }
         amountCents: { type: integer }
-        status: { type: string, enum: [PENDING, PROCESSING, SUCCEEDED, FAILED] }
+        status: { type: string, enum: [PENDING, SUCCEEDED, FAILED] }
 
     CreatePaymentLinkRequest:
       type: object

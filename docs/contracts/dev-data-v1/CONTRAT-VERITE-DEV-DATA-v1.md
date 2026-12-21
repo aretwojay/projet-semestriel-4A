@@ -22,7 +22,7 @@
 
 ## 1. Périmètre & Règle d'Or de Séparation
 
-1. **Zéro partage de base de données :** L'équipe Dev (`PostgreSQL` / `MongoDB` / `Redis`) et l'équipe Data ne lisent ni n'écrivent jamais directement dans les bases de l'autre équipe.
+1. **Zéro partage de base de données :** L'équipe Dev (`PostgreSQL` / `MongoDB`) et l'équipe Data ne lisent ni n'écrivent jamais directement dans les bases de l'autre équipe.
 2. **Interface unique :** Tout échange transite exclusivement par les endpoints HTTP/JSON définis dans ce contrat (`GET /health`, `POST /v1/score`, `POST /v1/feedback`).
 3. **Unités canoniques :**
    - Montants monétaires : **centimes entiers** (`integer`, jamais de flottants).
@@ -186,7 +186,7 @@ Data renvoie **uniquement des scores** (`globalScore` + `featureScores` + `selle
 
 ### 4.4 `POST /v1/feedback` — Boucle de Rétroaction Asynchrone (Dev → Data)
 
-Appelé **de façon asynchrone** via worker BullMQ (avec retries exponentiels) à chaque étape finale ou post-paiement : décision finale, retour PSP, remboursement partiel ou total, contestation simulée. **Un appel = un événement.**
+Appelé **de façon asynchrone** via worker asynchrone (table PostgreSQL `jobs`, avec retries exponentiels) à chaque étape finale ou post-paiement : décision finale, retour PSP, remboursement partiel ou total, contestation simulée. **Un appel = un événement.**
 
 #### Corps de Requête (`FraudFeedbackRequest`)
 
@@ -243,7 +243,7 @@ Les règles marquées **(schéma)** sont vérifiées par les schémas JSON. Les 
 | Décision de fraude de bout en bout           |    **Dev**     |                     **`p95 < 300 ms`**, de la soumission carte à la décision                     | Comprend l'appel au moteur Data et les règles locales du marchand (exigence du sujet).                                                                           |
 | Taux de mode dégradé                         | **Dev + Data** |                            **`≤ 1 %`** des appels sur 24 h glissantes                            | Alerte aux deux référents, point inscrit à la revue de sprint commune.                                                                                           |
 | Indisponibilité / Erreur 5xx / JSON invalide |    **Dev**     |                               0 propagation d'erreur à l'acheteur                                | Bascule immédiate sur `merchantPolicy.degradedFallbackDecision` (`MANUAL_REVIEW` par défaut), `degradedMode: true` en base + alerte visible dans le back-office. |
-| Disponibilité `POST /v1/feedback`            |    **Data**    |                                       Asynchrone tolérant                                        | Retries BullMQ en backoff exponentiel (`10s`, `30s`, `2m`, `10m`, `30m`).                                                                                        |
+| Disponibilité `POST /v1/feedback`            |    **Data**    |                                       Asynchrone tolérant                                        | Retries du worker asynchrone (table PostgreSQL `jobs`) en backoff exponentiel (`10s`, `30s`, `2m`, `10m`, `30m`).                                                                     |
 
 ### Format d'Erreur RFC 9457 (`application/problem+json`)
 

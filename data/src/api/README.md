@@ -42,7 +42,9 @@ Les erreurs suivent le format Problem Details du contrat : `type`, `title`, `sta
 | `scoring.py` | Score provisoire par règles |
 | `Dockerfile` | Image Docker de l'API |
 | `../../requirements-api.txt` | Dépendances, versions figées |
-| `../../tests/test_api.py` | 16 tests qui rejouent les exemples du contrat |
+| `../../tests/test_api.py` | 20 tests : exemples du contrat, erreurs, paiement normal et suspect |
+| `../../scripts/mesure_vitesse_api.py` | Mesure de vitesse (p95, p99, erreurs) à 50 requêtes/s |
+| `MESURES-VITESSE.md` | Seuils du contrat, méthode et résultats des mesures (S2-11) |
 
 ## Réglages (variables d'environnement)
 

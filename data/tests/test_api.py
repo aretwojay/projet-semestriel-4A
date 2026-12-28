@@ -84,3 +84,43 @@ def test_feedback_is_idempotent():
     second = client.post("/v1/feedback", json=fb, headers=HEADERS)
     assert first.status_code == second.status_code == 202
     assert fb["feedbackId"] in main.FEEDBACKS
+
+
+# --- S2-11 : un paiement normal et un paiement suspect ---
+
+def suspicious_payment():
+    """Paiement de l'exemple ByteMarket, transformé en paiement suspect :
+    carte et IP étrangères, rafale d'achats, achat sans compte."""
+    req = copy.deepcopy(load("score-request.bytemarket"))
+    req.update(ipCountry="NG", cardCountry="BR", velocityTx1h=8,
+               isGuestCheckout=True, buyerAccountAgeDays=None)
+    return req
+
+
+def test_normal_payment_gets_a_low_score():
+    body = client.post("/v1/score", json=load("score-request.bytemarket"), headers=HEADERS).json()
+    assert body["globalScore"] < 30
+    assert body["reasonCodes"] == ["CONSISTENT_GEO", "LOW_VELOCITY"]
+
+
+def test_suspicious_payment_gets_a_higher_score():
+    normal = client.post("/v1/score", json=load("score-request.bytemarket"), headers=HEADERS).json()
+    r = client.post("/v1/score", json=suspicious_payment(), headers=HEADERS)
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["globalScore"] > normal["globalScore"]
+    for code in ["IP_BILLING_MISMATCH", "CARD_IP_MISMATCH", "HIGH_VELOCITY_CARD", "NEW_ACCOUNT"]:
+        assert code in body["reasonCodes"]
+
+
+def test_bad_token_is_rejected():
+    req = load("score-request.bytemarket")
+    headers = HEADERS | {"Authorization": "Bearer mauvais-jeton"}
+    r = client.post("/v1/score", json=req, headers=headers)
+    assert r.status_code == 401
+    assert r.json()["type"].endswith("unauthorized")
+
+
+def test_latency_is_reported():
+    body = client.post("/v1/score", json=load("score-request.bytemarket"), headers=HEADERS).json()
+    assert 0 <= body["latencyMs"] < 150

@@ -1,0 +1,23 @@
+# CI de l'équipe Data : générateur et API de scoring.
+# Fichier séparé du ci.yml des Tech Lead pour ne pas toucher à leur pipeline.
+name: CI Data
+
+on:
+  pull_request:
+    paths: ["data/**", "docs/contracts/**", ".github/workflows/data.yml"]
+  push:
+    branches: [main]
+    paths: ["data/**", "docs/contracts/**"]
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r data/requirements.txt -r data/requirements-api.txt
+      - name: Tests du générateur et de l'API
+        run: python -m pytest data/tests -q

@@ -3,69 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>byte — Prototype interactif J3 | Plateforme de paiement marketplace</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      // Tokens du design system byte. Toute couleur du fichier passe par ces tokens.
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: {
-              byte: {
-                charcoal: "#0F0F10",
-                ink: "#18181B",
-                ivory: "#FAF7F0",
-                "ivory-deep": "#F3EFE6",
-                lime: "#D6FF3E",
-                "lime-hover": "#C8F529",
-                "warm-gray": "#A7A49D",
-                "warm-gray-accessible": "#5C5954",
-                graphite: "#2A2A2E",
-                "graphite-hover": "#3A3A40",
-                white: "#FFFFFF",
-                line: "#E7E3DA",
-                "line-strong": "#D4CFC4",
-                success: "#22C55E",
-                "success-surface": "#ECFDF5",
-                "success-border": "#A7F3D0",
-                "success-text": "#15803D",
-                error: "#EF4444",
-                "error-surface": "#FEF2F2",
-                "error-border": "#FECACA",
-                "error-text": "#B91C1C",
-                warning: "#F59E0B",
-                "warning-surface": "#FFFBEB",
-                "warning-border": "#FDE68A",
-                "warning-text": "#92400E",
-                info: "#3B82F6",
-                "info-surface": "#EFF6FF",
-                "info-border": "#BFDBFE",
-                "info-text": "#1D4ED8",
-                visa: "#1A1F71",
-              },
-            },
-            fontFamily: {
-              brand: ["Oswald", "Arial Narrow", "sans-serif"],
-              sans: ["Inter", "system-ui", "sans-serif"],
-              mono: ["JetBrains Mono", "monospace"],
-            },
-            borderRadius: { card: "16px", control: "12px", pill: "9999px" },
-          },
-        },
-      };
-    </script>
+    <title>byte — Prototype interactif J3 | Plateforme de paiement</title>
+    <!-- Fonctionne sans réseau. Le bloc ci-dessous est généré : node docs/prototype/build-css.mjs -->
+    <style id="tailwind">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-right-10{right:-2.5rem}.-top-10{top:-2.5rem}.bottom-\[7px\]{bottom:7px}.left-3{left:.75rem}.left-8{left:2rem}.right-0{right:0}.top-0{top:0}.top-1\/2{top:50%}.top-\[7px\]{top:7px}.z-30{z-index:30}.mx-auto{margin-left:auto;margin-right:auto}.\!mt-4{margin-top:1rem!important}.mb-4{margin-bottom:1rem}.mb-8{margin-bottom:2rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.ml-8{margin-left:2rem}.ml-auto{margin-left:auto}.mr-1{margin-right:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-10{margin-top:2.5rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-11{height:2.75rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-3\.5{height:.875rem}.h-32{height:8rem}.h-36{height:9rem}.h-4{height:1rem}.h-40{height:10rem}.h-44{height:11rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[18px\]{height:18px}.h-full{height:100%}.h-px{height:1px}.min-h-0{min-height:0}.min-h-\[560px\]{min-height:560px}.min-h-\[720px\]{min-height:720px}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-16{width:4rem}.w-2{width:.5rem}.w-3\.5{width:.875rem}.w-32{width:8rem}.w-36{width:9rem}.w-4{width:1rem}.w-40{width:10rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[15\%\]{width:15%}.w-\[18\%\]{width:18%}.w-\[18px\]{width:18px}.w-\[20\%\]{width:20%}.w-\[21\%\]{width:21%}.w-\[22\%\]{width:22%}.w-\[30px\]{width:30px}.w-\[82\%\]{width:82%}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[220px\]{min-width:220px}.max-w-3xl{max-width:48rem}.max-w-7xl{max-width:80rem}.max-w-\[380px\]{max-width:380px}.max-w-\[440px\]{max-width:440px}.max-w-full{max-width:100%}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%}.-rotate-90,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-90{--tw-rotate:-90deg}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-\[3px\]{gap:3px}.gap-px{gap:1px}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-byte-line>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(231 227 218/var(--tw-divide-opacity,1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.break-all{word-break:break-all}.rounded-\[30px\]{border-radius:30px}.rounded-\[40px\]{border-radius:40px}.rounded-card{border-radius:16px}.rounded-control{border-radius:12px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-pill{border-radius:9999px}.rounded-sm{border-radius:.125rem}.rounded-t-sm{border-top-left-radius:.125rem;border-top-right-radius:.125rem}.border{border-width:1px}.border-\[10px\]{border-width:10px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-byte-charcoal{--tw-border-opacity:1;border-color:rgb(15 15 16/var(--tw-border-opacity,1))}.border-byte-error-border{--tw-border-opacity:1;border-color:rgb(254 202 202/var(--tw-border-opacity,1))}.border-byte-graphite{--tw-border-opacity:1;border-color:rgb(42 42 46/var(--tw-border-opacity,1))}.border-byte-info-border{--tw-border-opacity:1;border-color:rgb(191 219 254/var(--tw-border-opacity,1))}.border-byte-lime\/40{border-color:rgba(214,255,62,.4)}.border-byte-line{--tw-border-opacity:1;border-color:rgb(231 227 218/var(--tw-border-opacity,1))}.border-byte-line-strong{--tw-border-opacity:1;border-color:rgb(212 207 196/var(--tw-border-opacity,1))}.border-byte-success-border{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-byte-warm-gray\/60{border-color:hsla(42,5%,64%,.6)}.border-byte-warning-border{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.bg-byte-charcoal{--tw-bg-opacity:1;background-color:rgb(15 15 16/var(--tw-bg-opacity,1))}.bg-byte-error{--tw-bg-opacity:1;background-color:rgb(239 68 68/var(--tw-bg-opacity,1))}.bg-byte-error-surface{--tw-bg-opacity:1;background-color:rgb(254 242 242/var(--tw-bg-opacity,1))}.bg-byte-error-text{--tw-bg-opacity:1;background-color:rgb(185 28 28/var(--tw-bg-opacity,1))}.bg-byte-graphite{--tw-bg-opacity:1;background-color:rgb(42 42 46/var(--tw-bg-opacity,1))}.bg-byte-info{--tw-bg-opacity:1;background-color:rgb(59 130 246/var(--tw-bg-opacity,1))}.bg-byte-info-surface{--tw-bg-opacity:1;background-color:rgb(239 246 255/var(--tw-bg-opacity,1))}.bg-byte-info-text{--tw-bg-opacity:1;background-color:rgb(29 78 216/var(--tw-bg-opacity,1))}.bg-byte-ivory{--tw-bg-opacity:1;background-color:rgb(250 247 240/var(--tw-bg-opacity,1))}.bg-byte-lime{--tw-bg-opacity:1;background-color:rgb(214 255 62/var(--tw-bg-opacity,1))}.bg-byte-line{--tw-bg-opacity:1;background-color:rgb(231 227 218/var(--tw-bg-opacity,1))}.bg-byte-success{--tw-bg-opacity:1;background-color:rgb(34 197 94/var(--tw-bg-opacity,1))}.bg-byte-success-surface{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-byte-success-text{--tw-bg-opacity:1;background-color:rgb(21 128 61/var(--tw-bg-opacity,1))}.bg-byte-warm-gray{--tw-bg-opacity:1;background-color:rgb(167 164 157/var(--tw-bg-opacity,1))}.bg-byte-warning{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-byte-warning-surface{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-byte-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-byte-graphite{--tw-gradient-from:#2a2a2e var(--tw-gradient-from-position);--tw-gradient-to:rgba(42,42,46,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-byte-charcoal{--tw-gradient-to:#0f0f10 var(--tw-gradient-to-position)}.p-1\.5{padding:.375rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-10{padding-bottom:2.5rem}.pb-6{padding-bottom:1.5rem}.pl-8{padding-left:2rem}.pl-9{padding-left:2.25rem}.pr-4{padding-right:1rem}.pt-16{padding-top:4rem}.pt-3{padding-top:.75rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-text-bottom{vertical-align:text-bottom}.font-mono{font-family:JetBrains Mono,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[110px\]{font-size:110px}.text-\[13px\]{font-size:13px}.text-\[26px\]{font-size:26px}.text-\[28px\]{font-size:28px}.text-\[34px\]{font-size:34px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-light{font-weight:300}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.18em\]{letter-spacing:.18em}.tracking-tight{letter-spacing:-.025em}.text-byte-charcoal{--tw-text-opacity:1;color:rgb(15 15 16/var(--tw-text-opacity,1))}.text-byte-error{--tw-text-opacity:1;color:rgb(239 68 68/var(--tw-text-opacity,1))}.text-byte-error-text{--tw-text-opacity:1;color:rgb(185 28 28/var(--tw-text-opacity,1))}.text-byte-info-text{--tw-text-opacity:1;color:rgb(29 78 216/var(--tw-text-opacity,1))}.text-byte-ivory{--tw-text-opacity:1;color:rgb(250 247 240/var(--tw-text-opacity,1))}.text-byte-ivory\/85{color:hsla(42,50%,96%,.85)}.text-byte-lime{--tw-text-opacity:1;color:rgb(214 255 62/var(--tw-text-opacity,1))}.text-byte-success{--tw-text-opacity:1;color:rgb(34 197 94/var(--tw-text-opacity,1))}.text-byte-success-text{--tw-text-opacity:1;color:rgb(21 128 61/var(--tw-text-opacity,1))}.text-byte-visa{--tw-text-opacity:1;color:rgb(26 31 113/var(--tw-text-opacity,1))}.text-byte-warm-gray{--tw-text-opacity:1;color:rgb(167 164 157/var(--tw-text-opacity,1))}.text-byte-warm-gray-accessible{--tw-text-opacity:1;color:rgb(92 89 84/var(--tw-text-opacity,1))}.text-byte-warning{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-byte-warning-text{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-byte-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-byte-charcoal{accent-color:#0f0f10}.accent-byte-error{accent-color:#ef4444}.accent-byte-warning{accent-color:#f59e0b}.opacity-25{opacity:.25}.opacity-50{opacity:.5}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-\[0_0_30px_-4px_rgba\(214\2c 255\2c 62\2c 0\.45\)\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_30px_-4px_rgba\(214\2c 255\2c 62\2c 0\.45\)\]{--tw-shadow:0 0 30px -4px rgba(214,255,62,.45);--tw-shadow-colored:0 0 30px -4px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color)}.shadow-sm,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.outline{outline-style:solid}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-byte-error{--tw-ring-opacity:1;--tw-ring-color:rgb(239 68 68/var(--tw-ring-opacity,1))}.ring-byte-white{--tw-ring-opacity:1;--tw-ring-color:rgb(255 255 255/var(--tw-ring-opacity,1))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.placeholder\:text-byte-warm-gray-accessible::-moz-placeholder{--tw-text-opacity:1;color:rgb(92 89 84/var(--tw-text-opacity,1))}.placeholder\:text-byte-warm-gray-accessible::placeholder{--tw-text-opacity:1;color:rgb(92 89 84/var(--tw-text-opacity,1))}.hover\:bg-byte-graphite:hover{--tw-bg-opacity:1;background-color:rgb(42 42 46/var(--tw-bg-opacity,1))}.hover\:bg-byte-graphite-hover:hover{--tw-bg-opacity:1;background-color:rgb(58 58 64/var(--tw-bg-opacity,1))}.hover\:bg-byte-ivory-deep:hover{--tw-bg-opacity:1;background-color:rgb(243 239 230/var(--tw-bg-opacity,1))}.hover\:bg-byte-lime-hover:hover{--tw-bg-opacity:1;background-color:rgb(200 245 41/var(--tw-bg-opacity,1))}.hover\:bg-byte-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.hover\:opacity-95:hover{opacity:.95}.focus\:not-sr-only:focus{position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal}.focus\:fixed:focus{position:fixed}.focus\:left-4:focus{left:1rem}.focus\:top-4:focus{top:1rem}.focus\:z-50:focus{z-index:50}.focus\:rounded-control:focus{border-radius:12px}.focus\:bg-byte-lime:focus{--tw-bg-opacity:1;background-color:rgb(214 255 62/var(--tw-bg-opacity,1))}.focus\:px-4:focus{padding-left:1rem;padding-right:1rem}.focus\:py-2:focus{padding-top:.5rem;padding-bottom:.5rem}.focus\:text-sm:focus{font-size:.875rem;line-height:1.25rem}.focus\:font-semibold:focus{font-weight:600}.focus\:text-byte-charcoal:focus{--tw-text-opacity:1;color:rgb(15 15 16/var(--tw-text-opacity,1))}.disabled\:text-byte-warm-gray-accessible:disabled{--tw-text-opacity:1;color:rgb(92 89 84/var(--tw-text-opacity,1))}.disabled\:opacity-50:disabled{opacity:.5}.has-\[\:checked\]\:border-byte-charcoal:has(:checked){--tw-border-opacity:1;border-color:rgb(15 15 16/var(--tw-border-opacity,1))}.aria-\[invalid\=true\]\:border-byte-error[aria-invalid=true]{--tw-border-opacity:1;border-color:rgb(239 68 68/var(--tw-border-opacity,1))}.dark\:divide-byte-graphite-hover:is(.dark *)>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(58 58 64/var(--tw-divide-opacity,1))}.dark\:border-byte-graphite-hover:is(.dark *){--tw-border-opacity:1;border-color:rgb(58 58 64/var(--tw-border-opacity,1))}.dark\:border-byte-white:is(.dark *){--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.dark\:bg-byte-charcoal:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 15 16/var(--tw-bg-opacity,1))}.dark\:bg-byte-graphite:is(.dark *){--tw-bg-opacity:1;background-color:rgb(42 42 46/var(--tw-bg-opacity,1))}.dark\:bg-byte-graphite-hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(58 58 64/var(--tw-bg-opacity,1))}.dark\:bg-byte-ink:is(.dark *){--tw-bg-opacity:1;background-color:rgb(24 24 27/var(--tw-bg-opacity,1))}.dark\:bg-byte-white:is(.dark *){--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.dark\:text-byte-error-border:is(.dark *){--tw-text-opacity:1;color:rgb(254 202 202/var(--tw-text-opacity,1))}.dark\:text-byte-warm-gray:is(.dark *){--tw-text-opacity:1;color:rgb(167 164 157/var(--tw-text-opacity,1))}.dark\:text-byte-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.dark\:ring-byte-graphite:is(.dark *){--tw-ring-opacity:1;--tw-ring-color:rgb(42 42 46/var(--tw-ring-opacity,1))}.dark\:has-\[\:checked\]\:border-byte-lime:has(:checked):is(.dark *){--tw-border-opacity:1;border-color:rgb(214 255 62/var(--tw-border-opacity,1))}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:gap-0{gap:0}.sm\:divide-x>:not([hidden])~:not([hidden]){--tw-divide-x-reverse:0;border-right-width:calc(1px*var(--tw-divide-x-reverse));border-left-width:calc(1px*(1 - var(--tw-divide-x-reverse)))}.sm\:divide-byte-warm-gray\/30>:not([hidden])~:not([hidden]){border-color:hsla(42,5%,64%,.3)}.sm\:p-6{padding:1.5rem}.sm\:px-14{padding-left:3.5rem;padding-right:3.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pt-24{padding-top:6rem}.sm\:text-\[150px\]{font-size:150px}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:grid-cols-\[auto_1fr\]{grid-template-columns:auto 1fr}}@media (min-width:1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.lg\:grid-cols-\[240px_1fr\]{grid-template-columns:240px 1fr}}@media (min-width:1280px){.xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.xl\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.xl\:grid-cols-\[1\.55fr_1fr\]{grid-template-columns:1.55fr 1fr}}</style>
     <style>
+      @font-face { font-family: "Inter"; src: url("fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+      @font-face { font-family: "Oswald"; src: url("fonts/oswald-latin.woff2") format("woff2"); font-weight: 200 700; font-display: swap; }
+      @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
       body { font-family: "Inter", system-ui, sans-serif; }
       :focus-visible { outline: 2px solid #0f0f10; outline-offset: 2px; }
       .on-dark :focus-visible, .dark :focus-visible { outline-color: #d6ff3e; }
-      /* Logo : mot-symbole condensé gras + double aile en haut à droite, comme sur la planche. */
+      html:not(.dark) #checkout-shell :focus-visible { outline-color: #0f0f10; }
+      label:has(input[name="pm"]:focus-visible) { outline: 2px solid #0f0f10; outline-offset: 2px; }
+      .dark label:has(input[name="pm"]:focus-visible) { outline-color: #d6ff3e; }
       .logo { display: inline-flex; align-items: flex-start; line-height: 1; }
       .logo .wordmark { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 600; letter-spacing: -0.035em; line-height: 0.82; }
       .logo .wing { width: 0.42em; height: 0.42em; margin-left: 0.03em; margin-top: -0.06em; flex: none; }
@@ -74,7 +24,6 @@
   </head>
   <body class="min-h-screen bg-byte-ivory text-byte-charcoal antialiased transition-colors duration-200 dark:bg-byte-charcoal dark:text-byte-white">
     <svg width="0" height="0" class="absolute" aria-hidden="true">
-      <!-- Double aile : deux feuilles inclinées, coins arrondis en haut à gauche et en bas à droite (icône app). -->
       <symbol id="byte-wing" viewBox="0 0 32 32">
         <path d="M31 2 23.2 12.6Q21.6 14.6 19 14.6H5.6l5.9-9.8Q13.2 2 16.2 2Z" fill="#D6FF3E" />
         <path d="M25.6 17.4 17.8 28Q16.2 30 13.6 30H.2l5.9-9.8q1.7-2.8 4.7-2.8Z" fill="#D6FF3E" />
@@ -87,46 +36,47 @@
       <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="m8.8 12 2.2 2.2 4.2-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
       <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M13 2 5 13.5h6L10 22l9-12h-6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></symbol>
       <symbol id="icon-bars" viewBox="0 0 24 24"><path d="M5 20v-5M10 20v-8M15 20v-11M20 20V4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
-      <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15ZM10 20.5h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></symbol>
       <symbol id="icon-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></symbol>
       <symbol id="icon-list" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.7" /></symbol>
       <symbol id="icon-users" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7" /><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7" /><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7" /><rect x="13" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7" /></symbol>
-      <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7" /></symbol>
-      <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></symbol>
       <symbol id="icon-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></symbol>
+      <symbol id="icon-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M12 12h9M18 12v3M21 12v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
       <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2" /><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
       <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6ZM9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /></symbol>
-      <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
       <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" fill="none" stroke="currentColor" stroke-width="1.8" /></symbol>
       <symbol id="icon-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M3 10h18M7 15h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></symbol>
       <symbol id="icon-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="M16 12.5h2" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
-      <symbol id="cat-mode" viewBox="0 0 24 24"><path d="M9 4 4.5 6.5 6 10.5l2-1V20h8V9.5l2 1 1.5-4L15 4c-.5 1.5-1.6 2.3-3 2.3S9.5 5.5 9 4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></symbol>
-      <symbol id="cat-maison" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 9.5V20h12V9.5M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></symbol>
-      <symbol id="cat-tech" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M9 20h6M12 16v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></symbol>
-      <symbol id="cat-beaute" viewBox="0 0 24 24"><rect x="8" y="9" width="8" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M10 9V6h4v3M11 3.5h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></symbol>
-      <symbol id="cat-sport" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M12 4c2.5 2.2 3.5 5 3.5 8s-1 5.8-3.5 8M12 4c-2.5 2.2-3.5 5-3.5 8s1 5.8 3.5 8M4.5 9.5h15M4.5 14.5h15" fill="none" stroke="currentColor" stroke-width="1.3" /></symbol>
-      <symbol id="cat-culture" viewBox="0 0 24 24"><path d="M4 5.5c2.7-.8 5.3-.3 8 1.5 2.7-1.8 5.3-2.3 8-1.5V19c-2.7-.8-5.3-.3-8 1.5-2.7-1.8-5.3-2.3-8-1.5ZM12 7v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></symbol>
-      <symbol id="cat-enfants" viewBox="0 0 24 24"><circle cx="12" cy="13" r="6" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="7" cy="6.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="17" cy="6.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M10 12h.01M14 12h.01M10.5 15.5c.9.7 2.1.7 3 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
-      <symbol id="cat-autres" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M8 12h.01M12 12h.01M16 12h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></symbol>
+      <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></symbol>
       <linearGradient id="fold-dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A2A2E" /><stop offset=".5" stop-color="#121214" /><stop offset="1" stop-color="#050506" /></linearGradient>
       <linearGradient id="fold-sheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0" /><stop offset=".55" stop-color="#FFFFFF" stop-opacity=".16" /><stop offset="1" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient>
       <linearGradient id="edge-lime" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#D6FF3E" stop-opacity="0" /><stop offset=".5" stop-color="#D6FF3E" /><stop offset="1" stop-color="#D6FF3E" stop-opacity="0" /></linearGradient>
-      <linearGradient id="fold-ivory" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF7F0" stop-opacity=".95" /><stop offset="1" stop-color="#A7A49D" stop-opacity=".35" /></linearGradient>
       <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" /></filter>
     </svg>
 
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-byte-lime focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-byte-charcoal">Aller au contenu</a>
+
+    <!-- Bannière persistante d'impersonation Admin (visible quand active) -->
+    <div id="impersonation-bar" class="hidden border-b border-byte-warning-border bg-byte-warning px-4 py-2 text-xs font-semibold text-byte-charcoal">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+        <span>
+          <svg class="mr-1 inline h-4 w-4" aria-hidden="true"><use href="#icon-alert" /></svg>
+          Mode diagnostic Admin (Alex Martin) sur <strong id="impersonation-target">ByteMarket</strong> — actions destructrices bloquées · tracé dans <span class="font-mono">audit_logs</span> · expire dans <span id="impersonation-timer" role="timer" class="font-mono">15:00</span>
+        </span>
+        <button type="button" id="exit-impersonation" class="rounded-control bg-byte-charcoal px-3 py-1 text-xs font-semibold text-byte-white hover:bg-byte-graphite">Quitter l'impersonation</button>
+      </div>
+      <p id="impersonation-blocked" role="alert" class="mx-auto mt-1 hidden max-w-7xl"></p>
+    </div>
 
     <header class="on-dark sticky top-0 z-30 border-b border-byte-graphite bg-byte-charcoal px-4 py-3 text-byte-white">
       <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
         <span class="logo text-[28px]" role="img" aria-label="byte"><span class="wordmark text-byte-white">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg></span>
         <nav aria-label="Écrans du prototype" class="flex flex-wrap items-center gap-1.5">
           <button type="button" data-nav="brand" class="nav-btn">Marque</button>
-          <button type="button" data-nav="fraud-backoffice" class="nav-btn">Back-office &amp; fraude</button>
+          <button type="button" data-nav="fraud-backoffice" class="nav-btn">Back-office Marchand</button>
+          <button type="button" data-nav="admin-backoffice" class="nav-btn">Back-office Admin</button>
           <button type="button" data-nav="checkout" class="nav-btn">Page de paiement</button>
-          <button type="button" data-nav="three-ds" class="nav-btn">3-D Secure</button>
           <button type="button" data-nav="payment-link-qr" class="nav-btn">Lien &amp; QR code</button>
-          <button type="button" data-nav="marketplace" class="nav-btn">Marketplace &amp; vendeur</button>
+          <button type="button" data-nav="marketplace" class="nav-btn">Site test &amp; vendeur</button>
           <button type="button" id="theme-toggle" aria-pressed="false" class="ml-1 rounded-control border border-byte-graphite px-2.5 py-1.5 text-xs text-byte-lime hover:bg-byte-graphite">Thème sombre</button>
         </nav>
       </div>
@@ -146,14 +96,14 @@
             <path d="M-60 520C200 470 360 520 520 640" stroke="url(#edge-lime)" stroke-width="2" opacity=".9" />
           </svg>
           <div class="relative px-8 pb-10 pt-16 sm:px-14 sm:pt-24">
-            <h1 id="brand-title" class="flex flex-wrap items-center gap-8">
-              <span class="logo text-[120px] sm:text-[150px]" role="img" aria-label="byte"><span class="wordmark text-byte-ivory">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg></span>
+            <h1 id="brand-title" tabindex="-1" class="flex flex-wrap items-center gap-8">
+              <span class="logo text-[110px] sm:text-[150px]" role="img" aria-label="byte"><span class="wordmark text-byte-ivory">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg></span>
               <span class="tagline border-l border-byte-warm-gray/60 pl-8 text-lg font-light uppercase leading-relaxed text-byte-ivory sm:text-xl">Le paiement<br />qui fait avancer<br />vos ambitions</span>
             </h1>
             <ul class="mt-16 grid gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-byte-warm-gray/30">
-              <li class="flex flex-col items-center px-6 text-center"><svg class="h-8 w-8 text-byte-ivory" aria-hidden="true"><use href="#icon-bolt" /></svg><p class="mt-3 text-lg font-semibold">Simple</p><p class="mt-1 text-sm text-byte-warm-gray">Une expérience fluide</p></li>
-              <li class="flex flex-col items-center px-6 text-center"><svg class="h-8 w-8 text-byte-ivory" aria-hidden="true"><use href="#icon-shield" /></svg><p class="mt-3 text-lg font-semibold">Sécurisé</p><p class="mt-1 text-sm text-byte-warm-gray">La confiance à chaque paiement</p></li>
-              <li class="flex flex-col items-center px-6 text-center"><svg class="h-8 w-8 text-byte-ivory" aria-hidden="true"><use href="#icon-bars" /></svg><p class="mt-3 text-lg font-semibold">Intelligent</p><p class="mt-1 text-sm text-byte-warm-gray">L'IA au service de votre croissance</p></li>
+              <li class="flex flex-col items-center px-6 text-center"><svg class="h-8 w-8 text-byte-ivory" aria-hidden="true"><use href="#icon-bolt" /></svg><p class="mt-3 text-lg font-semibold">Simple</p><p class="mt-1 text-sm text-byte-warm-gray">Paiement fluide, liens &amp; QR codes</p></li>
+              <li class="flex flex-col items-center px-6 text-center"><svg class="h-8 w-8 text-byte-ivory" aria-hidden="true"><use href="#icon-shield" /></svg><p class="mt-3 text-lg font-semibold">Sécurisé</p><p class="mt-1 text-sm text-byte-warm-gray">Fraude temps réel, zéro donnée carte conservée</p></li>
+              <li class="flex flex-col items-center px-6 text-center"><svg class="h-8 w-8 text-byte-ivory" aria-hidden="true"><use href="#icon-bars" /></svg><p class="mt-3 text-lg font-semibold">Intelligent</p><p class="mt-1 text-sm text-byte-warm-gray">Scores lisibles et litiges maîtrisés</p></li>
             </ul>
           </div>
         </div>
@@ -161,43 +111,41 @@
           <div class="on-dark flex items-center justify-center rounded-card bg-byte-charcoal p-8">
             <div class="flex h-32 w-32 items-center justify-center rounded-[30px] border border-byte-lime/40 bg-gradient-to-br from-byte-graphite to-byte-charcoal shadow-[0_0_30px_-4px_rgba(214,255,62,0.45)]" role="img" aria-label="Icône de l'application byte"><svg class="h-16 w-16" aria-hidden="true"><use href="#byte-wing" /></svg></div>
           </div>
-          <div class="grid gap-3 rounded-card border border-byte-line bg-byte-white p-6 text-byte-charcoal sm:grid-cols-3 lg:grid-cols-6">
-            <div><div class="h-14 rounded-control border border-byte-line bg-byte-charcoal"></div><p class="mt-2 text-xs font-semibold">Charbon</p><p class="font-mono text-[11px] text-byte-warm-gray-accessible">#0F0F10</p></div>
-            <div><div class="h-14 rounded-control border border-byte-line bg-byte-ivory"></div><p class="mt-2 text-xs font-semibold">Ivoire</p><p class="font-mono text-[11px] text-byte-warm-gray-accessible">#FAF7F0</p></div>
-            <div><div class="h-14 rounded-control border border-byte-line bg-byte-lime"></div><p class="mt-2 text-xs font-semibold">Vert Byte</p><p class="font-mono text-[11px] text-byte-warm-gray-accessible">#D6FF3E</p></div>
-            <div><div class="h-14 rounded-control border border-byte-line bg-byte-warm-gray"></div><p class="mt-2 text-xs font-semibold">Gris chaud</p><p class="font-mono text-[11px] text-byte-warm-gray-accessible">#A7A49D</p></div>
-            <div><div class="h-14 rounded-control border border-byte-line bg-byte-graphite"></div><p class="mt-2 text-xs font-semibold">Graphite</p><p class="font-mono text-[11px] text-byte-warm-gray-accessible">#2A2A2E</p></div>
-            <div><div class="h-14 rounded-control border border-byte-line bg-byte-white"></div><p class="mt-2 text-xs font-semibold">Blanc</p><p class="font-mono text-[11px] text-byte-warm-gray-accessible">#FFFFFF</p></div>
+          <div class="grid gap-3 rounded-card border border-byte-line bg-byte-white p-6 text-byte-charcoal dark:border-byte-graphite-hover dark:bg-byte-graphite dark:text-byte-white sm:grid-cols-3 lg:grid-cols-6">
+            <div><div class="h-14 rounded-control border border-byte-line bg-byte-charcoal"></div><p class="mt-2 text-xs font-semibold">Charbon</p><p class="font-mono text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">#0F0F10</p></div>
+            <div><div class="h-14 rounded-control border border-byte-line bg-byte-ivory"></div><p class="mt-2 text-xs font-semibold">Ivoire</p><p class="font-mono text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">#FAF7F0</p></div>
+            <div><div class="h-14 rounded-control border border-byte-line bg-byte-lime"></div><p class="mt-2 text-xs font-semibold">Vert Byte</p><p class="font-mono text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">#D6FF3E</p></div>
+            <div><div class="h-14 rounded-control border border-byte-line bg-byte-warm-gray"></div><p class="mt-2 text-xs font-semibold">Gris chaud</p><p class="font-mono text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">#A7A49D</p></div>
+            <div><div class="h-14 rounded-control border border-byte-line bg-byte-graphite"></div><p class="mt-2 text-xs font-semibold">Graphite</p><p class="font-mono text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">#2A2A2E</p></div>
+            <div><div class="h-14 rounded-control border border-byte-line bg-byte-white"></div><p class="mt-2 text-xs font-semibold">Blanc</p><p class="font-mono text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">#FFFFFF</p></div>
           </div>
         </div>
         <h2 class="mt-8 text-sm font-semibold uppercase tracking-[0.18em] text-byte-warm-gray-accessible dark:text-byte-warm-gray">Cartes de statut</h2>
-          <div class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <div class="flex items-center gap-4 rounded-card border border-byte-success-border bg-byte-success-surface p-4 text-byte-charcoal"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-byte-success-text text-byte-white"><svg class="h-6 w-6" aria-hidden="true"><use href="#icon-check" /></svg></span><div><p class="text-sm font-semibold">Paiement accepté</p><p class="mt-0.5 text-xs text-byte-warm-gray-accessible">La transaction a été validée.</p></div></div>
-            <div class="flex items-center gap-4 rounded-card border border-byte-warning-border bg-byte-warning-surface p-4 text-byte-charcoal"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-byte-warning text-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#icon-hourglass" /></svg></span><div><p class="text-sm font-semibold">En vérification</p><p class="mt-0.5 text-xs text-byte-warm-gray-accessible">Analyse en cours par notre système.</p></div></div>
-            <div class="flex items-center gap-4 rounded-card border border-byte-error-border bg-byte-error-surface p-4 text-byte-charcoal"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-byte-error text-byte-white"><svg class="h-6 w-6" aria-hidden="true"><use href="#icon-x" /></svg></span><div><p class="text-sm font-semibold">Paiement refusé</p><p class="mt-0.5 text-xs text-byte-warm-gray-accessible">Risque de fraude détecté.</p></div></div>
-            <div class="rounded-card border border-byte-info-border bg-byte-info-surface p-4 text-byte-charcoal">
-              <div class="flex items-center gap-4">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-byte-info text-byte-white"><svg class="h-6 w-6" aria-hidden="true"><use href="#icon-gauge" /></svg></span>
-                <div class="flex-1"><p class="text-sm font-semibold">Score de risque</p><p class="flex items-baseline justify-between gap-2"><span class="whitespace-nowrap text-2xl font-bold tracking-tight">18 <span class="font-medium text-byte-warm-gray-accessible">/ 100</span></span><span class="whitespace-nowrap text-xs text-byte-warm-gray-accessible">Risque faible</span></p></div>
-              </div>
-              <div class="mt-3 h-2 rounded-pill bg-byte-white" role="presentation"><div class="h-2 w-[18%] rounded-pill bg-byte-success"></div></div>
+        <div class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div class="flex items-center gap-4 rounded-card border border-byte-success-border bg-byte-success-surface p-4 text-byte-charcoal"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-byte-success-text text-byte-white"><svg class="h-6 w-6" aria-hidden="true"><use href="#icon-check" /></svg></span><div><p class="text-sm font-semibold">Paiement capturé</p><p class="mt-0.5 text-xs text-byte-warm-gray-accessible">Capture PSP confirmée.</p></div></div>
+          <div class="flex items-center gap-4 rounded-card border border-byte-warning-border bg-byte-warning-surface p-4 text-byte-charcoal"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-byte-warning text-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#icon-hourglass" /></svg></span><div><p class="text-sm font-semibold">Validation manuelle</p><p class="mt-0.5 text-xs text-byte-warm-gray-accessible">Aucun débit avant décision.</p></div></div>
+          <div class="flex items-center gap-4 rounded-card border border-byte-error-border bg-byte-error-surface p-4 text-byte-charcoal"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-byte-error text-byte-white"><svg class="h-6 w-6" aria-hidden="true"><use href="#icon-x" /></svg></span><div><p class="text-sm font-semibold">Paiement refusé</p><p class="mt-0.5 text-xs text-byte-warm-gray-accessible">Fraude ou refus bancaire.</p></div></div>
+          <div class="rounded-card border border-byte-info-border bg-byte-info-surface p-4 text-byte-charcoal">
+            <div class="flex items-center gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-byte-info text-byte-white"><svg class="h-6 w-6" aria-hidden="true"><use href="#icon-gauge" /></svg></span>
+              <div class="flex-1"><p class="text-sm font-semibold">Score de risque</p><p class="flex items-baseline justify-between gap-2"><span class="whitespace-nowrap text-2xl font-bold tracking-tight">18 <span class="font-medium text-byte-warm-gray-accessible">/ 100</span></span><span class="whitespace-nowrap text-xs text-byte-warm-gray-accessible">Risque faible</span></p></div>
             </div>
+            <div class="mt-3 h-2 rounded-pill bg-byte-white" role="presentation"><div class="h-2 w-[18%] rounded-pill bg-byte-success"></div></div>
           </div>
+        </div>
       </section>
 
-      <!-- ÉCRAN 1 : BACK-OFFICE -->
+      <!-- ÉCRAN 1 : BACK-OFFICE MARCHAND (4 sous-vues interactives) -->
       <section data-screen="fraud-backoffice" aria-labelledby="bo-title" class="screen-panel hidden">
-        <div class="grid overflow-hidden rounded-card border border-byte-line bg-byte-ivory dark:border-byte-graphite dark:bg-byte-ink lg:grid-cols-[230px_1fr]">
-          <aside aria-label="Menu du back-office" class="on-dark flex flex-col justify-between bg-byte-charcoal p-5 text-byte-white">
+        <div class="grid overflow-hidden rounded-card border border-byte-line bg-byte-ivory dark:border-byte-graphite-hover dark:bg-byte-ink lg:grid-cols-[240px_1fr]">
+          <aside aria-label="Menu du back-office marchand" class="on-dark flex flex-col justify-between bg-byte-charcoal p-5 text-byte-white">
             <div>
-              <span class="logo mb-10 text-[34px]" role="img" aria-label="byte"><span class="wordmark text-byte-white">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg></span>
+              <span class="logo mb-8 text-[34px]" role="img" aria-label="byte"><span class="wordmark text-byte-white">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg></span>
               <ul class="space-y-1 text-sm">
-                <li><a href="#" aria-current="page" class="flex items-center gap-3 rounded-control bg-byte-white px-3 py-2.5 font-medium text-byte-charcoal shadow-sm"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-home" /></svg>Tableau de bord</a></li>
-                <li><a href="#" class="flex items-center gap-3 rounded-control px-3 py-2.5 text-byte-ivory/85 hover:bg-byte-graphite"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-list" /></svg>Transactions</a></li>
-                <li><a href="#" class="flex items-center gap-3 rounded-control px-3 py-2.5 text-byte-ivory/85 hover:bg-byte-graphite"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-users" /></svg>Vendeurs <span class="ml-auto rounded-pill bg-byte-graphite px-2 text-[11px]">13</span></a></li>
-                <li><a href="#" class="flex items-center gap-3 rounded-control px-3 py-2.5 text-byte-ivory/85 hover:bg-byte-graphite"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-pin" /></svg>Fraude <span class="ml-auto rounded-pill bg-byte-lime px-2 text-[11px] font-semibold text-byte-charcoal">3</span></a></li>
-                <li><a href="#" class="flex items-center gap-3 rounded-control px-3 py-2.5 text-byte-ivory/85 hover:bg-byte-graphite"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-clock" /></svg>Remboursements</a></li>
-                <li><a href="#" class="flex items-center gap-3 rounded-control px-3 py-2.5 text-byte-ivory/85 hover:bg-byte-graphite"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-gear" /></svg>Paramètres</a></li>
+                <li><button type="button" data-bo-tab="dashboard" class="bo-tab flex w-full items-center gap-3 rounded-control bg-byte-white px-3 py-2.5 text-left font-medium text-byte-charcoal shadow-sm"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-home" /></svg>Tableau &amp; Fraude <span id="review-badge" class="ml-auto rounded-pill bg-byte-lime px-2 text-xs font-semibold text-byte-charcoal">1</span></button></li>
+                <li><button type="button" data-bo-tab="fraud-config" class="bo-tab flex w-full items-center gap-3 rounded-control px-3 py-2.5 text-left text-byte-ivory/85 hover:bg-byte-graphite"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-gear" /></svg>Règles de fraude</button></li>
+                <li><button type="button" data-bo-tab="transactions" class="bo-tab flex w-full items-center gap-3 rounded-control px-3 py-2.5 text-left text-byte-ivory/85 hover:bg-byte-graphite"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-list" /></svg>Transactions &amp; Litiges</button></li>
+                <li><button type="button" data-bo-tab="developers" class="bo-tab flex w-full items-center gap-3 rounded-control px-3 py-2.5 text-left text-byte-ivory/85 hover:bg-byte-graphite"><svg class="h-[18px] w-[18px]" aria-hidden="true"><use href="#icon-key" /></svg>Clés API &amp; Webhooks</button></li>
               </ul>
             </div>
             <div class="mt-10 rounded-control bg-byte-graphite p-3 text-xs">
@@ -207,137 +155,390 @@
             </div>
           </aside>
 
-          <div class="space-y-5 p-6">
+          <div class="min-w-0 space-y-5 p-4 sm:p-6">
             <div class="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <h1 id="bo-title" class="text-2xl font-semibold tracking-tight">Bonjour, Alex</h1>
-                <p class="mt-0.5 text-sm text-byte-warm-gray-accessible dark:text-byte-warm-gray">Voici un aperçu de votre activité aujourd'hui.</p>
+                <h1 id="bo-title" tabindex="-1" class="text-2xl font-semibold tracking-tight">Bonjour, Claire — ByteMarket</h1>
+                <p class="mt-0.5 text-sm text-byte-warm-gray-accessible dark:text-byte-warm-gray">Back-office marchand (SSE temps réel, remboursements sur capture, litiges).</p>
               </div>
-              <div class="flex flex-col items-end gap-3">
-                <div class="flex items-center gap-4">
-                  <button type="button" aria-label="Notifications : 3 nouvelles" class="relative rounded-control p-2 hover:bg-byte-ivory-deep dark:hover:bg-byte-graphite"><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-bell" /></svg><span class="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-byte-error" aria-hidden="true"></span></button>
-                  <div class="flex items-center gap-2.5">
-                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-byte-charcoal text-xs font-semibold text-byte-lime ring-2 ring-byte-white dark:ring-byte-graphite" aria-hidden="true">AM</span>
-                    <div><p class="text-sm font-semibold leading-tight">Alex Martin</p><p class="text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">Administrateur</p></div>
-                  </div>
-                </div>
-                <button type="button" class="flex items-center gap-2 rounded-control border border-byte-line bg-byte-white px-3 py-2 text-xs font-medium dark:border-byte-graphite dark:bg-byte-graphite">1–30 nov. 2026 <svg class="h-4 w-4" aria-hidden="true"><use href="#icon-chevron" /></svg></button>
+              <div class="flex items-center gap-2.5">
+                <span class="flex h-9 w-9 items-center justify-center rounded-full bg-byte-charcoal text-xs font-semibold text-byte-lime ring-2 ring-byte-white dark:ring-byte-graphite" aria-hidden="true">CD</span>
+                <div><p class="text-sm font-semibold leading-tight">Claire Dupont</p><p class="text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">MERCHANT_OWNER</p></div>
               </div>
             </div>
 
             <div id="degraded-banner" role="status" class="hidden items-start gap-3 rounded-card border border-byte-warning-border bg-byte-warning-surface p-4 text-sm text-byte-warning-text">
               <svg class="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true"><use href="#icon-hourglass" /></svg>
-              <p><strong>Mode dégradé actif :</strong> le moteur de fraude n'a pas répondu sous 250 ms. Décision de repli du marchand : <span class="font-mono font-semibold">MANUAL_REVIEW</span>, marquée <span class="font-mono">degradedMode: true</span>. Aucun débit avant décision.</p>
+              <p><strong>Mode dégradé actif :</strong> le moteur de fraude n'a pas répondu sous 250 ms. Décision de repli paramétrée : <span id="degraded-policy-label" class="font-mono font-semibold">MANUAL_REVIEW</span>, marquée <span class="font-mono">degradedMode: true</span>. Journalisé et transmis au feedback.</p>
             </div>
 
-            <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite dark:bg-byte-graphite"><p class="text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Volume total</p><p class="mt-2 text-[26px] font-semibold tracking-tight">128 450 €</p><p class="mt-2 inline-flex rounded-pill bg-byte-success-surface px-2 py-0.5 text-xs font-semibold text-byte-success-text">↑ +12 %</p></article>
-              <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite dark:bg-byte-graphite"><p class="text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Transactions</p><p class="mt-2 text-[26px] font-semibold tracking-tight">1 248</p><p class="mt-2 inline-flex rounded-pill bg-byte-success-surface px-2 py-0.5 text-xs font-semibold text-byte-success-text">↑ +8 %</p></article>
-              <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite dark:bg-byte-graphite"><p class="text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Taux d'acceptation</p><p class="mt-2 text-[26px] font-semibold tracking-tight">97,2 %</p><p class="mt-2 inline-flex rounded-pill bg-byte-success-surface px-2 py-0.5 text-xs font-semibold text-byte-success-text">↑ +1,4 pt</p></article>
-              <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite dark:bg-byte-graphite"><p class="text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Alertes fraude</p><p class="mt-2 text-[26px] font-semibold tracking-tight">12</p><p class="mt-2 inline-flex rounded-pill bg-byte-error-surface px-2 py-0.5 text-xs font-semibold text-byte-error-text">↓ −32 %</p></article>
-            </div>
-
-            <div class="rounded-card border border-byte-line bg-byte-white p-6 dark:border-byte-graphite dark:bg-byte-graphite">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 class="text-lg font-semibold">File de validation manuelle</h2>
-                  <p class="text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">Scores fournis par le moteur de l'équipe Data. Seules les transactions acceptées ici partent au PSP.</p>
-                </div>
-                <span class="rounded-control bg-byte-ivory px-2.5 py-1 font-mono text-xs text-byte-charcoal">accepter ≤ 30 · 3DS ≤ 65 · refuser ≥ 85</span>
+            <!-- SOUS-VUE 1 : TABLEAU DE BORD & FILE DE VALIDATION -->
+            <div data-bo-panel="dashboard" class="bo-panel space-y-5">
+              <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite-hover dark:bg-byte-graphite"><p class="text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Volume capturé</p><p class="mt-2 text-[26px] font-semibold tracking-tight">128 450 €</p><p class="mt-2 inline-flex rounded-pill bg-byte-success-surface px-2 py-0.5 text-xs font-semibold text-byte-success-text">↑ +12 %</p></article>
+                <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite-hover dark:bg-byte-graphite"><p class="text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Taux de conversion</p><p class="mt-2 text-[26px] font-semibold tracking-tight">97,2 %</p><p class="mt-2 inline-flex rounded-pill bg-byte-success-surface px-2 py-0.5 text-xs font-semibold text-byte-success-text">↑ +1,4 pt</p></article>
+                <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite-hover dark:bg-byte-graphite"><p class="text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Refus fraude</p><p class="mt-2 text-[26px] font-semibold tracking-tight">0,9 %</p><p class="mt-2 inline-flex rounded-pill bg-byte-error-surface px-2 py-0.5 text-xs font-semibold text-byte-error-text">↓ −32 %</p></article>
+                <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite-hover dark:bg-byte-graphite"><p class="text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Montant remboursé</p><p id="kpi-refunded" class="mt-2 text-[26px] font-semibold tracking-tight">2 180 €</p><p class="mt-2 inline-flex rounded-pill bg-byte-info-surface px-2 py-0.5 text-xs font-semibold text-byte-info-text">1 litige ouvert</p></article>
               </div>
-              <div class="mt-4 rounded-control border border-byte-warning-border bg-byte-warning-surface p-4 text-byte-charcoal">
-                <div class="flex flex-wrap items-center justify-between gap-3">
+
+              <div class="rounded-card border border-byte-line bg-byte-white p-6 dark:border-byte-graphite-hover dark:bg-byte-graphite">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <span class="font-mono text-xs font-semibold">#BYT-48310</span>
-                    <span class="ml-2 text-sm font-semibold">449,00 € · ByteMarket</span>
-                    <p class="mt-1 text-xs text-byte-warm-gray-accessible">Règle déclenchée : <code class="font-mono">country = 82</code> (seuil 75) → validation manuelle</p>
-                    <p class="mt-2 flex flex-wrap gap-1.5">
-                      <span class="rounded-pill border border-byte-error-border bg-byte-white px-2 py-0.5 text-[11px] font-medium text-byte-error-text">IP_BILLING_MISMATCH · Incohérence pays IP / facturation</span>
-                      <span class="rounded-pill border border-byte-line bg-byte-white px-2 py-0.5 text-[11px] font-medium">NEW_DEVICE · Appareil jamais vu</span>
-                    </p>
+                    <h2 class="text-lg font-semibold">File de validation manuelle</h2>
+                    <p class="text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">Exemple canonique <span class="font-mono">score-response.manual-review.json</span> : score global bas (28), règle par donnée dépassée (<span class="font-mono">country ≥ 75</span>).</p>
                   </div>
-                  <div class="text-right"><p class="text-3xl font-bold leading-none tracking-tight">72 <span class="text-lg font-medium text-byte-warm-gray-accessible">/ 100</span></p><p class="mt-1 font-mono text-[11px] text-byte-warm-gray-accessible">hgb-1.0.0 · contrat 1.0.0</p></div>
+                  <span id="policy-pill" class="rounded-control bg-byte-ivory px-2.5 py-1 font-mono text-xs text-byte-charcoal">accepter ≤ 30 · revue manuelle · refuser ≥ 85</span>
                 </div>
-                <div class="mt-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-6" role="list" aria-label="Scores par famille de données">
-                  <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs"><div class="flex justify-between"><span>Montant</span><strong>64</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[64%] rounded-pill bg-byte-warning"></div></div></div>
-                  <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs ring-2 ring-byte-error"><div class="flex justify-between"><span>Géographie</span><strong class="text-byte-error-text">82 ▲</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[82%] rounded-pill bg-byte-error"></div></div></div>
-                  <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs"><div class="flex justify-between"><span>Appareil</span><strong>45</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[45%] rounded-pill bg-byte-warning"></div></div></div>
-                  <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs"><div class="flex justify-between"><span>Vélocité</span><strong>58</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[58%] rounded-pill bg-byte-warning"></div></div></div>
-                  <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs"><div class="flex justify-between"><span>Historique</span><strong>31</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[31%] rounded-pill bg-byte-success"></div></div></div>
-                  <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs"><div class="flex justify-between"><span>Vendeur</span><strong>22</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[22%] rounded-pill bg-byte-success"></div></div></div>
+                <div class="mt-4 rounded-control border border-byte-warning-border bg-byte-warning-surface p-4 text-byte-charcoal">
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <span class="font-mono text-xs font-semibold">#BYT-48310</span>
+                      <span class="ml-2 text-sm font-semibold">449,00 € · ByteMarket</span>
+                      <p class="mt-1 text-xs text-byte-warm-gray-accessible">Règle déclenchée : <code class="font-mono">country = 82</code> (seuil <span id="country-rule-echo">75</span>) → validation manuelle</p>
+                      <p class="mt-2 flex flex-wrap gap-1.5">
+                        <span class="rounded-pill border border-byte-error-border bg-byte-white px-2 py-0.5 text-xs font-medium text-byte-error-text">IP_BILLING_MISMATCH · Incohérence pays IP / facturation</span>
+                      </p>
+                    </div>
+                    <div class="text-right"><p class="text-3xl font-bold leading-none tracking-tight">28 <span class="text-lg font-medium text-byte-warm-gray-accessible">/ 100</span></p><p class="mt-1 font-mono text-xs text-byte-warm-gray-accessible">hgb-1.0.0 · contrat 1.0.0</p></div>
+                  </div>
+                  <div class="mt-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-6" role="list" aria-label="Scores par famille de données">
+                    <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs"><div class="flex justify-between"><span>Montant</span><strong>20</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[20%] rounded-pill bg-byte-success"></div></div></div>
+                    <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs ring-2 ring-byte-error"><div class="flex justify-between"><span>Géographie</span><strong class="text-byte-error-text">82 ▲</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[82%] rounded-pill bg-byte-error"></div></div></div>
+                    <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs"><div class="flex justify-between"><span>Appareil</span><strong>22</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[22%] rounded-pill bg-byte-success"></div></div></div>
+                    <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs"><div class="flex justify-between"><span>Vélocité</span><strong>15</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[15%] rounded-pill bg-byte-success"></div></div></div>
+                    <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs"><div class="flex justify-between"><span>Historique</span><strong>21</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[21%] rounded-pill bg-byte-success"></div></div></div>
+                    <div role="listitem" class="rounded-lg bg-byte-white p-2.5 text-xs"><div class="flex justify-between"><span>Vendeur</span><strong>18</strong></div><div class="mt-1.5 h-1.5 rounded-pill bg-byte-line"><div class="h-1.5 w-[18%] rounded-pill bg-byte-success"></div></div></div>
+                  </div>
+                  <p class="mt-2 font-mono text-xs text-byte-warm-gray-accessible">Score par vendeur : seller_04 Céramique Porto = 18 · Vendeur = max(sellerRiskScores)</p>
+                  <div class="mt-4 flex flex-wrap items-end gap-3">
+                    <div class="min-w-[220px] flex-1"><label for="review-reason" class="block text-xs font-medium">Motif de la décision (obligatoire, tracé dans audit_logs)</label><input id="review-reason" type="text" value="Client vérifié par téléphone — commande légitime" aria-describedby="manual-review-feedback" class="mt-1 w-full rounded-lg border border-byte-line-strong bg-byte-white px-3 py-2 text-xs text-byte-charcoal" /></div>
+                    <button type="button" data-review="APPROVED" data-destructive class="rounded-control bg-byte-lime px-4 py-2 text-xs font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Accepter &amp; capturer PSP</button>
+                    <button type="button" data-review="REJECTED" data-destructive class="rounded-control bg-byte-charcoal px-4 py-2 text-xs font-semibold text-byte-white hover:bg-byte-graphite">Refuser la transaction</button>
+                  </div>
+                  <p id="manual-review-feedback" role="status" class="mt-2 hidden text-xs font-semibold"></p>
                 </div>
-                <p class="mt-2 font-mono text-[11px] text-byte-warm-gray-accessible">Score par vendeur : seller_02 TechLab = 22 · Vendeur = maximum des scores vendeurs du panier</p>
-                <div class="mt-4 flex flex-wrap items-end gap-3">
-                  <div class="min-w-[220px] flex-1"><label for="review-reason" class="block text-xs font-medium">Motif de la décision (obligatoire, tracé)</label><input id="review-reason" type="text" value="Client vérifié par téléphone — commande légitime" aria-describedby="manual-review-feedback" class="mt-1 w-full rounded-lg border border-byte-line-strong bg-byte-white px-3 py-2 text-xs text-byte-charcoal" /></div>
-                  <button type="button" data-review="APPROVED" class="rounded-control bg-byte-lime px-4 py-2 text-xs font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Accepter &amp; envoyer au PSP</button>
-                  <button type="button" data-review="REJECTED" class="rounded-control bg-byte-charcoal px-4 py-2 text-xs font-semibold text-byte-white hover:bg-byte-graphite">Refuser la transaction</button>
-                </div>
-                <p id="manual-review-feedback" role="status" class="mt-2 hidden text-xs font-semibold"></p>
+              </div>
+
+              <div class="grid gap-4 xl:grid-cols-[1.55fr_1fr]">
+                <figure class="min-w-0 rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite-hover dark:bg-byte-graphite">
+                  <figcaption class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-sm font-semibold">Volume des transactions (nov. 2026)</span>
+                    <span class="flex gap-3 text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">
+                      <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-byte-charcoal dark:bg-byte-white" aria-hidden="true"></span>Carte</span>
+                      <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-byte-lime" aria-hidden="true"></span>Wallets</span>
+                      <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-byte-warm-gray" aria-hidden="true"></span>Lien &amp; QR</span>
+                    </span>
+                  </figcaption>
+                  <div class="relative mt-4 h-44" role="img" aria-label="Transactions par jour en novembre 2026, pic le 27 novembre (Black Friday).">
+                    <div class="absolute inset-0 flex flex-col justify-between" aria-hidden="true">
+                      <div class="flex items-center gap-2"><span class="w-6 text-right font-mono text-[10px] text-byte-warm-gray-accessible dark:text-byte-warm-gray">60</span><span class="h-px flex-1 bg-byte-line dark:bg-byte-graphite-hover"></span></div>
+                      <div class="flex items-center gap-2"><span class="w-6 text-right font-mono text-[10px] text-byte-warm-gray-accessible dark:text-byte-warm-gray">40</span><span class="h-px flex-1 bg-byte-line dark:bg-byte-graphite-hover"></span></div>
+                      <div class="flex items-center gap-2"><span class="w-6 text-right font-mono text-[10px] text-byte-warm-gray-accessible dark:text-byte-warm-gray">20</span><span class="h-px flex-1 bg-byte-line dark:bg-byte-graphite-hover"></span></div>
+                      <div class="flex items-center gap-2"><span class="w-6 text-right font-mono text-[10px] text-byte-warm-gray-accessible dark:text-byte-warm-gray">0</span><span class="h-px flex-1 bg-byte-line dark:bg-byte-graphite-hover"></span></div>
+                    </div>
+                    <div id="volume-chart" class="absolute bottom-[7px] left-8 right-0 top-[7px] flex items-end gap-[3px]"></div>
+                  </div>
+                  <div class="ml-8 mt-2 flex justify-between font-mono text-[10px] text-byte-warm-gray-accessible dark:text-byte-warm-gray"><span>1</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span></div>
+                </figure>
+
+                <figure class="min-w-0 rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite-hover dark:bg-byte-graphite">
+                  <figcaption class="text-sm font-semibold">Répartition par statut</figcaption>
+                  <div class="mt-4 flex items-center gap-6 flex-wrap">
+                    <div class="relative h-36 w-36 shrink-0">
+                      <svg viewBox="0 0 42 42" class="h-full w-full -rotate-90" role="img" aria-label="1 248 transactions : 97,2 % capturées, 1,9 % en revue manuelle, 0,9 % refusées.">
+                        <circle cx="21" cy="21" r="15.915" fill="none" stroke="#22C55E" stroke-width="5.5" stroke-dasharray="97.2 2.8" />
+                        <circle cx="21" cy="21" r="15.915" fill="none" stroke="#F59E0B" stroke-width="5.5" stroke-dasharray="1.9 98.1" stroke-dashoffset="-97.2" />
+                        <circle cx="21" cy="21" r="15.915" fill="none" stroke="#EF4444" stroke-width="5.5" stroke-dasharray="0.9 99.1" stroke-dashoffset="-99.1" />
+                      </svg>
+                      <div class="absolute inset-0 flex flex-col items-center justify-center" aria-hidden="true"><span class="text-2xl font-semibold leading-none">1248</span><span class="mt-1 text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">transactions</span></div>
+                    </div>
+                    <ul class="flex-1 space-y-3 text-xs">
+                      <li class="flex items-center justify-between"><span class="flex items-center gap-2"><svg class="h-3.5 w-3.5 text-byte-success" aria-hidden="true"><use href="#icon-check" /></svg>Capturées</span><strong>97,2 %</strong></li>
+                      <li class="flex items-center justify-between"><span class="flex items-center gap-2"><svg class="h-3.5 w-3.5 text-byte-warning" aria-hidden="true"><use href="#icon-hourglass" /></svg>Revue manuelle</span><strong>1,9 %</strong></li>
+                      <li class="flex items-center justify-between"><span class="flex items-center gap-2"><svg class="h-3.5 w-3.5 text-byte-error" aria-hidden="true"><use href="#icon-x" /></svg>Refusées</span><strong>0,9 %</strong></li>
+                    </ul>
+                  </div>
+                </figure>
               </div>
             </div>
 
-            <div class="grid gap-4 xl:grid-cols-[1.55fr_1fr]">
-              <figure class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite dark:bg-byte-graphite">
-                <figcaption class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-sm font-semibold">Volume des transactions</span>
-                  <span class="flex gap-3 text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">
-                    <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-byte-charcoal dark:bg-byte-white" aria-hidden="true"></span>Carte</span>
-                    <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-byte-lime" aria-hidden="true"></span>Wallets</span>
-                    <span class="flex items-center gap-1"><span class="h-2 w-2 rounded-sm bg-byte-warm-gray" aria-hidden="true"></span>Lien &amp; QR</span>
-                  </span>
-                </figcaption>
-                <div class="relative mt-4 h-44" role="img" aria-label="Transactions par jour en novembre 2026, par moyen de paiement : la carte domine, pic le 27 novembre (Black Friday).">
-                  <div class="absolute inset-0 flex flex-col justify-between" aria-hidden="true">
-                    <div class="flex items-center gap-2"><span class="w-6 text-right font-mono text-[10px] text-byte-warm-gray-accessible dark:text-byte-warm-gray">60</span><span class="h-px flex-1 bg-byte-line dark:bg-byte-graphite-hover"></span></div>
-                    <div class="flex items-center gap-2"><span class="w-6 text-right font-mono text-[10px] text-byte-warm-gray-accessible dark:text-byte-warm-gray">40</span><span class="h-px flex-1 bg-byte-line dark:bg-byte-graphite-hover"></span></div>
-                    <div class="flex items-center gap-2"><span class="w-6 text-right font-mono text-[10px] text-byte-warm-gray-accessible dark:text-byte-warm-gray">20</span><span class="h-px flex-1 bg-byte-line dark:bg-byte-graphite-hover"></span></div>
-                    <div class="flex items-center gap-2"><span class="w-6 text-right font-mono text-[10px] text-byte-warm-gray-accessible dark:text-byte-warm-gray">0</span><span class="h-px flex-1 bg-byte-line dark:bg-byte-graphite-hover"></span></div>
+            <!-- SOUS-VUE 2 : CONFIGURATION MOTEUR DE FRAUDE -->
+            <div data-bo-panel="fraud-config" class="bo-panel hidden space-y-5">
+              <div class="rounded-card border border-byte-line bg-byte-white p-6 dark:border-byte-graphite-hover dark:bg-byte-graphite">
+                <h2 class="text-lg font-semibold">Paramétrage du moteur de fraude (ByteMarket)</h2>
+                <p class="mt-1 text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">La plateforme Byte applique ces règles à la réponse du moteur Data (<span class="font-mono">globalScore</span> + <span class="font-mono">featureScores</span>). Sans 3-D Secure : la zone intermédiaire passe en validation manuelle.</p>
+                <div class="mt-5 grid gap-5 md:grid-cols-2">
+                  <div>
+                    <label for="cfg-accept" class="flex justify-between text-xs font-semibold"><span>Acceptation automatique (≤)</span><span id="cfg-accept-val" class="font-mono">30</span></label>
+                    <input id="cfg-accept" type="range" min="0" max="60" value="30" class="mt-2 w-full accent-byte-charcoal" />
                   </div>
-                  <div id="volume-chart" class="absolute bottom-[7px] left-8 right-0 top-[7px] flex items-end gap-[3px]"></div>
+                  <div>
+                    <label for="cfg-refuse" class="flex justify-between text-xs font-semibold"><span>Refus automatique (≥)</span><span id="cfg-refuse-val" class="font-mono">85</span></label>
+                    <input id="cfg-refuse" type="range" min="65" max="100" value="85" class="mt-2 w-full accent-byte-error" />
+                  </div>
+                  <div>
+                    <label for="cfg-country" class="flex justify-between text-xs font-semibold"><span>Seuil revue sur <code class="font-mono">country</code> (≥)</span><span id="cfg-country-val" class="font-mono">75</span></label>
+                    <input id="cfg-country" type="range" min="30" max="100" value="75" class="mt-2 w-full accent-byte-warning" />
+                  </div>
+                  <div>
+                    <label for="cfg-seller" class="flex justify-between text-xs font-semibold"><span>Seuil revue sur <code class="font-mono">seller_risk</code> (≥)</span><span id="cfg-seller-val" class="font-mono">80</span></label>
+                    <input id="cfg-seller" type="range" min="30" max="100" value="80" class="mt-2 w-full accent-byte-warning" />
+                  </div>
                 </div>
-                <div class="ml-8 mt-2 flex justify-between font-mono text-[10px] text-byte-warm-gray-accessible dark:text-byte-warm-gray"><span>1</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span></div>
-              </figure>
+                <div class="mt-5 grid gap-4 md:grid-cols-3">
+                  <div>
+                    <label for="cfg-fallback" class="block text-xs font-semibold">Règle de repli mode dégradé (&gt; 250 ms)</label>
+                    <select id="cfg-fallback" class="mt-1.5 w-full rounded-control border border-byte-line-strong bg-byte-ivory px-3 py-2 text-xs font-semibold text-byte-charcoal">
+                      <option value="MANUAL_REVIEW" selected>MANUAL_REVIEW (recommandé)</option>
+                      <option value="ACCEPT">ACCEPT (risque conversion)</option>
+                      <option value="REFUSE">REFUSE (risque fraude strict)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="cfg-allowlist" class="block text-xs font-semibold">Liste d'autorisation (emails / IDs)</label>
+                    <input id="cfg-allowlist" type="text" value="vip@bytemarket.test" class="mt-1.5 w-full rounded-control border border-byte-line-strong bg-byte-white px-3 py-2 font-mono text-xs text-byte-charcoal" />
+                  </div>
+                  <div>
+                    <label for="cfg-blocklist" class="block text-xs font-semibold">Liste de blocage (hashes / pays)</label>
+                    <input id="cfg-blocklist" type="text" value="seller_13, XX" class="mt-1.5 w-full rounded-control border border-byte-line-strong bg-byte-white px-3 py-2 font-mono text-xs text-byte-charcoal" />
+                  </div>
+                </div>
+                <div class="mt-5 flex flex-wrap items-center gap-3">
+                  <button type="button" id="save-fraud-config" data-destructive class="rounded-control bg-byte-lime px-4 py-2 text-xs font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Enregistrer la politique</button>
+                  <p id="fraud-config-saved" role="status" class="hidden text-xs font-semibold text-byte-success-text"></p>
+                </div>
+              </div>
+            </div>
 
-              <figure class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite dark:bg-byte-graphite">
-                <figcaption class="text-sm font-semibold">Répartition par statut</figcaption>
-                <div class="mt-4 flex items-center gap-6">
-                  <div class="relative h-36 w-36 shrink-0">
-                    <svg viewBox="0 0 42 42" class="h-full w-full -rotate-90" role="img" aria-label="1 248 transactions : 97,2 % acceptées, 1,9 % en vérification, 0,9 % refusées.">
-                      <circle cx="21" cy="21" r="15.915" fill="none" stroke="#22C55E" stroke-width="5.5" stroke-dasharray="97.2 2.8" />
-                      <circle cx="21" cy="21" r="15.915" fill="none" stroke="#F59E0B" stroke-width="5.5" stroke-dasharray="1.9 98.1" stroke-dashoffset="-97.2" />
-                      <circle cx="21" cy="21" r="15.915" fill="none" stroke="#EF4444" stroke-width="5.5" stroke-dasharray="0.9 99.1" stroke-dashoffset="-99.1" />
-                    </svg>
-                    <div class="absolute inset-0 flex flex-col items-center justify-center" aria-hidden="true"><span class="text-2xl font-semibold leading-none">1248</span><span class="mt-1 text-[11px] text-byte-warm-gray-accessible dark:text-byte-warm-gray">transactions</span></div>
-                  </div>
-                  <ul class="flex-1 space-y-3 text-xs">
-                    <li class="flex items-center justify-between"><span class="flex items-center gap-2"><svg class="h-3.5 w-3.5 text-byte-success" aria-hidden="true"><use href="#icon-check" /></svg>Acceptées</span><strong>97,2 %</strong></li>
-                    <li class="flex items-center justify-between"><span class="flex items-center gap-2"><svg class="h-3.5 w-3.5 text-byte-warning" aria-hidden="true"><use href="#icon-hourglass" /></svg>Vérification</span><strong>1,9 %</strong></li>
-                    <li class="flex items-center justify-between"><span class="flex items-center gap-2"><svg class="h-3.5 w-3.5 text-byte-error" aria-hidden="true"><use href="#icon-x" /></svg>Refusées</span><strong>0,9 %</strong></li>
-                  </ul>
+            <!-- SOUS-VUE 3 : TRANSACTIONS, REMBOURSEMENTS & LITIGES -->
+            <div data-bo-panel="transactions" class="bo-panel hidden space-y-5">
+              <div class="rounded-card border border-byte-line bg-byte-white p-6 dark:border-byte-graphite-hover dark:bg-byte-graphite">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <h2 class="text-lg font-semibold">Transactions &amp; Remboursement sur Capture</h2>
+                  <label for="tx-search" class="sr-only">Rechercher une transaction</label>
+                  <input id="tx-search" type="search" placeholder="Filtrer par #commande ou statut..." class="rounded-pill border border-byte-line-strong bg-byte-ivory px-4 py-1.5 text-xs text-byte-charcoal" />
                 </div>
-              </figure>
+                <div class="mt-4 overflow-x-auto">
+                  <table class="w-full text-left text-xs">
+                    <caption class="sr-only">Transactions récentes ByteMarket</caption>
+                    <thead class="border-b border-byte-line text-byte-warm-gray-accessible dark:border-byte-graphite-hover dark:text-byte-warm-gray">
+                      <tr><th class="py-2">Commande</th><th class="py-2">Capture ID</th><th class="py-2">Montant</th><th class="py-2">Restant</th><th class="py-2">Statut</th></tr>
+                    </thead>
+                    <tbody id="tx-table-body" class="divide-y divide-byte-line font-mono dark:divide-byte-graphite-hover"></tbody>
+                  </table>
+                </div>
+
+                <div class="mt-6 rounded-control border border-byte-line bg-byte-ivory p-4 text-byte-charcoal">
+                  <h3 class="text-sm font-semibold">Simuler un remboursement (<span class="break-all font-mono">POST /v1/captures/cap_48292/refunds</span>)</h3>
+                  <div class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+                    <div>
+                      <label for="refund-mode" class="block text-xs font-medium">Mode</label>
+                      <select id="refund-mode" class="mt-1 w-full rounded-control border border-byte-line-strong bg-byte-white px-2.5 py-1.5 text-xs">
+                        <option value="PROPORTIONAL">PROPORTIONAL (Hamilton)</option>
+                        <option value="TARGETED">TARGETED (un vendeur)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="refund-seller" class="block text-xs font-medium">Vendeur ciblé</label>
+                      <select id="refund-seller" disabled class="mt-1 w-full rounded-control border border-byte-line-strong bg-byte-white px-2.5 py-1.5 text-xs disabled:text-byte-warm-gray-accessible">
+                        <option value="seller_01">seller_01 (69,00 €)</option>
+                        <option value="seller_02">seller_02 (35,00 €)</option>
+                        <option value="seller_03">seller_03 (25,00 €)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="refund-cents" class="block text-xs font-medium">Montant (€)</label>
+                      <input id="refund-cents" type="number" step="0.01" min="0.01" max="129" value="10.00" class="mt-1 w-full rounded-control border border-byte-line-strong bg-byte-white px-2.5 py-1.5 font-mono text-xs" />
+                    </div>
+                    <div>
+                      <label for="refund-reason" class="block text-xs font-medium">Motif (`refundReason`)</label>
+                      <select id="refund-reason" class="mt-1 w-full rounded-control border border-byte-line-strong bg-byte-white px-2.5 py-1.5 text-xs">
+                        <option>CUSTOMER_REQUEST</option>
+                        <option>FRAUD_SUSPECTED</option>
+                        <option>SELLER_ISSUE</option>
+                      </select>
+                    </div>
+                    <div class="flex items-end"><button type="button" id="run-refund-sim" data-destructive class="w-full rounded-control bg-byte-lime px-3 py-2 text-xs font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Rembourser</button></div>
+                  </div>
+                  <p id="refund-sim-output" role="status" class="mt-3 hidden font-mono text-xs font-medium"></p>
+                </div>
+              </div>
+
+              <div class="rounded-card border border-byte-line bg-byte-white p-6 dark:border-byte-graphite-hover dark:bg-byte-graphite">
+                <h2 class="text-lg font-semibold">Contestations / Litiges (Bonus 1)</h2>
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-control border border-byte-warning-border bg-byte-warning-surface p-4 text-xs text-byte-charcoal">
+                  <div>
+                    <p class="font-semibold"><span class="font-mono">dsp_01JBYT_01</span> · Capture <span class="font-mono">cap_48292</span> · 69,00 € · <span class="font-mono">NOT_RECEIVED</span></p>
+                    <p class="mt-1 text-byte-warm-gray-accessible">Impact solde vendeur <span class="font-mono">seller_01</span> · Statut : <strong id="dispute-status-badge">OPEN</strong></p>
+                  </div>
+                  <div class="flex gap-2">
+                    <button type="button" data-dispute="WON" data-destructive class="rounded-control bg-byte-success-text px-3 py-1.5 font-semibold text-byte-white">Clore WON</button>
+                    <button type="button" data-dispute="LOST" data-destructive class="rounded-control bg-byte-error-text px-3 py-1.5 font-semibold text-byte-white">Clore LOST</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SOUS-VUE 4 : CLÉS API & WEBHOOKS -->
+            <div data-bo-panel="developers" class="bo-panel hidden space-y-5">
+              <div class="rounded-card border border-byte-line bg-byte-white p-6 dark:border-byte-graphite-hover dark:bg-byte-graphite">
+                <h2 class="text-lg font-semibold">Identifiants OAuth2 (`client_credentials`)</h2>
+                <div class="mt-4 grid gap-4 md:grid-cols-2">
+                  <div class="rounded-control bg-byte-ivory p-4 text-byte-charcoal">
+                    <p class="text-xs text-byte-warm-gray-accessible">APP_ID</p>
+                    <p class="mt-1 font-mono text-sm font-semibold">app_bytemarket_live_01</p>
+                  </div>
+                  <div class="rounded-control bg-byte-ivory p-4 text-byte-charcoal">
+                    <p class="text-xs text-byte-warm-gray-accessible">APP_SECRET (stocké hashé argon2id)</p>
+                    <p id="secret-display" class="mt-1 font-mono text-sm font-semibold">••••••••••••••••••••••••</p>
+                    <button type="button" id="regen-secret" data-destructive class="mt-2 rounded-control bg-byte-charcoal px-3 py-1.5 text-xs font-semibold text-byte-white hover:bg-byte-graphite">Régénérer (affiché une fois)</button>
+                  </div>
+                </div>
+                <p id="secret-warning" role="status" class="mt-3 hidden text-xs font-semibold text-byte-warning-text">Ce secret ne sera plus jamais réaffiché : copiez-le immédiatement (l'ancien hash est révoqué).</p>
+              </div>
+              <div class="rounded-card border border-byte-line bg-byte-white p-6 dark:border-byte-graphite-hover dark:bg-byte-graphite">
+                <h2 class="text-lg font-semibold">Journal des livraisons webhooks (`webhook_deliveries`)</h2>
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-control border border-byte-error-border bg-byte-error-surface p-4 text-xs text-byte-charcoal">
+                  <div>
+                    <p class="font-mono font-semibold">evt_01JBYT_009 · payment.succeeded · HTTP 503 (6/6 échecs — FAILED)</p>
+                    <p class="mt-1 text-byte-warm-gray-accessible">Cible : https://demo-merchant.local/webhooks/byte · Signé HMAC-SHA256</p>
+                  </div>
+                  <button type="button" id="replay-webhook" class="rounded-control bg-byte-lime px-3 py-1.5 font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Rejouer manuellement</button>
+                </div>
+                <p id="replay-feedback" role="status" class="mt-2 hidden text-xs font-semibold text-byte-success-text"></p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ÉCRAN 2 : PAGE DE PAIEMENT DANS UN TÉLÉPHONE -->
-      <section data-screen="checkout" aria-labelledby="checkout-title" class="screen-panel hidden">
-        <div class="on-dark mx-auto flex max-w-3xl justify-center rounded-card bg-byte-charcoal px-6 py-10">
-          <div class="flex h-[800px] w-full max-w-[380px] flex-col overflow-hidden rounded-[48px] border-[10px] border-byte-graphite bg-byte-ivory text-byte-charcoal shadow-2xl">
-            <div class="relative flex items-center justify-between px-7 pb-2 pt-3 text-[11px] font-semibold" aria-hidden="true"><span>9:41</span><span class="absolute left-1/2 top-2 h-6 w-28 -translate-x-1/2 rounded-pill bg-byte-graphite"></span><span>5G</span></div>
-            <div class="min-h-0 flex-1 overflow-y-auto px-5 pb-5 pt-3">
-              <div class="flex items-center justify-between">
-                <span class="logo text-[30px]" role="img" aria-label="byte"><span class="wordmark">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg></span>
-                <span class="flex items-center gap-1.5 rounded-pill border border-byte-success-border bg-byte-success-surface px-2.5 py-1 text-[11px] font-medium text-byte-success-text"><svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-lock" /></svg>Paiement sécurisé</span>
-              </div>
-              <h1 id="checkout-title" class="sr-only">Payer votre commande ByteMarket</h1>
-              <div class="mt-5 rounded-card bg-byte-white p-4 shadow-sm">
-                <div class="flex items-center justify-between">
-                  <div><p class="text-sm font-semibold">ByteMarket</p><p class="font-mono text-[11px] text-byte-warm-gray-accessible">Commande #BYT-48292</p></div>
-                  <p class="text-xl font-bold tracking-tight">129,00 €</p>
+      <!-- ÉCRAN 2 : BACK-OFFICE ADMIN PLATEFORME -->
+      <section data-screen="admin-backoffice" aria-labelledby="admin-title" class="screen-panel hidden">
+        <div class="space-y-5 rounded-card border border-byte-line bg-byte-ivory p-6 dark:border-byte-graphite-hover dark:bg-byte-ink">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <h1 id="admin-title" tabindex="-1" class="text-2xl font-semibold tracking-tight">Back-office Administrateur Byte</h1>
+              <p class="mt-0.5 text-sm text-byte-warm-gray-accessible dark:text-byte-warm-gray">Supervision multi-marchands (ByteMarket + NovaTech Gear), validation Kbis et impersonation tracée.</p>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-9 w-9 items-center justify-center rounded-full bg-byte-charcoal text-xs font-semibold text-byte-lime" aria-hidden="true">AM</span>
+              <div><p class="text-sm font-semibold">Alex Martin</p><p class="text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">PLATFORM_ADMIN</p></div>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite-hover dark:bg-byte-graphite"><p class="text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">Volume plateforme / mois</p><p class="mt-2 text-[26px] font-semibold">3 773 000 €</p><p class="mt-1 text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">37 000 tx (12k + 25k)</p></article>
+            <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite-hover dark:bg-byte-graphite"><p class="text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">Marchands actifs</p><p id="admin-active-count" class="mt-2 text-[26px] font-semibold">2</p><p class="mt-1 text-xs text-byte-warning-text">1 dossier Kbis en attente</p></article>
+            <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite-hover dark:bg-byte-graphite"><p class="text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">Taux mode dégradé (24 h)</p><p class="mt-2 text-[26px] font-semibold">0,2 %</p><p class="mt-1 text-xs text-byte-success-text">Budget ≤ 1 % respecté</p></article>
+            <article class="rounded-card border border-byte-line bg-byte-white p-5 dark:border-byte-graphite-hover dark:bg-byte-graphite"><p class="text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">Litiges ouverts</p><p class="mt-2 text-[26px] font-semibold">1</p><p class="mt-1 text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">69,00 € en instruction</p></article>
+          </div>
+
+          <div class="grid gap-5 lg:grid-cols-2">
+            <div class="rounded-card border border-byte-line bg-byte-white p-6 dark:border-byte-graphite-hover dark:bg-byte-graphite">
+              <h2 class="text-lg font-semibold">Validation marchands (SIREN / Kbis)</h2>
+              <div class="mt-4 space-y-3 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-control border border-byte-line p-3 dark:border-byte-graphite-hover">
+                  <div><p class="font-semibold">ByteMarket · <span class="font-mono">merch_bytemarket</span></p><p class="text-byte-warm-gray-accessible dark:text-byte-warm-gray">SIREN 842 190 331 · Marketplace (13 vendeurs) · EUR</p></div>
+                  <span class="rounded-pill bg-byte-success-surface px-2.5 py-1 font-semibold text-byte-success-text">ACTIVE</span>
                 </div>
-                <ul class="mt-3 space-y-1 border-t border-byte-line pt-3 text-xs text-byte-warm-gray-accessible" aria-label="Répartition du panier entre 3 vendeurs">
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-control border border-byte-line p-3 dark:border-byte-graphite-hover">
+                  <div><p class="font-semibold">NovaTech Gear · <span class="font-mono">merch_novatech_gear</span></p><p class="text-byte-warm-gray-accessible dark:text-byte-warm-gray">SIREN 901 445 782 · Vente directe High-tech · Multi-devises → EUR</p></div>
+                  <span class="rounded-pill bg-byte-success-surface px-2.5 py-1 font-semibold text-byte-success-text">ACTIVE</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-control border border-byte-warning-border bg-byte-warning-surface p-3 text-byte-charcoal">
+                  <div><p class="font-semibold">Atelier Nord · <span class="font-mono">merch_atelier_nord</span></p><p class="text-byte-warm-gray-accessible">SIREN 933 118 004 · Kbis vérifié : <span class="font-mono">kbis_933118.pdf</span></p></div>
+                  <button type="button" id="approve-merchant-btn" class="rounded-control bg-byte-lime px-3 py-1.5 font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Valider &amp; Activer</button>
+                </div>
+              </div>
+              <p id="merchant-activation-msg" role="status" class="mt-3 hidden text-xs font-semibold text-byte-success-text"></p>
+            </div>
+
+            <div class="rounded-card border border-byte-line bg-byte-white p-6 dark:border-byte-graphite-hover dark:bg-byte-graphite">
+              <h2 class="text-lg font-semibold">Impersonation marchand (diagnostic tracé)</h2>
+              <p class="mt-1 text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">Session limitée à <strong>15 minutes</strong>, bandeau persistant, actions destructrices bloquées et écriture immuable dans MongoDB <span class="font-mono">audit_logs</span>.</p>
+              <div class="mt-4 space-y-3">
+                <div>
+                  <label for="imp-merchant" class="block text-xs font-semibold">Marchand cible</label>
+                  <select id="imp-merchant" class="mt-1 w-full rounded-control border border-byte-line-strong bg-byte-ivory px-3 py-2 text-xs font-semibold text-byte-charcoal">
+                    <option value="ByteMarket (merch_bytemarket)">ByteMarket (merch_bytemarket)</option>
+                    <option value="" disabled>NovaTech Gear (back-office non illustré dans ce prototype)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="imp-reason" class="block text-xs font-semibold">Motif obligatoire</label>
+                  <input id="imp-reason" type="text" value="Ticket support #412 — diagnostic webhook 503" required aria-describedby="imp-reason-error" class="mt-1 w-full rounded-control border border-byte-line-strong bg-byte-white px-3 py-2 text-xs text-byte-charcoal aria-[invalid=true]:border-byte-error" />
+                  <p id="imp-reason-error" role="alert" class="mt-1 hidden text-xs font-medium text-byte-error-text dark:text-byte-error-border">Indiquez un motif : il est enregistré avec la session.</p>
+                </div>
+                <button type="button" id="start-impersonation" class="rounded-control bg-byte-charcoal px-4 py-2 text-xs font-semibold text-byte-lime hover:bg-byte-graphite">Diagnostiquer en tant que marchand</button>
+                <p id="imp-ended" role="status" class="hidden text-xs font-semibold"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-card border border-byte-line bg-byte-white p-6 dark:border-byte-graphite-hover dark:bg-byte-graphite">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-lg font-semibold">Suivi global des transactions</h2>
+              <label for="admin-filter" class="sr-only">Filtrer par marchand</label>
+              <select id="admin-filter" class="rounded-control border border-byte-line-strong bg-byte-ivory px-3 py-1.5 text-xs font-semibold text-byte-charcoal">
+                <option value="ALL">Tous les marchands</option>
+                <option value="ByteMarket">ByteMarket</option>
+                <option value="NovaTech Gear">NovaTech Gear</option>
+              </select>
+            </div>
+            <div class="mt-3 overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="border-b border-byte-line text-byte-warm-gray-accessible dark:border-byte-graphite-hover dark:text-byte-warm-gray">
+                  <tr><th class="py-2">Marchand</th><th class="py-2">Transaction</th><th class="py-2">Montant</th><th class="py-2">Score fraude</th><th class="py-2">Statut</th></tr>
+                </thead>
+                <tbody id="admin-tx-body" class="divide-y divide-byte-line font-mono dark:divide-byte-graphite-hover"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ÉCRAN 3 : PAGE DE PAIEMENT HÉBERGÉE (Responsive + Multi-marchands + Annulation) -->
+      <section data-screen="checkout" aria-labelledby="checkout-title" class="screen-panel hidden">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-card border border-byte-line bg-byte-white p-4 dark:border-byte-graphite-hover dark:bg-byte-graphite">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-semibold">Scénario marchand :</span>
+            <button type="button" data-scenario="bytemarket" class="scenario-btn rounded-control bg-byte-lime px-3 py-1.5 text-xs font-semibold text-byte-charcoal">ByteMarket (129 € · 3 vendeurs)</button>
+            <button type="button" data-scenario="novatech" class="scenario-btn rounded-control bg-byte-ivory px-3 py-1.5 text-xs font-semibold text-byte-charcoal">NovaTech Gear (96 $ USD → 89 € EUR)</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold">Vue :</span>
+            <button type="button" id="viewport-mobile" aria-pressed="true" class="rounded-control bg-byte-charcoal px-3 py-1.5 text-xs font-semibold text-byte-lime">Mobile</button>
+            <button type="button" id="viewport-desktop" aria-pressed="false" class="rounded-control border border-byte-line-strong px-3 py-1.5 text-xs font-semibold">Desktop</button>
+          </div>
+        </div>
+
+        <div class="mb-4 flex flex-wrap items-center gap-3 rounded-card border border-byte-line bg-byte-white p-4 dark:border-byte-graphite-hover dark:bg-byte-graphite">
+          <label for="test-card" class="text-xs font-semibold">Carte de test :</label>
+          <select id="test-card" class="max-w-full rounded-control border border-byte-line-strong bg-byte-ivory px-3 py-1.5 text-xs font-semibold text-byte-charcoal"></select>
+          <span class="text-xs">Transaction : <strong id="chk-state" class="font-mono">PENDING</strong></span>
+          <button type="button" id="chk-reset" class="rounded-control border border-byte-line-strong px-3 py-1.5 text-xs font-semibold">Nouvelle transaction</button>
+        </div>
+
+        <div id="checkout-stage" class="on-dark mx-auto flex max-w-3xl justify-center rounded-card bg-byte-charcoal px-6 py-10">
+          <div id="checkout-shell" class="flex min-h-[720px] w-full max-w-[380px] flex-col overflow-hidden rounded-[40px] border-[10px] border-byte-graphite bg-byte-ivory text-byte-charcoal shadow-2xl dark:bg-byte-ink dark:text-byte-white">
+            <div class="min-h-0 flex-1 overflow-y-auto px-5 pb-6 pt-5">
+              <div class="flex items-center justify-between">
+                <span class="logo text-[28px]" role="img" aria-label="byte"><span class="wordmark">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg></span>
+                <span class="flex items-center gap-1.5 rounded-pill border border-byte-success-border bg-byte-success-surface px-2.5 py-1 text-xs font-medium text-byte-success-text"><svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-lock" /></svg>Paiement sécurisé</span>
+              </div>
+              <h1 id="checkout-title" tabindex="-1" class="sr-only">Payer votre commande</h1>
+              <div id="checkout-brand-strip" class="mt-4 rounded-card bg-byte-white p-4 text-byte-charcoal shadow-sm dark:bg-byte-graphite dark:text-byte-white">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p id="chk-merchant-name" class="text-sm font-semibold">ByteMarket</p>
+                    <p id="chk-order-ref" class="font-mono text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">Commande #BYT-48292</p>
+                  </div>
+                  <div class="text-right">
+                    <p id="chk-amount" class="text-xl font-bold tracking-tight">129,00 €</p>
+                    <p id="chk-fx-note" class="hidden font-mono text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">Règlement marchand : 89,00 €</p>
+                  </div>
+                </div>
+                <ul id="chk-splits" class="mt-3 space-y-1 border-t border-byte-line pt-3 text-xs text-byte-warm-gray-accessible dark:border-byte-graphite-hover dark:text-byte-warm-gray">
                   <li class="flex justify-between"><span>Atelier Maison</span><span class="font-mono">69,00 €</span></li>
                   <li class="flex justify-between"><span>TechLab</span><span class="font-mono">35,00 €</span></li>
                   <li class="flex justify-between"><span>L'Atelier Mode</span><span class="font-mono">25,00 €</span></li>
@@ -346,103 +547,67 @@
               <form id="checkout-form" class="mt-4 space-y-2.5" novalidate>
                 <fieldset class="space-y-2.5">
                   <legend class="sr-only">Moyen de paiement</legend>
-                  <label class="block cursor-pointer rounded-card border border-transparent bg-byte-white p-3.5 shadow-sm has-[:checked]:border-byte-charcoal has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-byte-charcoal">
+                  <label class="block cursor-pointer rounded-card border border-transparent bg-byte-white p-3.5 text-byte-charcoal shadow-sm has-[:checked]:border-byte-charcoal dark:bg-byte-graphite dark:text-byte-white dark:has-[:checked]:border-byte-lime">
                     <span class="flex items-center justify-between">
                       <span class="flex items-center gap-3 text-sm font-medium"><input name="pm" type="radio" value="card" checked class="sr-only" /><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-card" /></svg>Carte bancaire</span>
-                      <span class="flex items-center gap-1.5" aria-hidden="true"><span class="text-[13px] font-extrabold italic tracking-tight text-byte-visa">VISA</span><svg viewBox="0 0 30 18" class="h-[18px] w-[30px]"><circle cx="11" cy="9" r="7.5" fill="#EB001B" /><circle cx="19" cy="9" r="7.5" fill="#F79E1B" fill-opacity=".85" /></svg></span>
+                      <span class="flex items-center gap-1.5" aria-hidden="true"><span class="text-[13px] font-extrabold italic tracking-tight text-byte-visa dark:text-byte-white">VISA</span><svg viewBox="0 0 30 18" class="h-[18px] w-[30px]"><circle cx="11" cy="9" r="7.5" fill="#EB001B" /><circle cx="19" cy="9" r="7.5" fill="#F79E1B" fill-opacity=".85" /></svg></span>
                     </span>
                   </label>
-                  <label class="block cursor-pointer rounded-card border border-transparent bg-byte-white p-3.5 shadow-sm has-[:checked]:border-byte-charcoal has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-byte-charcoal">
+                  <label class="block cursor-pointer rounded-card border border-transparent bg-byte-white p-3.5 text-byte-charcoal shadow-sm has-[:checked]:border-byte-charcoal dark:bg-byte-graphite dark:text-byte-white dark:has-[:checked]:border-byte-lime">
                     <span class="flex items-center justify-between">
                       <span class="flex items-center gap-3 text-sm font-medium"><input name="pm" type="radio" value="apple-pay" class="sr-only" /><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-wallet" /></svg>Apple Pay</span>
-                      <span class="rounded-md border border-byte-charcoal px-1.5 py-0.5 text-[11px] font-semibold" aria-hidden="true"> Pay</span>
+                      <span class="rounded-md border border-byte-charcoal px-1.5 py-0.5 text-xs font-semibold dark:border-byte-white" aria-hidden="true">Pay</span>
                     </span>
                   </label>
-                  <label class="block cursor-pointer rounded-card border border-transparent bg-byte-white p-3.5 shadow-sm has-[:checked]:border-byte-charcoal has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-byte-charcoal">
+                  <label class="block cursor-pointer rounded-card border border-transparent bg-byte-white p-3.5 text-byte-charcoal shadow-sm has-[:checked]:border-byte-charcoal dark:bg-byte-graphite dark:text-byte-white dark:has-[:checked]:border-byte-lime">
                     <span class="flex items-center justify-between">
                       <span class="flex items-center gap-3 text-sm font-medium"><input name="pm" type="radio" value="google-pay" class="sr-only" /><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-wallet" /></svg>Google Pay</span>
-                      <span class="rounded-md border border-byte-line px-1.5 py-0.5 text-[11px] font-semibold" aria-hidden="true">G Pay</span>
+                      <span class="rounded-md border border-byte-line px-1.5 py-0.5 text-xs font-semibold" aria-hidden="true">G Pay</span>
                     </span>
                   </label>
                 </fieldset>
-                <div id="card-fields" class="space-y-2.5 rounded-card bg-byte-white p-3.5 shadow-sm">
+                <div id="card-fields" class="space-y-2.5 rounded-card bg-byte-white p-3.5 text-byte-charcoal shadow-sm dark:bg-byte-graphite dark:text-byte-white">
                   <div>
-                    <label for="card-pan" class="block text-[11px] font-medium text-byte-warm-gray-accessible">Numéro de carte (test, contrôle de Luhn)</label>
-                    <input id="card-pan" type="text" inputmode="numeric" autocomplete="cc-number" value="4111 1111 1111 1111" aria-describedby="card-pan-error" class="mt-1 w-full rounded-control border border-byte-line-strong px-3 py-2 font-mono text-sm aria-[invalid=true]:border-byte-error" />
-                    <p id="card-pan-error" role="alert" class="mt-1 hidden text-xs font-medium text-byte-error-text"></p>
+                    <label for="card-pan" class="block text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Numéro de carte (test, contrôle de Luhn)</label>
+                    <input id="card-pan" type="text" inputmode="numeric" autocomplete="cc-number" value="4111 1111 1111 1111" aria-describedby="card-pan-error" class="mt-1 w-full rounded-control border border-byte-line-strong bg-byte-white px-3 py-2 font-mono text-sm text-byte-charcoal aria-[invalid=true]:border-byte-error" />
+                    <p id="card-pan-error" role="alert" class="mt-1 hidden text-xs font-medium text-byte-error-text dark:text-byte-error-border"></p>
                   </div>
                   <div class="grid grid-cols-2 gap-2.5">
-                    <div><label for="card-exp" class="block text-[11px] font-medium text-byte-warm-gray-accessible">Expiration</label><input id="card-exp" type="text" inputmode="numeric" autocomplete="cc-exp" value="12/29" class="mt-1 w-full rounded-control border border-byte-line-strong px-3 py-2 font-mono text-sm" /></div>
-                    <div><label for="card-cvv" class="block text-[11px] font-medium text-byte-warm-gray-accessible">Cryptogramme</label><input id="card-cvv" type="password" inputmode="numeric" autocomplete="cc-csc" value="123" aria-describedby="card-cvv-hint" class="mt-1 w-full rounded-control border border-byte-line-strong px-3 py-2 font-mono text-sm" /></div>
+                    <div>
+                      <label for="card-exp" class="block text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Expiration (MM/AA)</label>
+                      <input id="card-exp" type="text" inputmode="numeric" autocomplete="cc-exp" value="12/29" aria-describedby="card-exp-error" class="mt-1 w-full rounded-control border border-byte-line-strong bg-byte-white px-3 py-2 font-mono text-sm text-byte-charcoal aria-[invalid=true]:border-byte-error" />
+                      <p id="card-exp-error" role="alert" class="mt-1 hidden text-xs font-medium text-byte-error-text dark:text-byte-error-border"></p>
+                    </div>
+                    <div>
+                      <label for="card-cvv" class="block text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Cryptogramme</label>
+                      <input id="card-cvv" type="password" inputmode="numeric" autocomplete="cc-csc" value="123" aria-describedby="card-cvv-hint card-cvv-error" class="mt-1 w-full rounded-control border border-byte-line-strong bg-byte-white px-3 py-2 font-mono text-sm text-byte-charcoal aria-[invalid=true]:border-byte-error" />
+                      <p id="card-cvv-error" role="alert" class="mt-1 hidden text-xs font-medium text-byte-error-text dark:text-byte-error-border"></p>
+                    </div>
                   </div>
-                  <p id="card-cvv-hint" class="text-[11px] text-byte-warm-gray-accessible">Le cryptogramme n'est jamais conservé.</p>
+                  <p id="card-cvv-hint" class="text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">Cartes de test uniquement. Le cryptogramme n'est jamais conservé.</p>
                 </div>
-                <button type="submit" class="!mt-4 w-full rounded-card bg-byte-lime py-3.5 text-sm font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Payer 129,00 €</button>
+                <button id="chk-pay-btn" type="submit" class="!mt-4 w-full rounded-card bg-byte-lime py-3.5 text-sm font-semibold text-byte-charcoal hover:bg-byte-lime-hover disabled:opacity-50">Payer 129,00 €</button>
+                <button id="chk-cancel-btn" type="button" class="w-full rounded-card border border-byte-line-strong bg-byte-white py-2.5 text-xs font-semibold text-byte-charcoal hover:bg-byte-ivory-deep disabled:opacity-50">Annuler et retourner chez le marchand</button>
               </form>
-              <div id="checkout-status" role="status" class="mt-3 hidden items-start gap-2 rounded-control border border-byte-success-border bg-byte-success-surface p-3 text-xs font-medium text-byte-success-text"><svg class="h-4 w-4 shrink-0" aria-hidden="true"><use href="#icon-check" /></svg><span></span></div>
-              <p class="mt-4 flex items-start gap-2.5 text-xs text-byte-warm-gray-accessible"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-byte-line-strong"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-shield" /></svg></span>Vos paiements sont sécurisés et protégés par Byte.</p>
+              <div id="checkout-status" role="status" class="mt-3 hidden items-start gap-2 rounded-control border p-3 text-xs font-medium"><svg class="h-4 w-4 shrink-0" aria-hidden="true"><use href="#icon-check" /></svg><div><p id="checkout-status-text"></p><button type="button" data-goto="marketplace" class="mt-1 underline">Retourner sur la boutique marchande →</button></div></div>
+              <p class="mt-4 flex items-start gap-2.5 text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-byte-line-strong"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-shield" /></svg></span>Vos paiements sont sécurisés et protégés par Byte. Personnalisation marchand limitée (contraste WCAG ≥ 4,5:1 vérifié).</p>
             </div>
-            <div class="flex justify-center pb-2 pt-1" aria-hidden="true"><span class="h-1 w-32 rounded-pill bg-byte-charcoal"></span></div>
           </div>
         </div>
       </section>
 
-      <!-- ÉCRAN 3 : 3-D SECURE DANS UN TÉLÉPHONE -->
-      <section data-screen="three-ds" aria-labelledby="threeds-title" class="screen-panel hidden">
-        <div class="on-dark mx-auto flex max-w-3xl justify-center rounded-card bg-byte-charcoal px-6 py-10">
-          <div class="flex h-[800px] w-full max-w-[380px] flex-col overflow-hidden rounded-[48px] border-[10px] border-byte-graphite bg-byte-ivory text-byte-charcoal shadow-2xl">
-            <div class="relative flex items-center justify-between px-7 pb-2 pt-3 text-[11px] font-semibold" aria-hidden="true"><span>9:41</span><span class="absolute left-1/2 top-2 h-6 w-28 -translate-x-1/2 rounded-pill bg-byte-graphite"></span><span>5G</span></div>
-            <div class="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 pb-5 pt-3">
-              <div class="flex items-center justify-between">
-                <span class="logo text-[30px]" role="img" aria-label="byte"><span class="wordmark">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg></span>
-                <span class="flex items-center gap-1.5 rounded-pill border border-byte-info-border bg-byte-info-surface px-2.5 py-1 text-[11px] font-semibold text-byte-info-text"><svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-gauge" /></svg>Score 52 / 100</span>
-              </div>
-
-              <div class="mt-4 flex flex-col items-center text-center">
-                <span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-charcoal text-byte-lime"><svg class="h-8 w-8" aria-hidden="true"><use href="#icon-shield" /></svg></span>
-                <h1 id="threeds-title" class="mt-3 text-xl font-semibold tracking-tight">Vérification de sécurité</h1>
-                <p class="mt-1 text-sm text-byte-warm-gray-accessible">Code envoyé par SMS au <span class="whitespace-nowrap font-medium text-byte-charcoal">•• •• •• 42 18</span></p>
-              </div>
-
-              <dl class="mt-4 divide-y divide-byte-line rounded-card bg-byte-white px-4 text-sm shadow-sm">
-                <div class="flex justify-between py-2"><dt class="text-byte-warm-gray-accessible">Marchand</dt><dd class="font-medium">ByteMarket</dd></div>
-                <div class="flex justify-between py-2"><dt class="text-byte-warm-gray-accessible">Montant</dt><dd class="font-bold">195,00 €</dd></div>
-                <div class="flex justify-between py-2"><dt class="text-byte-warm-gray-accessible">Carte</dt><dd class="font-mono">VISA •••• 4242</dd></div>
-                <div class="flex justify-between py-2"><dt class="text-byte-warm-gray-accessible">Commande</dt><dd class="font-mono">#BYT-48319</dd></div>
-              </dl>
-
-              <div class="mt-5">
-                <label for="otp-code" class="block text-xs font-medium text-byte-warm-gray-accessible">Code à usage unique (simulé)</label>
-                <input id="otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" value="482910" aria-describedby="otp-hint" class="mt-1 w-full rounded-control border border-byte-line-strong bg-byte-white px-3 py-3 text-center font-mono text-2xl tracking-[0.5em]" />
-                <p id="otp-hint" class="mt-2 flex items-center justify-between text-xs text-byte-warm-gray-accessible"><span class="flex items-center gap-1"><svg class="h-3.5 w-3.5" aria-hidden="true"><use href="#icon-clock" /></svg>Code valable <span id="otp-timer" class="font-mono font-medium text-byte-charcoal">4:59</span></span><button type="button" class="font-medium text-byte-charcoal underline underline-offset-4">Renvoyer le code</button></p>
-              </div>
-
-              <p class="mt-4 rounded-control bg-byte-ivory-deep px-3 py-2 text-xs text-byte-warm-gray-accessible">Pourquoi cette étape ? Score de risque intermédiaire (bande 31–65) : le paiement n'est ni accepté d'office, ni refusé.</p>
-
-              <div id="threeds-alert" role="status" class="mt-3 hidden items-start gap-2 rounded-control border p-3 text-xs font-semibold"><svg class="h-4 w-4 shrink-0" aria-hidden="true"><use href="#icon-check" /></svg><span></span></div>
-
-              <div class="mt-auto space-y-2.5 pt-4">
-                <button type="button" data-threeds="pass" class="w-full rounded-card bg-byte-lime py-3.5 text-sm font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Valider le paiement</button>
-                <button type="button" data-threeds="fail" class="w-full rounded-card border border-byte-line-strong bg-byte-white py-3 text-sm font-semibold text-byte-charcoal hover:bg-byte-ivory-deep">Simuler un échec</button>
-              </div>
-            </div>
-            <div class="flex justify-center pb-2 pt-1" aria-hidden="true"><span class="h-1 w-32 rounded-pill bg-byte-charcoal"></span></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ÉCRAN 4 : LIEN & QR CODE -->
+      <!-- ÉCRAN 4 : LIEN & QR CODE (Bonus 2) -->
       <section data-screen="payment-link-qr" aria-labelledby="qr-title" class="screen-panel hidden">
-        <div class="mx-auto grid max-w-3xl gap-6 rounded-card border border-byte-line bg-byte-white p-6 text-byte-charcoal md:grid-cols-2">
+        <div class="mx-auto grid max-w-3xl gap-6 rounded-card border border-byte-line bg-byte-white p-6 text-byte-charcoal dark:border-byte-graphite-hover dark:bg-byte-graphite dark:text-byte-white md:grid-cols-2">
           <div>
-            <span class="rounded-pill bg-byte-ivory px-3 py-1 text-xs font-semibold">Encaisser sans site marchand</span>
-            <h1 id="qr-title" class="mt-3 text-2xl font-semibold tracking-tight">Lien &amp; QR code de paiement</h1>
-            <p class="mt-1 text-sm text-byte-warm-gray-accessible">Partagez ce lien signé par e-mail ou SMS pour encaisser une commande <strong class="text-byte-charcoal">ByteMarket</strong> (3 vendeurs).</p>
+            <span class="rounded-pill bg-byte-ivory px-3 py-1 text-xs font-semibold text-byte-charcoal">Bonus 2 · Encaisser sans site marchand</span>
+            <h1 id="qr-title" tabindex="-1" class="mt-3 text-2xl font-semibold tracking-tight">Lien &amp; QR code de paiement</h1>
+            <p class="mt-1 text-sm text-byte-warm-gray-accessible dark:text-byte-warm-gray">Partagez ce lien signé par e-mail ou SMS pour encaisser une commande <strong class="text-byte-charcoal dark:text-byte-white">ByteMarket</strong> ou <strong class="text-byte-charcoal dark:text-byte-white">NovaTech Gear</strong>.</p>
             <div class="mt-5 space-y-3">
-              <div><label for="qr-label" class="block text-xs font-medium text-byte-warm-gray-accessible">Libellé du lien</label><input id="qr-label" type="text" value="ByteMarket — Commande #BYT-48292" class="mt-1 w-full rounded-control border border-byte-line-strong px-3 py-2 text-sm" /></div>
-              <div class="rounded-control bg-byte-ivory p-3">
-                <p class="text-xs text-byte-warm-gray-accessible">Lien signé</p>
-                <div class="mt-1 flex items-center gap-2"><p id="payment-link" class="flex-1 break-all font-mono text-xs font-medium">https://pay.byte.local/l/lnk_bytemarket_48292?sig=v1_9a8f</p><button type="button" id="copy-link" aria-label="Copier le lien" class="rounded-lg p-1.5 hover:bg-byte-white"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-copy" /></svg></button></div>
+              <div><label for="qr-label" class="block text-xs font-medium text-byte-warm-gray-accessible dark:text-byte-warm-gray">Libellé du lien</label><input id="qr-label" type="text" value="ByteMarket — Commande #BYT-48292" class="mt-1 w-full rounded-control border border-byte-line-strong bg-byte-white px-3 py-2 text-sm text-byte-charcoal" /></div>
+              <div class="rounded-control bg-byte-ivory p-3 text-byte-charcoal">
+                <p class="text-xs text-byte-warm-gray-accessible">Lien signé (POST /v1/payment-links)</p>
+                <div class="mt-1 flex items-center gap-2"><p id="payment-link" class="flex-1 break-all font-mono text-xs font-medium">https://pay.byte.local/l/pl_bytemarket_48292?sig=v1_9a8f</p><button type="button" id="copy-link" aria-label="Copier le lien" class="rounded-lg p-1.5 hover:bg-byte-white"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-copy" /></svg></button></div>
                 <p id="copy-feedback" role="status" class="mt-1 hidden text-xs font-medium text-byte-success-text">Lien copié.</p>
               </div>
               <button type="button" data-goto="checkout" class="w-full rounded-control bg-byte-lime py-3 text-sm font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Ouvrir la page de paiement</button>
@@ -461,85 +626,59 @@
               <svg x="69" y="69" width="22" height="22"><use href="#byte-wing" /></svg>
             </svg>
             <p class="relative mt-4 text-2xl font-bold text-byte-lime">129,00 €</p>
-            <p class="relative text-xs text-byte-warm-gray">Valable 24 h · Paiement sécurisé Byte</p>
+            <p class="relative text-xs text-byte-warm-gray">Valable 24 h · Paiement sécurisé par byte</p>
           </div>
         </div>
       </section>
 
-      <!-- ÉCRAN 5 : MARKETPLACE & ESPACE VENDEUR -->
+      <!-- ÉCRAN 5 : SITE MARCHAND BYTEMARKET (13 vendeurs) & ESPACE VENDEUR ISOLÉ -->
       <section data-screen="marketplace" aria-labelledby="market-title" class="screen-panel hidden">
-        <div class="overflow-hidden rounded-card border border-byte-line bg-byte-ivory text-byte-charcoal">
-          <div class="flex items-center gap-4 px-6 py-4">
-            <span class="logo text-[30px]" role="img" aria-label="byte"><span class="wordmark">byte</span><svg class="wing" aria-hidden="true"><use href="#byte-wing" /></svg></span>
-            <div class="mx-auto w-full max-w-md">
-              <label for="market-search" class="sr-only">Rechercher</label>
-              <div class="relative"><svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-byte-warm-gray-accessible" aria-hidden="true"><use href="#icon-search" /></svg><input id="market-search" type="search" placeholder="Rechercher un produit, un vendeur..." class="w-full rounded-pill border border-byte-line bg-byte-white py-2 pl-9 pr-4 text-sm placeholder:text-byte-warm-gray-accessible" /></div>
+        <div class="overflow-hidden rounded-card border border-byte-line bg-byte-ivory text-byte-charcoal dark:border-byte-graphite-hover dark:bg-byte-ink dark:text-byte-white">
+          <div class="flex flex-wrap items-center gap-4 px-6 py-4">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl font-bold tracking-tight">ByteMarket</span>
+              <span class="inline-flex items-center gap-1 rounded-pill border border-byte-line bg-byte-white px-2.5 py-0.5 text-xs text-byte-warm-gray-accessible"><svg class="h-3.5 w-3.5 text-byte-success-text" aria-hidden="true"><use href="#icon-shield" /></svg>Paiements sécurisés par <strong class="font-semibold text-byte-charcoal">byte</strong></span>
             </div>
-            <button type="button" aria-label="Panier : 3 articles de 3 vendeurs" class="relative rounded-control p-2 hover:bg-byte-ivory-deep"><svg class="h-5 w-5" aria-hidden="true"><use href="#icon-bag" /></svg><span class="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-byte-lime text-[10px] font-bold text-byte-charcoal" aria-hidden="true">3</span></button>
-            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-byte-charcoal text-xs font-semibold text-byte-lime" aria-hidden="true">LD</span>
+            <div class="mx-auto w-full max-w-md">
+              <label for="market-search" class="sr-only">Rechercher un vendeur</label>
+              <div class="relative"><svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-byte-warm-gray-accessible" aria-hidden="true"><use href="#icon-search" /></svg><input id="market-search" type="search" placeholder="Filtrer les 13 vendeurs ByteMarket..." class="w-full rounded-pill border border-byte-line bg-byte-white py-2 pl-9 pr-4 text-sm text-byte-charcoal placeholder:text-byte-warm-gray-accessible" /></div>
+            </div>
+            <button type="button" data-goto="checkout" aria-label="Aller au paiement : 3 articles" class="relative rounded-control bg-byte-lime px-3 py-2 text-xs font-semibold text-byte-charcoal hover:bg-byte-lime-hover"><svg class="inline h-4 w-4 align-text-bottom" aria-hidden="true"><use href="#icon-bag" /></svg> Panier (3)</button>
           </div>
 
-          <div class="space-y-6 px-6 pb-6">
-            <div class="on-dark relative overflow-hidden rounded-card bg-byte-charcoal px-8 py-10 text-byte-white sm:px-10">
-              <svg aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 h-full w-3/5" viewBox="0 0 500 260" preserveAspectRatio="xMaxYMid slice" fill="none">
-                <path d="M120 300C200 200 300 90 520 40L520 300Z" fill="url(#fold-dark)" />
-                <path d="M110 300C210 180 320 80 520 30" stroke="url(#edge-lime)" stroke-width="14" filter="url(#glow)" />
-                <path d="M110 300C210 180 320 80 520 30" stroke="#D6FF3E" stroke-width="2.5" stroke-opacity=".9" />
-                <path d="M330 -20C380 80 440 150 520 190" stroke="url(#fold-ivory)" stroke-width="2" />
-                <path d="M260 -20C330 90 420 170 520 230" stroke="url(#edge-lime)" stroke-width="1.5" opacity=".6" />
-                <circle cx="402" cy="88" r="40" fill="#D6FF3E" opacity=".18" filter="url(#glow)" />
-              </svg>
-              <div class="relative z-10 max-w-md">
-                <h1 id="market-title" class="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Des créateurs inspirants, des paiements sécurisés.</h1>
-                <p class="mt-3 text-sm text-byte-ivory/85">Achetez en toute confiance sur notre marketplace.</p>
-                <button type="button" data-goto="checkout" class="mt-6 rounded-pill bg-byte-lime px-6 py-2.5 text-sm font-semibold text-byte-charcoal hover:bg-byte-lime-hover">Découvrir</button>
-              </div>
+          <div class="space-y-5 px-6 pb-6">
+            <div class="on-dark relative overflow-hidden rounded-card bg-byte-charcoal px-8 py-8 text-byte-white">
+              <h1 id="market-title" tabindex="-1" class="text-3xl font-bold leading-tight tracking-tight">ByteMarket — Marketplace cliente de Byte</h1>
+              <p class="mt-2 max-w-xl text-sm text-byte-ivory/85">Site marchand simulé (`apps/demo-merchant`) consommant <span class="font-mono">@byte/sdk</span>. Byte gère l'encaissement, la fraude et le split entre les 13 vendeurs (Angle B).</p>
             </div>
 
-            <ul class="grid grid-cols-4 gap-3 sm:grid-cols-8" aria-label="Catégories">
-              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-mode" /></svg></span>Mode</a></li>
-              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-maison" /></svg></span>Maison</a></li>
-              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-tech" /></svg></span>High-tech</a></li>
-              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-beaute" /></svg></span>Beauté</a></li>
-              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-sport" /></svg></span>Sport</a></li>
-              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-culture" /></svg></span>Culture</a></li>
-              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-enfants" /></svg></span>Enfants</a></li>
-              <li><a href="#" class="group flex flex-col items-center gap-2 text-xs font-medium"><span class="flex h-14 w-14 items-center justify-center rounded-full bg-byte-white shadow-sm ring-1 ring-byte-line group-hover:ring-byte-charcoal"><svg class="h-6 w-6" aria-hidden="true"><use href="#cat-autres" /></svg></span>Autres</a></li>
-            </ul>
-
-            <div>
-              <div class="mb-3 flex items-center justify-between"><h2 class="text-lg font-semibold">Vendeurs populaires</h2><a href="#" class="text-xs font-medium text-byte-warm-gray-accessible hover:text-byte-charcoal">Voir tout</a></div>
-              <div class="grid gap-4 md:grid-cols-3">
-                <article class="overflow-hidden rounded-card bg-byte-white shadow-sm">
-                  <div class="relative h-40 bg-gradient-to-b from-byte-ivory-deep to-byte-line" aria-hidden="true"><svg viewBox="0 0 200 160" class="absolute inset-0 h-full w-full"><ellipse cx="100" cy="142" rx="60" ry="6" fill="#0F0F10" opacity=".12" /><path d="M72 58h56l12 34H60Z" fill="#FAF7F0" stroke="#D4CFC4" /><rect x="96" y="92" width="8" height="40" fill="#A7A49D" /><path d="M78 132h44l-4 8H82Z" fill="#5C5954" /></svg></div>
-                  <div class="p-4"><div class="flex items-center justify-between"><h3 class="text-sm font-semibold">Atelier Maison</h3><span class="flex items-center gap-1 text-xs font-semibold"><span class="text-byte-warning" aria-hidden="true">★</span>4,8<span class="sr-only"> sur 5</span></span></div><p class="mt-0.5 text-xs text-byte-warm-gray-accessible">Maison &amp; Déco</p><p class="mt-3 rounded-lg bg-byte-ivory px-2 py-1 font-mono text-[11px]">Brut 69,00 € · commission 12 % → net 60,72 €</p></div>
-                </article>
-                <article class="overflow-hidden rounded-card bg-byte-white shadow-sm">
-                  <div class="relative h-40 bg-gradient-to-b from-byte-ivory to-byte-ivory-deep" aria-hidden="true"><svg viewBox="0 0 200 160" class="absolute inset-0 h-full w-full"><ellipse cx="100" cy="140" rx="54" ry="6" fill="#0F0F10" opacity=".15" /><path d="M60 100V86a40 40 0 0 1 80 0v14" fill="none" stroke="#18181B" stroke-width="10" stroke-linecap="round" /><rect x="50" y="94" width="24" height="40" rx="10" fill="#0F0F10" /><rect x="126" y="94" width="24" height="40" rx="10" fill="#0F0F10" /></svg></div>
-                  <div class="p-4"><div class="flex items-center justify-between"><h3 class="text-sm font-semibold">TechLab</h3><span class="flex items-center gap-1 text-xs font-semibold"><span class="text-byte-warning" aria-hidden="true">★</span>4,9<span class="sr-only"> sur 5</span></span></div><p class="mt-0.5 text-xs text-byte-warm-gray-accessible">High-tech</p><p class="mt-3 rounded-lg bg-byte-ivory px-2 py-1 font-mono text-[11px]">Brut 35,00 € · commission 10 % → net 31,50 €</p></div>
-                </article>
-                <article class="overflow-hidden rounded-card bg-byte-white shadow-sm">
-                  <div class="relative h-40 bg-gradient-to-b from-byte-ivory-deep to-byte-white" aria-hidden="true"><svg viewBox="0 0 200 160" class="absolute inset-0 h-full w-full"><path d="M40 20h120" stroke="#A7A49D" stroke-width="2" /><path d="M80 20 62 32l6 22 8-4v80h28V50l8 4 6-22-18-12c-2 6-6 9-12 9s-10-3-12-9Z" fill="#C9B79C" /><path d="M128 20l-14 12 4 22 6-4v80h24V50l6 4 4-22-14-12c-1.5 5-4.5 7.5-8 7.5s-6.5-2.5-8-7.5Z" fill="#A7A49D" opacity=".9" /></svg></div>
-                  <div class="p-4"><div class="flex items-center justify-between"><h3 class="text-sm font-semibold">L'Atelier Mode</h3><span class="flex items-center gap-1 text-xs font-semibold"><span class="text-byte-warning" aria-hidden="true">★</span>4,7<span class="sr-only"> sur 5</span></span></div><p class="mt-0.5 text-xs text-byte-warm-gray-accessible">Mode</p><p class="mt-3 rounded-lg bg-byte-ivory px-2 py-1 font-mono text-[11px]">Brut 25,00 € · commission 14 % → net 21,50 €</p></div>
-                </article>
-              </div>
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
+              <button type="button" data-cat="ALL" class="cat-btn rounded-pill bg-byte-charcoal px-3.5 py-1.5 text-xs font-semibold text-byte-lime">Toutes (13)</button>
+              <button type="button" data-cat="Maison" class="cat-btn rounded-pill border border-byte-line bg-byte-white px-3.5 py-1.5 text-xs font-semibold text-byte-charcoal">Maison</button>
+              <button type="button" data-cat="High-tech" class="cat-btn rounded-pill border border-byte-line bg-byte-white px-3.5 py-1.5 text-xs font-semibold text-byte-charcoal">High-tech</button>
+              <button type="button" data-cat="Mode" class="cat-btn rounded-pill border border-byte-line bg-byte-white px-3.5 py-1.5 text-xs font-semibold text-byte-charcoal">Mode</button>
+              <button type="button" data-cat="Beauté" class="cat-btn rounded-pill border border-byte-line bg-byte-white px-3.5 py-1.5 text-xs font-semibold text-byte-charcoal">Beauté</button>
+              <button type="button" data-cat="Culture" class="cat-btn rounded-pill border border-byte-line bg-byte-white px-3.5 py-1.5 text-xs font-semibold text-byte-charcoal">Culture</button>
+              <button type="button" data-cat="Enfants" class="cat-btn rounded-pill border border-byte-line bg-byte-white px-3.5 py-1.5 text-xs font-semibold text-byte-charcoal">Enfants</button>
             </div>
+
+            <div id="sellers-grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
           </div>
         </div>
 
-        <div class="mt-6 rounded-card border border-byte-line bg-byte-white p-6 text-byte-charcoal">
+        <div class="mt-6 rounded-card border border-byte-line bg-byte-white p-6 text-byte-charcoal dark:border-byte-graphite-hover dark:bg-byte-graphite dark:text-byte-white">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div><h2 class="text-lg font-semibold">Espace vendeur isolé</h2><p class="text-xs text-byte-warm-gray-accessible">Rôle <span class="font-mono">MARKETPLACE_SELLER</span> : le vendeur ne voit que ses propres lignes de règlement et remboursements.</p></div>
-            <div><label for="seller-scope" class="sr-only">Vendeur connecté</label><select id="seller-scope" class="rounded-control border border-byte-line-strong bg-byte-ivory px-3 py-2 text-xs font-semibold"><option value="seller_01">Connecté : Atelier Maison (seller_01)</option><option value="seller_02">Connecté : TechLab (seller_02)</option><option value="seller_03">Connecté : L'Atelier Mode (seller_03)</option></select></div>
+            <div><h2 class="text-lg font-semibold">Espace vendeur isolé</h2><p class="text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray">Rôle <span class="font-mono">MARKETPLACE_SELLER</span> : le vendeur ne voit que ses propres lignes de règlement et remboursements.</p></div>
+            <div><label for="seller-scope" class="sr-only">Vendeur connecté</label><select id="seller-scope" class="rounded-control border border-byte-line-strong bg-byte-ivory px-3 py-2 text-xs font-semibold text-byte-charcoal"><option value="seller_01">Connecté : Atelier Maison (seller_01)</option><option value="seller_02">Connecté : TechLab (seller_02)</option><option value="seller_03">Connecté : L'Atelier Mode (seller_03)</option></select></div>
           </div>
           <div class="mt-4 overflow-x-auto">
             <table class="w-full text-left text-xs">
               <caption class="sr-only">Règlement de la commande BYT-48292 pour le vendeur connecté</caption>
-              <thead class="text-byte-warm-gray-accessible"><tr class="border-b border-byte-line"><th scope="col" class="py-2 font-medium">Commande</th><th scope="col" class="py-2 font-medium">Brut</th><th scope="col" class="py-2 font-medium">Commission</th><th scope="col" class="py-2 font-medium">Net vendeur</th></tr></thead>
+              <thead class="text-byte-warm-gray-accessible dark:text-byte-warm-gray"><tr class="border-b border-byte-line dark:border-byte-graphite-hover"><th scope="col" class="py-2 font-medium">Commande</th><th scope="col" class="py-2 font-medium">Brut</th><th scope="col" class="py-2 font-medium">Commission</th><th scope="col" class="py-2 font-medium">Net vendeur</th></tr></thead>
               <tbody id="seller-ledger" class="font-mono"></tbody>
             </table>
           </div>
-          <p class="mt-3 flex items-center gap-1.5 text-xs text-byte-warm-gray-accessible"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-lock" /></svg>Les lignes des 2 autres vendeurs du panier sont masquées (filtre sur <span class="font-mono">jwt.sellerId</span>).</p>
+          <p class="mt-3 flex items-center gap-1.5 text-xs text-byte-warm-gray-accessible dark:text-byte-warm-gray"><svg class="h-4 w-4" aria-hidden="true"><use href="#icon-lock" /></svg>Les lignes des 2 autres vendeurs du panier sont masquées (filtre ABAC sur <span class="font-mono">jwt.sellerId</span>).</p>
         </div>
       </section>
     </main>
@@ -547,8 +686,13 @@
     <script>
       const NAV_ACTIVE = "nav-btn rounded-control bg-byte-lime px-3 py-1.5 text-xs font-semibold text-byte-charcoal";
       const NAV_IDLE = "nav-btn rounded-control bg-byte-graphite px-3 py-1.5 text-xs font-medium text-byte-white hover:bg-byte-graphite-hover";
-      function switchScreen(screenId) {
-        document.querySelectorAll(".screen-panel").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.screen !== screenId));
+      function switchScreen(screenId, moveFocus = true) {
+        let activePanel = null;
+        document.querySelectorAll(".screen-panel").forEach((panel) => {
+          const isMatch = panel.dataset.screen === screenId;
+          panel.classList.toggle("hidden", !isMatch);
+          if (isMatch) activePanel = panel;
+        });
         document.querySelectorAll(".nav-btn").forEach((button) => {
           const isActive = button.dataset.nav === screenId;
           button.className = isActive ? NAV_ACTIVE : NAV_IDLE;
@@ -556,10 +700,15 @@
           else button.removeAttribute("aria-current");
         });
         window.scrollTo({ top: 0 });
+        if (moveFocus) {
+          const heading = activePanel?.querySelector("h1");
+          if (heading) heading.focus({ preventScroll: true });
+        }
       }
-      document.querySelectorAll("[data-nav]").forEach((button) => button.addEventListener("click", () => switchScreen(button.dataset.nav)));
-      document.querySelectorAll("[data-goto]").forEach((button) => button.addEventListener("click", () => switchScreen(button.dataset.goto)));
+      document.querySelectorAll("[data-nav]").forEach((b) => b.addEventListener("click", () => switchScreen(b.dataset.nav)));
+      document.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => switchScreen(b.dataset.goto)));
 
+      // Thème clair/sombre global
       const themeToggle = document.getElementById("theme-toggle");
       themeToggle.addEventListener("click", () => {
         const isDark = document.documentElement.classList.toggle("dark");
@@ -567,36 +716,52 @@
         themeToggle.textContent = isDark ? "Thème clair" : "Thème sombre";
       });
 
-      // Histogramme groupé : transactions par jour et par moyen de paiement (novembre 2026)
-      const cardPerDay =    [38, 41, 44, 40, 42, 30, 27, 42, 45, 48, 43, 46, 32, 29, 44, 47, 50, 45, 49, 34, 31, 46, 51, 54, 49, 55, 60, 41, 58, 52];
+      // Sous-navigation back-office marchand
+      document.querySelectorAll(".bo-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.boTab;
+          document.querySelectorAll(".bo-panel").forEach((p) => p.classList.toggle("hidden", p.dataset.boPanel !== target));
+          document.querySelectorAll(".bo-tab").forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? "bo-tab flex w-full items-center gap-3 rounded-control bg-byte-white px-3 py-2.5 text-left font-medium text-byte-charcoal shadow-sm"
+              : "bo-tab flex w-full items-center gap-3 rounded-control px-3 py-2.5 text-left text-byte-ivory/85 hover:bg-byte-graphite";
+          });
+        });
+      });
+
+      // Histogramme volume (nov. 2026)
+      const cardPerDay = [38, 41, 44, 40, 42, 30, 27, 42, 45, 48, 43, 46, 32, 29, 44, 47, 50, 45, 49, 34, 31, 46, 51, 54, 49, 55, 60, 41, 58, 52];
       const walletsPerDay = [12, 14, 15, 13, 14, 18, 17, 14, 16, 17, 15, 16, 19, 18, 15, 17, 18, 16, 17, 21, 20, 16, 18, 19, 17, 20, 28, 22, 21, 19];
-      const linksPerDay =   [5, 6, 6, 5, 7, 4, 3, 6, 7, 7, 6, 8, 4, 4, 7, 8, 8, 7, 9, 5, 4, 8, 9, 9, 8, 10, 14, 6, 11, 9];
-      const chartMax = 60;
+      const linksPerDay = [5, 6, 6, 5, 7, 4, 3, 6, 7, 7, 6, 8, 4, 4, 7, 8, 8, 7, 9, 5, 4, 8, 9, 9, 8, 10, 14, 6, 11, 9];
       const volumeChart = document.getElementById("volume-chart");
-      cardPerDay.forEach((card, index) => {
+      cardPerDay.forEach((card, i) => {
         const day = document.createElement("div");
         day.className = "flex h-full flex-1 items-end gap-px";
-        day.title = `${index + 1} nov. : ${card} carte · ${walletsPerDay[index]} wallets · ${linksPerDay[index]} lien/QR`;
-        [[card, "bg-byte-charcoal dark:bg-byte-white"], [walletsPerDay[index], "bg-byte-lime"], [linksPerDay[index], "bg-byte-warm-gray"]].forEach(([count, color]) => {
+        day.title = `${i + 1} nov. : ${card} carte · ${walletsPerDay[i]} wallets · ${linksPerDay[i]} lien/QR`;
+        [[card, "bg-byte-charcoal dark:bg-byte-white"], [walletsPerDay[i], "bg-byte-lime"], [linksPerDay[i], "bg-byte-warm-gray"]].forEach(([c, cls]) => {
           const bar = document.createElement("div");
-          bar.className = "flex-1 rounded-t-sm " + color;
-          bar.style.height = Math.round((count / chartMax) * 100) + "%";
+          bar.className = "flex-1 rounded-t-sm " + cls;
+          bar.style.height = Math.round((c / 60) * 100) + "%";
           day.appendChild(bar);
         });
         volumeChart.appendChild(day);
       });
 
+      // Mode dégradé synchronisé avec la politique fraude
       const degradedToggle = document.getElementById("degraded-toggle");
       degradedToggle.addEventListener("click", () => {
         const banner = document.getElementById("degraded-banner");
-        const isActive = banner.classList.toggle("hidden") === false;
-        banner.classList.toggle("flex", isActive);
-        degradedToggle.setAttribute("aria-pressed", String(isActive));
-        degradedToggle.textContent = isActive ? "Rétablir le moteur" : "Simuler un délai > 250 ms";
+        const active = banner.classList.toggle("hidden") === false;
+        banner.classList.toggle("flex", active);
+        degradedToggle.setAttribute("aria-pressed", String(active));
+        degradedToggle.textContent = active ? "Rétablir le moteur" : "Simuler un délai > 250 ms";
       });
 
-      document.querySelectorAll("[data-review]").forEach((button) => {
-        button.addEventListener("click", () => {
+      // Revue manuelle (décrémente le badge)
+      let pendingReviews = 1;
+      document.querySelectorAll("[data-review]").forEach((btn) => {
+        btn.addEventListener("click", () => {
           const reason = document.getElementById("review-reason").value.trim();
           const feedback = document.getElementById("manual-review-feedback");
           feedback.classList.remove("hidden");
@@ -605,79 +770,411 @@
             feedback.textContent = "Un motif est obligatoire : chaque décision manuelle est tracée.";
             return;
           }
-          const isApproved = button.dataset.review === "APPROVED";
-          feedback.className = "mt-2 text-xs font-semibold " + (isApproved ? "text-byte-success-text" : "text-byte-error-text");
-          feedback.textContent = isApproved
-            ? "Décision tracée (Alex Martin) : #BYT-48310 acceptée et envoyée au PSP. Retour envoyé à l'équipe Data."
-            : "Décision tracée (Alex Martin) : #BYT-48310 refusée. Retour envoyé à l'équipe Data.";
+          document.querySelectorAll("[data-review]").forEach((b) => { b.disabled = true; b.classList.add("opacity-50"); });
+          merchantTxs[1].status = btn.dataset.review === "APPROVED" ? "PROCESSING" : "REFUSED";
+          renderMerchantTxs(document.getElementById("tx-search").value);
+          pendingReviews = Math.max(0, pendingReviews - 1);
+          document.getElementById("review-badge").textContent = String(pendingReviews);
+          const approved = btn.dataset.review === "APPROVED";
+          feedback.className = "mt-2 text-xs font-semibold " + (approved ? "text-byte-success-text" : "text-byte-error-text");
+          feedback.textContent = approved
+            ? "Décision tracée dans audit_logs (Claire Dupont) : #BYT-48310 passe en PROCESSING et est envoyée au PSP. Feedback transmis à Data."
+            : "Décision tracée dans audit_logs (Claire Dupont) : #BYT-48310 refusée (REFUSED). Feedback transmis à Data.";
         });
       });
 
-      document.querySelectorAll('input[name="pm"]').forEach((radio) => {
-        radio.addEventListener("change", () => document.getElementById("card-fields").classList.toggle("hidden", radio.value !== "card"));
+      // Configuration fraude
+      const syncPolicyUI = () => {
+        const a = Number(document.getElementById("cfg-accept").value);
+        const r = Number(document.getElementById("cfg-refuse").value);
+        const c = Number(document.getElementById("cfg-country").value);
+        const s = Number(document.getElementById("cfg-seller").value);
+        const fb = document.getElementById("cfg-fallback").value;
+        document.getElementById("cfg-accept-val").textContent = String(a);
+        document.getElementById("cfg-refuse-val").textContent = String(r);
+        document.getElementById("cfg-country-val").textContent = String(c);
+        document.getElementById("cfg-seller-val").textContent = String(s);
+        document.getElementById("policy-pill").textContent = `accepter ≤ ${a} · revue manuelle · refuser ≥ ${r}`;
+        document.getElementById("country-rule-echo").textContent = String(c);
+        document.getElementById("degraded-policy-label").textContent = fb;
+      };
+      ["cfg-accept", "cfg-refuse", "cfg-country", "cfg-seller", "cfg-fallback"].forEach((id) =>
+        document.getElementById(id).addEventListener("input", syncPolicyUI),
+      );
+      document.getElementById("save-fraud-config").addEventListener("click", () => {
+        syncPolicyUI();
+        const msg = document.getElementById("fraud-config-saved");
+        msg.textContent = "Politique enregistrée dans merchants.fraud_policy et tracée dans audit_logs.";
+        msg.classList.remove("hidden");
       });
 
+      // Transactions, remboursement Hamilton & litiges
+      const formatCents = (cents, cur = "EUR") => (cents / 100).toLocaleString("fr-FR", { style: "currency", currency: cur });
+      const merchantTxs = [
+        { order: "#BYT-48292", cap: "cap_48292", amount: 12900, left: 12900, status: "CAPTURED" },
+        { order: "#BYT-48310", cap: "—", amount: 44900, left: 0, status: "MANUAL_REVIEW" },
+        { order: "#BYT-48204", cap: "cap_48204", amount: 8500, left: 5000, status: "PARTIALLY_REFUNDED" },
+      ];
+      function renderMerchantTxs(q = "") {
+        const needle = q.trim().toLowerCase();
+        document.getElementById("tx-table-body").innerHTML = merchantTxs
+          .filter((t) => `${t.order} ${t.status}`.toLowerCase().includes(needle))
+          .map((t) => `<tr><td class="py-2">${t.order}</td><td class="py-2">${t.cap}</td><td class="py-2">${formatCents(t.amount)}</td><td class="py-2">${formatCents(t.left)}</td><td class="py-2 font-semibold">${t.status}</td></tr>`)
+          .join("");
+      }
+      renderMerchantTxs();
+      document.getElementById("tx-search").addEventListener("input", (e) => renderMerchantTxs(e.target.value));
+
+      const hamiltonSplit = (total, weights) => {
+        const sum = weights.reduce((acc, w) => acc + w.left, 0);
+        if (sum <= 0) return weights.map((w) => ({ id: w.id, cents: 0 }));
+        let rem = total;
+        const parts = weights.map((w) => {
+          const exact = BigInt(total) * BigInt(w.left);
+          const base = Number(exact / BigInt(sum));
+          rem -= base;
+          return { id: w.id, cents: base, leftover: exact % BigInt(sum) };
+        });
+        [...parts]
+          .sort((a, b) => (a.leftover !== b.leftover ? (a.leftover > b.leftover ? -1 : 1) : a.id < b.id ? -1 : 1))
+          .slice(0, rem)
+          .forEach((p) => (p.cents += 1));
+        return parts;
+      };
+      // Solde restant par vendeur de cap_48292 (brut et commission), réservé dès PENDING.
+      const refundBalance = [
+        { id: "seller_01", left: 6900, commissionLeft: 828 },
+        { id: "seller_02", left: 3500, commissionLeft: 350 },
+        { id: "seller_03", left: 2500, commissionLeft: 350 },
+      ];
+      const roundHalfUp = (num, den) => Number((2n * num + den) / (2n * den));
+      const refundMode = document.getElementById("refund-mode");
+      refundMode.addEventListener("change", () => {
+        document.getElementById("refund-seller").disabled = refundMode.value !== "TARGETED";
+      });
+      document.getElementById("run-refund-sim").addEventListener("click", () => {
+        const tx = merchantTxs[0];
+        const targeted = refundMode.value === "TARGETED";
+        const sellerId = document.getElementById("refund-seller").value;
+        const reason = document.getElementById("refund-reason").value;
+        const cents = Math.round(Number(document.getElementById("refund-cents").value) * 100);
+        const out = document.getElementById("refund-sim-output");
+        const show = (ok, text) => {
+          out.className = `mt-3 font-mono text-xs font-medium ${ok ? "text-byte-success-text" : "text-byte-error-text"}`;
+          out.textContent = text;
+        };
+        const limit = targeted ? refundBalance.find((s) => s.id === sellerId).left : tx.left;
+        if (!Number.isSafeInteger(cents) || cents <= 0) return show(false, "400 bad-request : le montant doit être d'au moins 0,01 €.");
+        if (cents > limit) return show(false, `422 refund-limit-exceeded : reste remboursable ${targeted ? `pour ${sellerId}` : "sur la capture"} = ${formatCents(limit)}.`);
+
+        const parts = (targeted ? [{ id: sellerId, cents }] : hamiltonSplit(cents, refundBalance)).filter((p) => p.cents > 0);
+        const detail = parts.map((p) => {
+          const s = refundBalance.find((b) => b.id === p.id);
+          const commission = roundHalfUp(BigInt(p.cents) * BigInt(s.commissionLeft), BigInt(s.left));
+          s.left -= p.cents;
+          s.commissionLeft -= commission;
+          return `${p.id} : ${formatCents(p.cents)} (net débité ${formatCents(p.cents - commission)}, commission rendue ${formatCents(commission)})`;
+        }).join(" · ");
+        tx.left -= cents;
+        tx.refundsPending = (tx.refundsPending ?? 0) + 1;
+        const refresh = () => renderMerchantTxs(document.getElementById("tx-search").value);
+        refresh();
+        show(true, `202 Accepted · ${reason} · remboursement PENDING, solde réservé → ${detail}`);
+        setTimeout(() => {
+          tx.refundsPending -= 1;
+          tx.status = tx.left === 0 && tx.refundsPending === 0 ? "REFUNDED" : "PARTIALLY_REFUNDED";
+          refresh();
+          show(true, `Callback PSP : SUCCEEDED → ${detail}. Transaction : ${tx.status}.`);
+        }, 1200);
+      });
+
+      document.querySelectorAll("[data-dispute]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById("dispute-status-badge").textContent = `${btn.dataset.dispute} (feedback DISPUTE_RESOLVED envoyé)`;
+        });
+      });
+
+      // Clés API & Webhooks
+      document.getElementById("regen-secret").addEventListener("click", () => {
+        const bytes = new Uint8Array(12);
+        crypto.getRandomValues(bytes);
+        const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+        document.getElementById("secret-display").textContent = `sk_test_${hex}`;
+        document.getElementById("secret-warning").classList.remove("hidden");
+      });
+      document.getElementById("replay-webhook").addEventListener("click", () => {
+        const fb = document.getElementById("replay-feedback");
+        fb.textContent = "Rejeu déclenché (job WEBHOOK_SEND avec même X-Byte-Event-Id) → HTTP 200 OK en 38 ms.";
+        fb.classList.remove("hidden");
+      });
+
+      // Admin : activation Kbis, transactions globales & impersonation 15 min
+      document.getElementById("approve-merchant-btn").addEventListener("click", (e) => {
+        e.currentTarget.textContent = "ACTIVE";
+        e.currentTarget.disabled = true;
+        document.getElementById("admin-active-count").textContent = "3";
+        const msg = document.getElementById("merchant-activation-msg");
+        msg.textContent = "Compte Atelier Nord activé ; e-mail de bienvenue simulé et trace ajoutée à audit_logs.";
+        msg.classList.remove("hidden");
+      });
+      const adminTxs = [
+        { m: "ByteMarket", id: "tx_9a1b…48292", amt: "129,00 €", score: "18 / 100", status: "CAPTURED" },
+        { m: "ByteMarket", id: "tx_4e5f…48310", amt: "449,00 €", score: "28 / 100 (country 82)", status: "MANUAL_REVIEW" },
+        { m: "NovaTech Gear", id: "tx_7c2d…99102", amt: "96,00 $ → 89,00 €", score: "14 / 100", status: "CAPTURED" },
+      ];
+      function renderAdminTxs(filter = "ALL") {
+        document.getElementById("admin-tx-body").innerHTML = adminTxs
+          .filter((t) => filter === "ALL" || t.m === filter)
+          .map((t) => `<tr><td class="py-2">${t.m}</td><td class="py-2">${t.id}</td><td class="py-2">${t.amt}</td><td class="py-2">${t.score}</td><td class="py-2 font-semibold">${t.status}</td></tr>`)
+          .join("");
+      }
+      renderAdminTxs();
+      document.getElementById("admin-filter").addEventListener("change", (e) => renderAdminTxs(e.target.value));
+
+      // Pendant l'impersonation, toute action [data-destructive] est bloquée avant son propre gestionnaire.
+      let impInterval = null;
+      const impBar = document.getElementById("impersonation-bar");
+      const impBlocked = document.getElementById("impersonation-blocked");
+      const impTimer = document.getElementById("impersonation-timer");
+      document.addEventListener("click", (e) => {
+        if (impInterval === null || !e.target.closest("[data-destructive]")) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        impBlocked.textContent = `Action bloquée en mode diagnostic : « ${e.target.closest("button").textContent.trim()} ».`;
+        impBlocked.classList.remove("hidden");
+      }, true);
+      function endImpersonation(message) {
+        clearInterval(impInterval);
+        impInterval = null;
+        impBar.classList.add("hidden");
+        const out = document.getElementById("imp-ended");
+        out.textContent = message;
+        out.classList.remove("hidden");
+        switchScreen("admin-backoffice");
+      }
+      document.getElementById("start-impersonation").addEventListener("click", () => {
+        const reason = document.getElementById("imp-reason");
+        const missing = reason.value.trim() === "";
+        reason.setAttribute("aria-invalid", String(missing));
+        document.getElementById("imp-reason-error").classList.toggle("hidden", !missing);
+        if (missing) { reason.focus(); return; }
+        document.getElementById("impersonation-target").textContent = document.getElementById("imp-merchant").value;
+        document.getElementById("imp-ended").classList.add("hidden");
+        impBlocked.classList.add("hidden");
+        impBar.classList.remove("hidden");
+        clearInterval(impInterval);
+        const expiresAt = Date.now() + 15 * 60 * 1000;
+        const tick = () => {
+          const left = Math.max(0, Math.ceil((expiresAt - Date.now()) / 1000));
+          impTimer.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+          if (left === 0) endImpersonation("Session de diagnostic expirée après 15 minutes (IMPERSONATION_ENDED tracé dans audit_logs).");
+        };
+        impInterval = setInterval(tick, 1000);
+        tick();
+        switchScreen("fraud-backoffice");
+      });
+      document.getElementById("exit-impersonation").addEventListener("click", () =>
+        endImpersonation("Session de diagnostic terminée (IMPERSONATION_ENDED tracé dans audit_logs)."));
+
+      // Checkout multi-marchands, responsive, validation Luhn/EXP/CVV, annulation & confirmation
+      const scenarios = {
+        bytemarket: {
+          name: "ByteMarket",
+          order: "Commande #BYT-48292",
+          amount: "129,00 €",
+          payLabel: "Payer 129,00 €",
+          fx: false,
+          accentClass: "bg-byte-lime text-byte-charcoal hover:bg-byte-lime-hover",
+          splits: [["Atelier Maison", "69,00 €"], ["TechLab", "35,00 €"], ["L'Atelier Mode", "25,00 €"]],
+        },
+        novatech: {
+          name: "NovaTech Gear (vente directe)",
+          order: "Commande #NTG-99102",
+          amount: "96,00 $ USD",
+          payLabel: "Payer 96,00 $ USD",
+          fx: true,
+          accentClass: "bg-byte-info-text text-byte-white hover:opacity-95",
+          splits: [["NovaTech Gear Direct (merch_novatech_gear_house)", "96,00 $ USD"]],
+        },
+      };
+      let currentScenario = "bytemarket";
+      function applyScenario(key) {
+        currentScenario = key;
+        const sc = scenarios[key];
+        document.getElementById("chk-merchant-name").textContent = sc.name;
+        document.getElementById("chk-order-ref").textContent = sc.order;
+        document.getElementById("chk-amount").textContent = sc.amount;
+        document.getElementById("chk-fx-note").classList.toggle("hidden", !sc.fx);
+        document.getElementById("chk-splits").innerHTML = sc.splits.map(([n, a]) => `<li class="flex justify-between"><span>${n}</span><span class="font-mono">${a}</span></li>`).join("");
+        const payBtn = document.getElementById("chk-pay-btn");
+        payBtn.textContent = sc.payLabel;
+        payBtn.className = `!mt-4 w-full rounded-card py-3.5 text-sm font-semibold disabled:opacity-50 ${sc.accentClass}`;
+        document.querySelectorAll(".scenario-btn").forEach((b) => {
+          b.className = b.dataset.scenario === key
+            ? "scenario-btn rounded-control bg-byte-lime px-3 py-1.5 text-xs font-semibold text-byte-charcoal"
+            : "scenario-btn rounded-control bg-byte-ivory px-3 py-1.5 text-xs font-semibold text-byte-charcoal";
+        });
+      }
+      document.querySelectorAll(".scenario-btn").forEach((b) => b.addEventListener("click", () => { applyScenario(b.dataset.scenario); resetCheckout(); }));
+
+      document.getElementById("viewport-mobile").addEventListener("click", () => {
+        document.getElementById("checkout-shell").className = "flex min-h-[720px] w-full max-w-[380px] flex-col overflow-hidden rounded-[40px] border-[10px] border-byte-graphite bg-byte-ivory text-byte-charcoal shadow-2xl dark:bg-byte-ink dark:text-byte-white";
+        document.getElementById("viewport-mobile").setAttribute("aria-pressed", "true");
+        document.getElementById("viewport-desktop").setAttribute("aria-pressed", "false");
+      });
+      document.getElementById("viewport-desktop").addEventListener("click", () => {
+        document.getElementById("checkout-shell").className = "flex min-h-[560px] w-full max-w-[440px] flex-col overflow-hidden rounded-card border border-byte-line bg-byte-ivory text-byte-charcoal shadow-xl dark:border-byte-graphite-hover dark:bg-byte-ink dark:text-byte-white";
+        document.getElementById("viewport-mobile").setAttribute("aria-pressed", "false");
+        document.getElementById("viewport-desktop").setAttribute("aria-pressed", "true");
+      });
+
+      document.querySelectorAll('input[name="pm"]').forEach((r) => {
+        r.addEventListener("change", () => document.getElementById("card-fields").classList.toggle("hidden", r.value !== "card"));
+      });
       function passesLuhn(cardNumber) {
         const digits = cardNumber.replace(/\D/g, "");
-        if (digits.length < 12) return false;
-        let sum = 0;
-        let shouldDouble = false;
-        for (let index = digits.length - 1; index >= 0; index--) {
-          let digit = Number(digits[index]);
-          if (shouldDouble) { digit *= 2; if (digit > 9) digit -= 9; }
-          sum += digit;
-          shouldDouble = !shouldDouble;
+        if (digits.length < 13 || digits.length > 19 || /^0+$/.test(digits)) return false;
+        let sum = 0, dbl = false;
+        for (let i = digits.length - 1; i >= 0; i--) {
+          let d = Number(digits[i]);
+          if (dbl) { d *= 2; if (d > 9) d -= 9; }
+          sum += d; dbl = !dbl;
         }
         return sum % 10 === 0;
       }
-
-      document.getElementById("checkout-form").addEventListener("submit", (event) => {
-        event.preventDefault();
+      // Numéros de test : chacun mène à une issue différente de la machine à états (03, section 1.1).
+      const testCards = {
+        "4111111111111111": { label: "Acceptée → CAPTURED", score: 18, psp: true },
+        "4000000000009235": { label: "Revue manuelle → MANUAL_REVIEW", score: 52 },
+        "4100000000000019": { label: "Refus fraude → REFUSED", score: 91 },
+        "4000000000000002": { label: "Refus bancaire → REFUSED", score: 18, psp: "BANK_REFUSAL" },
+        "4000000000009995": { label: "Fonds insuffisants → REFUSED", score: 18, psp: "INSUFFICIENT_FUNDS" },
+      };
+      const testCardSelect = document.getElementById("test-card");
+      Object.entries(testCards).forEach(([pan, { label }]) => testCardSelect.add(new Option(`${pan.replace(/(.{4})(?=.)/g, "$1 ")} · ${label}`, pan)));
+      const panInput = document.getElementById("card-pan");
+      let checkoutState = "PENDING";
+      let pspCallback = null;
+      const STATUS_STYLES = {
+        ok: ["border-byte-success-border bg-byte-success-surface text-byte-success-text", "#icon-check"],
+        wait: ["border-byte-warning-border bg-byte-warning-surface text-byte-warning-text", "#icon-hourglass"],
+        ko: ["border-byte-error-border bg-byte-error-surface text-byte-error-text", "#icon-x"],
+      };
+      function setCheckoutState(state, tone, text) {
+        checkoutState = state;
+        document.getElementById("chk-state").textContent = state;
+        const locked = state !== "PENDING";
+        document.querySelectorAll("#checkout-form input, #checkout-form button").forEach((el) => { el.disabled = locked; });
+        const box = document.getElementById("checkout-status");
+        box.className = "mt-3 hidden";
+        if (!text) return;
+        const [cls, icon] = STATUS_STYLES[tone];
+        box.className = `mt-3 flex items-start gap-2 rounded-control border p-3 text-xs font-medium ${cls}`;
+        box.querySelector("use").setAttribute("href", icon);
+        document.getElementById("checkout-status-text").textContent = text;
+      }
+      function setFieldError(id, message) {
+        const input = document.getElementById(id);
+        const error = document.getElementById(`${id}-error`);
+        if (message) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+        error.textContent = message;
+        error.classList.toggle("hidden", !message);
+      }
+      function resetCheckout() {
+        clearTimeout(pspCallback);
+        ["card-pan", "card-exp", "card-cvv"].forEach((id) => setFieldError(id, ""));
+        document.getElementById("card-cvv").value = "123";
+        setCheckoutState("PENDING");
+      }
+      testCardSelect.addEventListener("change", () => {
+        panInput.value = testCardSelect.value.replace(/(.{4})(?=.)/g, "$1 ");
+        document.querySelector('input[name="pm"][value="card"]').checked = true;
+        document.getElementById("card-fields").classList.remove("hidden");
+        resetCheckout();
+      });
+      document.getElementById("chk-reset").addEventListener("click", resetCheckout);
+      function expiryError(value) {
+        const match = /^(0[1-9]|1[0-2])\/(\d{2})$/.exec(value);
+        if (!match) return "Format attendu : MM/AA.";
+        // Une carte reste valable jusqu'au dernier jour de son mois d'expiration.
+        return new Date(2000 + Number(match[2]), Number(match[1]), 1) <= new Date() ? "Cette carte est expirée." : "";
+      }
+      document.getElementById("checkout-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (checkoutState !== "PENDING") return;
         const isCard = document.querySelector('input[name="pm"]:checked').value === "card";
-        const panInput = document.getElementById("card-pan");
-        const panError = document.getElementById("card-pan-error");
-        const status = document.getElementById("checkout-status");
-        if (isCard && !passesLuhn(panInput.value)) {
-          panInput.setAttribute("aria-invalid", "true");
-          panError.textContent = "Ce numéro de carte n'est pas valide. Vérifiez les chiffres saisis.";
-          panError.classList.remove("hidden");
-          status.classList.add("hidden");
-          return;
+        if (isCard) {
+          const errors = {
+            "card-pan": passesLuhn(panInput.value) ? "" : "Ce numéro de carte n'est pas valide (contrôle de Luhn).",
+            "card-exp": expiryError(document.getElementById("card-exp").value.trim()),
+            "card-cvv": /^\d{3,4}$/.test(document.getElementById("card-cvv").value.trim()) ? "" : "3 ou 4 chiffres attendus.",
+          };
+          Object.entries(errors).forEach(([id, message]) => setFieldError(id, message));
+          const firstInvalid = Object.keys(errors).find((id) => errors[id]);
+          if (firstInvalid) { document.getElementById(firstInvalid).focus(); return; }
         }
-        panInput.removeAttribute("aria-invalid");
-        panError.classList.add("hidden");
-        status.querySelector("span").textContent = isCard
-          ? "Carte valide (Luhn), cryptogramme non conservé → score 18/100, risque faible → paiement accepté, capture envoyée au PSP."
-          : "Wallet autorisé → score 18/100, risque faible → paiement accepté, capture envoyée au PSP.";
-        status.classList.remove("hidden");
-        status.classList.add("flex");
+        const card = (isCard && testCards[panInput.value.replace(/\D/g, "")]) || testCards["4111111111111111"];
+        document.getElementById("card-cvv").value = "";
+        if (card.score >= 85) return setCheckoutState("REFUSED", "ko", `Paiement refusé. Score ${card.score}/100 ≥ 85 (FRAUD_SCORE_HIGH) : rien n'est envoyé au PSP, aucun débit.`);
+        if (card.score > 30) return setCheckoutState("MANUAL_REVIEW", "wait", `Paiement en cours de vérification. Score ${card.score}/100, entre 30 et 85 : un analyste du marchand décide. Aucun débit avant sa décision.`);
+        setCheckoutState("PROCESSING", "wait", `Paiement en cours. Score ${card.score}/100 : accepté, capture envoyée au PSP.`);
+        pspCallback = setTimeout(() => {
+          if (card.psp === true) setCheckoutState("CAPTURED", "ok", `Paiement confirmé chez ${scenarios[currentScenario].name} (callback PSP signé, puis SSE). Cryptogramme non conservé.`);
+          else setCheckoutState("REFUSED", "ko", `Paiement refusé par la banque (${card.psp}). Aucun débit : vous pouvez réessayer avec une autre carte depuis la boutique.`);
+        }, 1200);
+      });
+      document.getElementById("chk-cancel-btn").addEventListener("click", () => {
+        if (checkoutState !== "PENDING") return;
+        setCheckoutState("CANCELLED", "wait", "Paiement annulé. Aucun débit, retour vers cancelUrl.");
       });
 
-      document.querySelectorAll("[data-threeds]").forEach((button) => {
-        button.addEventListener("click", () => {
-          const passed = button.dataset.threeds === "pass";
-          const alertBox = document.getElementById("threeds-alert");
-          alertBox.className = "mt-3 flex items-start gap-2 rounded-control border p-3 text-xs font-semibold " +
-            (passed ? "border-byte-success-border bg-byte-success-surface text-byte-success-text" : "border-byte-error-border bg-byte-error-surface text-byte-error-text");
-          alertBox.querySelector("use").setAttribute("href", passed ? "#icon-check" : "#icon-x");
-          alertBox.querySelector("span").textContent = passed
-            ? "Vérification réussie : transaction AUTHORIZED, envoyée au PSP."
-            : "Vérification échouée : transaction REFUSED, webhook payment.refused envoyé au marchand.";
-        });
-      });
-
-      // Minuteur du code 3-D Secure (simulation visuelle)
-      let otpSecondsLeft = 299;
-      setInterval(() => {
-        if (otpSecondsLeft > 0) otpSecondsLeft--;
-        const minutes = Math.floor(otpSecondsLeft / 60);
-        const seconds = String(otpSecondsLeft % 60).padStart(2, "0");
-        document.getElementById("otp-timer").textContent = `${minutes}:${seconds}`;
-      }, 1000);
-
+      // Lien & QR code
       document.getElementById("copy-link").addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(document.getElementById("payment-link").textContent); } catch (_) { /* hors HTTPS : confirmation affichée quand même */ }
+        try { await navigator.clipboard.writeText(document.getElementById("payment-link").textContent); } catch (_) {}
         document.getElementById("copy-feedback").classList.remove("hidden");
+      });
+
+      // Catalogue des 13 vendeurs ByteMarket + isolation MARKETPLACE_SELLER
+      const sellers13 = [
+        ["seller_01", "Atelier Maison", "Maison", "FR", "12 %", false],
+        ["seller_02", "TechLab", "High-tech", "FR", "10 %", false],
+        ["seller_03", "L'Atelier Mode", "Mode", "FR", "14 %", false],
+        ["seller_04", "Céramique Porto", "Maison", "PT", "12 %", false],
+        ["seller_05", "Luminaires Milan", "Maison", "IT", "12 %", false],
+        ["seller_06", "Botanique Anvers", "Beauté", "BE", "11 %", false],
+        ["seller_07", "Studio Vinyle Lyon", "Culture", "FR", "12 %", false],
+        ["seller_08", "Ébénisterie Munich", "Maison", "DE", "13 %", false],
+        ["seller_09", "Cosmétique Grasse", "Beauté", "FR", "12 %", false],
+        ["seller_10", "Jouets Bois Jura", "Enfants", "FR", "10 %", false],
+        ["seller_11", "Maison Lumière Express", "Maison", "FR", "12 %", true],
+        ["seller_12", "TechDeals Outlet", "High-tech", "BE", "10 %", true],
+        ["seller_13", "Beauté Flash", "Beauté", "ES", "11 %", true],
+      ];
+      let activeCat = "ALL";
+      function renderSellers() {
+        const q = document.getElementById("market-search").value.trim().toLowerCase();
+        document.getElementById("sellers-grid").innerHTML = sellers13
+          .filter(([id, name, cat]) => (activeCat === "ALL" || cat === activeCat) && `${id} ${name} ${cat}`.toLowerCase().includes(q))
+          .map(([id, name, cat, country, bps, risk]) =>
+            `<article class="rounded-card border ${risk ? "border-byte-warning-border bg-byte-warning-surface text-byte-charcoal" : "border-byte-line bg-byte-white text-byte-charcoal dark:border-byte-graphite-hover dark:bg-byte-graphite dark:text-byte-white"} p-4">` +
+            `<div class="flex items-center justify-between gap-2"><h3 class="text-sm font-semibold">${name}</h3><span class="font-mono text-xs">${country}</span></div>` +
+            `<p class="mt-1 text-xs ${risk ? "text-byte-warning-text" : "text-byte-warm-gray-accessible dark:text-byte-warm-gray"}">${cat} · <span class="font-mono">${id}</span> · comm. ${bps}</p>` +
+            (risk ? `<p class="mt-2 inline-flex rounded-pill bg-byte-white px-2 py-0.5 text-xs font-semibold text-byte-warning-text">Scénario fraude vendeur Data</p>` : "") +
+            `</article>`)
+          .join("");
+      }
+      renderSellers();
+      document.getElementById("market-search").addEventListener("input", renderSellers);
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll(".cat-btn").forEach((b) => {
+            b.className = b === btn
+              ? "cat-btn rounded-pill bg-byte-charcoal px-3.5 py-1.5 text-xs font-semibold text-byte-lime"
+              : "cat-btn rounded-pill border border-byte-line bg-byte-white px-3.5 py-1.5 text-xs font-semibold text-byte-charcoal";
+          });
+          renderSellers();
+        });
       });
 
       const sellerLedger = {
@@ -685,21 +1182,20 @@
         seller_02: { grossCents: 3500, commissionBps: 1000 },
         seller_03: { grossCents: 2500, commissionBps: 1400 },
       };
-      const formatCents = (cents) => (cents / 100).toLocaleString("fr-FR", { style: "currency", currency: "EUR" });
       function renderSellerLedger(sellerId) {
-        const seller = sellerLedger[sellerId] || sellerLedger.seller_01;
-        const commissionCents = Math.round((seller.grossCents * seller.commissionBps) / 10000);
-        const netCents = seller.grossCents - commissionCents;
+        const s = sellerLedger[sellerId] || sellerLedger.seller_01;
+        const comm = Number((BigInt(s.grossCents) * BigInt(s.commissionBps) + 5000n) / 10000n);
+        const net = s.grossCents - comm;
         document.getElementById("seller-ledger").innerHTML =
-          `<tr><td class="py-2">#BYT-48292</td><td class="py-2">${formatCents(seller.grossCents)}</td>` +
-          `<td class="py-2">${formatCents(commissionCents)} (${seller.commissionBps / 100} %)</td>` +
-          `<td class="py-2 font-semibold">${formatCents(netCents)}</td></tr>`;
+          `<tr><td class="py-2">#BYT-48292</td><td class="py-2">${formatCents(s.grossCents)}</td>` +
+          `<td class="py-2">${formatCents(comm)} (${s.commissionBps / 100} %)</td>` +
+          `<td class="py-2 font-semibold">${formatCents(net)}</td></tr>`;
       }
-      const sellerScope = document.getElementById("seller-scope");
-      sellerScope.addEventListener("change", () => renderSellerLedger(sellerScope.value));
-
+      document.getElementById("seller-scope").addEventListener("change", (e) => renderSellerLedger(e.target.value));
       renderSellerLedger("seller_01");
-      switchScreen("brand");
+      const initialScreen = new URLSearchParams(window.location.search).get("screen");
+      const validScreens = ["brand", "fraud-backoffice", "admin-backoffice", "checkout", "payment-link-qr", "marketplace"];
+      switchScreen(validScreens.includes(initialScreen) ? initialScreen : "brand", false);
     </script>
   </body>
 </html>

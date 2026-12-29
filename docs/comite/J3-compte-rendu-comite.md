@@ -54,9 +54,9 @@
 | 3 | Latence `p99 ≤ 220 ms` (coupure client Dev `250 ms`) | ☐ Accepté ☐ Modifié : [ ] | [ ] |
 | 4 | **`shipping_address_hash`** (biais entraînement / inférence : présent dans `generate_transactions.py`, absent de `POST /v1/score`) | ☐ Retiré du modèle ML ☐ Ajout `MINOR 1.1.0` | [ ] |
 
-### 3.3 Co-signature (PR #46)
-- Contrat `v1.0.0` **candidat, non cosigné** à ce jour : signature après levée des 4 points §0 et approbation de la PR #46 par chaque référent.
-- ☐ Co-signature après levée des 4 points §0, validation des précisions d'architecture (`threeDsOutcome: "NOT_REQUIRED"`, retries `10s..2h`) et fusion de la PR #46 dans `main`.
+### 3.3 Co-signature (PR #53)
+- Contrat `v1.0.0` **candidat, non cosigné** à ce jour : signature après levée des 4 points §0 et approbation de la PR #53 par chaque référent.
+- ☐ Co-signature après levée des 4 points §0, validation des précisions d'architecture (`threeDsOutcome: "NOT_REQUIRED"`, retries `10s..2h`) et fusion de la PR #53 dans `main`.
 - ☐ Co-signature reportée au `[date]` (motif : `[ ]`).
 - Permaliens GitHub des reviews (`#pullrequestreview-...`) : `[ ]`.
 
@@ -102,7 +102,7 @@ Justification : `[ ]`
 
 | # | Réserve | Responsable | Échéance | Statut |
 | :-: | :--- | :--- | :--- | :-: |
-| 1 | Confirmation écrite des 4 points §0 du contrat `v1.0.0` (dont `shipping_address_hash`) et fusion de la PR #46 dans `main` | Tech Lead + Data | 04/01/2027 | ☐ |
+| 1 | Confirmation écrite des 4 points §0 du contrat `v1.0.0` (dont `shipping_address_hash`) et fusion de la PR #53 dans `main` | Tech Lead + Data | 04/01/2027 | ☐ |
 | 2 | Alignement du générateur Data (`data/config/merchants.yaml`, `generate_transactions.py`, `data_dictionary.csv` avec `lignage`, dépendances épinglées) | Équipe Data | 04/01/2027 | ☐ |
 | 3 | Fusion des livrables docs/design/architecture/contrats/CI dans `main` + fermeture des branches obsolètes (`Deem50-patch-1`, `docs/etape1-livrables`) | Tech Lead | Avant Sprint 1 | ☐ |
 | 4 | Ajout de `psp-emulator` et `fraud-mock` dans `docker-compose.yml` (MongoDB 7 déjà ajouté) | Tech Lead | Sprint 1–2 | ☐ |

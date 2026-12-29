@@ -22,7 +22,7 @@ Pour tout vérifier : `python docs/contracts/tools/validate_contract.py docs/con
 
 ---
 
-## Réconciliation J3 — 29 décembre 2026 (pré-fusion PR #46)
+## Réconciliation J3 — 29 décembre 2026 (pré-fusion PR #53)
 
 Ajustements de cohérence documentaire et complétude OpenAPI / Webhooks sur l'architecture retenue (aucune modification cassante des schémas JSON du moteur de fraude `v1.0.0`) :
 
@@ -30,7 +30,7 @@ Ajustements de cohérence documentaire et complétude OpenAPI / Webhooks sur l'a
   - Correction de la coquille dans la description de `ContractVersion` (`0.x.y ou 2.x.y` rejetée, alignée à l'identique dans le YAML et les 3 schémas JSON).
   - Ajout des réponses HTTP `429`, `500` et `503` sur `POST /v1/feedback`.
   - Alignement du texte du contrat sur l'architecture retenue (`PENDING → FRAUD_ANALYZING`, `threeDsOutcome: "NOT_REQUIRED"`, worker PostgreSQL `jobs` avec retries `10s..2h`, exception `X-Correlation-Id` sur `/health`).
-  - Statut corrigé en **candidat, non cosigné** : le tableau de signature avait été rempli alors que la section 0 était vide, ce que la section 7.4 interdit. Il est remis à blanc. Les 4 points de la section 0 (dont `shipping_address_hash`) puis l'approbation de la PR #46 par chaque référent restent à obtenir (cible : revue du 04/01/2027).
+  - Statut corrigé en **candidat, non cosigné** : le tableau de signature avait été rempli alors que la section 0 était vide, ce que la section 7.4 interdit. Il est remis à blanc. Les 4 points de la section 0 (dont `shipping_address_hash`) puis l'approbation de la PR #53 par chaque référent restent à obtenir (cible : revue du 04/01/2027).
   - `validate_contract.py` valide désormais aussi `openapi-public-v1.yaml`.
 - **API publique (`openapi-public-v1.yaml` — pré-gel `1.0.0`) :**
   - Remboursements : `sellerReversals[]` détaille `commissionCents` (commission restituée au prorata) et `netCents` (débité au vendeur), dans l'API comme dans le webhook `refund.succeeded`.
@@ -45,7 +45,7 @@ Ajustements de cohérence documentaire et complétude OpenAPI / Webhooks sur l'a
 
 ## Moteur de fraude — 1.0.0 (18 décembre 2026)
 
-Première version officielle, **candidate à la co-signature** (PR #46). Elle n'est pas encore cosignée : les points de la section 0 et l'approbation de chaque référent sont suivis dans le comité J3.
+Première version officielle, **candidate à la co-signature** (PR #53). Elle n'est pas encore cosignée : les points de la section 0 et l'approbation de chaque référent sont suivis dans le comité J3.
 
 ### Les échanges
 

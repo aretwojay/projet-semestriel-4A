@@ -1,6 +1,6 @@
 # Contrat de Vérité Dev ↔ Data — Moteur de Scoring & Boucle de Rétroaction (`v1.0.0`)
 
-- **Statut :** Version candidate à la co-signature du jalon **J3**. **Non signée** : tant que les deux lignes de la section 7.4 ne sont pas remplies, ce document reste une proposition.
+- **Statut :** Version `1.0.0` **candidate, non cosignée**. Elle sera signée quand les points de la section 0 seront tranchés et que chaque référent aura approuvé la PR #46 (voir section 7.4 ; cible : revue commune du 04/01/2027).
 - **Équipes signataires :** Équipe **Tech Lead (Dev — Plateforme Byte)** ↔ Équipe **Data (Risque & Fraude)**
 - **Version du contrat :** `1.0.0` (SemVer, 2026-12-18), première version officielle. Historique : [../CHANGELOG.md](../CHANGELOG.md)
 - **Angle « signature » :** **Angle B — La Marketplace** (fraude acheteur + fraude vendeur tiers)
@@ -14,9 +14,10 @@
 
 |  #  | Point                                                                                                                                                                                                                                    | Proposition de cette version                                                                                                                            | Décision Data |
 | :-: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------ |
-|  1  | **Référentiel des marchands et vendeurs.** Le jeu « contrat » Data (`data/config/merchants.yaml`) utilise encore `bytemarket` / `novatech_gear`, 10 vendeurs ByteMarket, FR 75 % pour les deux marchands, et des hashs de 24 caractères. | Les identifiants, vendeurs, pays et volumes de la section 2, et des hashs de 64 caractères (section 3.1). Le générateur Data s'aligne sur la section 2. | **\_\_**      |
-|  2  | **Cause des remboursements** (`refundReason`), nécessaire à l'étiquette `refund_fraud` du guide Data (étape 9).                                                                                                                          | Nouveau champ, section 4.4.                                                                                                                             | **\_\_**      |
-|  3  | **Latence p99** du moteur.                                                                                                                                                                                                               | `p99 ≤ 220 ms` au lieu de `≤ 250 ms` : laisse 30 ms de réseau sous la coupure à 250 ms (section 5).                                                     | **\_\_**      |
+|  1  | **Référentiel des marchands et vendeurs.** Le générateur actif Data (`data/config/merchants.csv`, `sellers.csv`, `generate_transactions.py`) utilise encore `M01` VoltMarket / `M02` TicketNest, 11 vendeurs, des EUR flottants et des hashs de 24 caractères (et le bloc `contrat` inutilisé de `merchants.yaml` liste `bytemarket` / `novatech_gear`, 10 vendeurs, FR 75 %). | Les identifiants `merch_*`, les 13 vendeurs ByteMarket, pays, volumes, centimes entiers et hashs de 64 caractères (sections 2 et 3.1). Le générateur Data s'aligne sur la section 2. | À confirmer par Data sur PR #46 (cible : revue du 04/01) |
+|  2  | **Cause des remboursements** (`refundReason`), nécessaire à l'étiquette `refund_fraud` du guide Data (étape 9).                                                                                                                          | Nouveau champ obligatoire sur `REFUND_SETTLED`, section 4.4.                                                                                            | À confirmer par Data sur PR #46 (cible : revue du 04/01) |
+|  3  | **Latence p99** du moteur.                                                                                                                                                                                                               | `p99 ≤ 220 ms` au lieu de `≤ 250 ms` : laisse 30 ms de réseau sous la coupure à 250 ms (section 5).                                                     | À confirmer par Data sur PR #46 (cible : revue du 04/01) |
+|  4  | **Signal `shipping_address_hash` (biais entraînement / inférence).** Le générateur Data encode des fraudes (`phantom_sales`, `collusion`, `stolen_card`, `account_takeover`) via `shipping_address_hash`, champ absent de `POST /v1/score` (`additionalProperties: false`). | Soit retirer `shipping_address_hash` des features du modèle ML, soit ouvrir une demande de changement `MINOR` (`1.1.0`) pour l'ajouter en optionnel. | À confirmer par Data sur PR #46 (cible : revue du 04/01) |
 
 ---
 
@@ -101,7 +102,7 @@ Les champs suivants ne doivent **JAMAIS** être envoyés à Data, ni acceptés p
 | :----------------- | :------------------: | :----------------------------------------------- | :------------------------------------------------------------- |
 | `Content-Type`     |      Oui (POST)      | `application/json`                               | Encodage JSON UTF-8                                            |
 | `Authorization`    | Oui (sauf `/health`) | `Bearer <INTERNAL_SERVICE_TOKEN>`                | Authentification service-à-service (pas d'en-tête `X-API-Key`) |
-| `X-Correlation-Id` |         Oui          | `^[A-Za-z0-9_-]{8,64}$` (ex. `corr_01JBYT48292`) | Traçabilité de bout en bout Dev ↔ Data                         |
+| `X-Correlation-Id` | Oui (sauf `/health`) | `^[A-Za-z0-9_-]{8,64}$` (ex. `corr_01JBYT48292`) | Traçabilité de bout en bout Dev ↔ Data                         |
 
 ---
 
@@ -122,7 +123,7 @@ Les champs suivants ne doivent **JAMAIS** être envoyés à Data, ni acceptés p
 
 ### 4.3 `POST /v1/score` — Scoring Synchrone Avant Envoi PSP
 
-Appelé **synchronement** par `apps/api` lorsque l'acheteur soumet son moyen de paiement (transition `AWAITING_PAYMENT_METHOD → FRAUD_ANALYZING`), **avant** toute création d'opération `CAPTURE` vers le PSP.
+Appelé **synchronement** par `apps/api` lorsque l'acheteur soumet son moyen de paiement (transition `PENDING → FRAUD_ANALYZING`), **avant** toute création d'opération `CAPTURE` vers le PSP.
 
 #### Corps de Requête (`FraudScoringRequest`)
 
@@ -177,8 +178,7 @@ Data renvoie **uniquement des scores** (`globalScore` + `featureScores` + `selle
 2. `globalScore >= autoRefuseMinScore` (ex. `85`) → `REFUSE`.
 3. Au moins un score par donnée dépasse un seuil paramétré (`featureScores[k] >= perFeatureReviewThresholds[k]`, ex. `country >= 75` ou `seller_risk >= 80` ; le seuil `history` est optionnel) → `MANUAL_REVIEW`.
 4. `globalScore <= autoAcceptMaxScore` (ex. `30`) → `ACCEPT`.
-5. `globalScore <= challenge3dsMaxScore` (ex. `65`) → `CHALLENGE_3DS` (déclenche l'authentification forte simulée).
-6. Sinon → `MANUAL_REVIEW`.
+5. Zone intermédiaire (`autoAcceptMaxScore < globalScore < autoRefuseMinScore`) → **`MANUAL_REVIEW`**. *(Byte v1.0 n'active pas 3-D Secure et transmet systématiquement `threeDsOutcome: "NOT_REQUIRED"` dans `POST /v1/feedback` ; la valeur d'enum `CHALLENGE_3DS` est conservée dans le schéma JSON v1.0.0 pour rétrocompatibilité.)*
 
 > Les valeurs `30`, `65`, `85` et les seuils par famille sont des exemples. L'équipe Data fournit des seuils recommandés par marchand, calculés sur la courbe de coût métier.
 
@@ -243,7 +243,7 @@ Les règles marquées **(schéma)** sont vérifiées par les schémas JSON. Les 
 | Décision de fraude de bout en bout           |    **Dev**     |                     **`p95 < 300 ms`**, de la soumission carte à la décision                     | Comprend l'appel au moteur Data et les règles locales du marchand (exigence du sujet).                                                                           |
 | Taux de mode dégradé                         | **Dev + Data** |                            **`≤ 1 %`** des appels sur 24 h glissantes                            | Alerte aux deux référents, point inscrit à la revue de sprint commune.                                                                                           |
 | Indisponibilité / Erreur 5xx / JSON invalide |    **Dev**     |                               0 propagation d'erreur à l'acheteur                                | Bascule immédiate sur `merchantPolicy.degradedFallbackDecision` (`MANUAL_REVIEW` par défaut), `degradedMode: true` en base + alerte visible dans le back-office. |
-| Disponibilité `POST /v1/feedback`            |    **Data**    |                                       Asynchrone tolérant                                        | Retries du worker asynchrone (table PostgreSQL `jobs`) en backoff exponentiel (`10s`, `30s`, `2m`, `10m`, `30m`).                                                                     |
+| Disponibilité `POST /v1/feedback`            |    **Data**    |                                       Asynchrone tolérant                                        | Retries du worker asynchrone (table PostgreSQL `jobs`) en backoff exponentiel (`10s`, `30s`, `2m`, `10m`, `30m`, `2h`).                                                                     |
 
 ### Format d'Erreur RFC 9457 (`application/problem+json`)
 
@@ -264,7 +264,7 @@ Les deux équipes valident automatiquement ces scénarios avec `python docs/cont
 
 1. **Nominal Marketplace (`score-request.bytemarket.json` → `score-response.low-risk.json`) :** `12900` cts répartis sur `seller_01`, `seller_02`, `seller_03` → `globalScore: 18`, trois `sellerRiskScores` → Dev applique `ACCEPT`.
 2. **Vente directe, paiement invité, multi-devises (`score-request.novatech-guest-checkout.json`) :** `merch_novatech_gear`, `isMarketplace: false`, un seul vendeur `merch_novatech_gear_house`, `9600` USD cts réglés `8900` EUR cts, `isGuestCheckout: true` et `buyerAccountAgeDays: null`, sans vélocité transmise.
-3. **Bande 3-D Secure (`globalScore: 52`) :** Aucune règle par donnée déclenchée → Dev bascule la transaction en `FRAUD_CHALLENGE_3DS`.
+3. **Zone intermédiaire sans 3-D Secure (`globalScore: 52`) :** aucune règle par donnée déclenchée → Dev bascule la transaction en `MANUAL_REVIEW` (3-D Secure n'étant pas activé ; `threeDsOutcome: "NOT_REQUIRED"` est transmis au feedback).
 4. **Règle par donnée (`score-response.manual-review.json`) :** `globalScore: 28` mais `featureScores.country: 82` (`>= 75`) → Dev force `MANUAL_REVIEW`.
 5. **Risque vendeur (`score-response.high-seller-risk.json`) :** `sellerRiskScores` contient `seller_12` à `86`, `featureScores.seller_risk = 86` (`>= 80`) → Dev force `MANUAL_REVIEW`.
 6. **Rejet strict PII/PAN :** Un champ `pan`, `buyerEmail` ou `cvv` injecté dans `POST /v1/score` est rejeté `422` par Data **et** interdit à la construction côté Dev.
@@ -291,7 +291,7 @@ Les deux équipes valident automatiquement ces scénarios avec `python docs/cont
 
 1. **Version acceptée :** les deux équipes valident `contractVersion` avec le motif `^1\.\d+\.\d+$`, jamais avec une valeur exacte. Un message `1.1.0` est accepté par un service `1.0.0`. Toute autre version majeure est rejetée en `422` (`contract-version-unsupported`).
 2. **Ordre de déploiement d'une version `MINOR` :** les schémas refusent les champs non prévus (`additionalProperties: false`). Le **récepteur** d'un nouveau champ le déploie donc **avant** l'émetteur : Data accepte un nouveau champ de requête avant que Dev ne l'envoie ; Dev accepte un nouveau champ de réponse avant que Data ne le renvoie.
-3. **Version `MAJOR` :** l'ancienne version reste servie **en parallèle pendant au moins un sprint** (2 semaines), par exemple sous `/v2/score`, jusqu'à la bascule confirmée par les deux référents.
+3. **Version `MAJOR` :** l'ancienne version reste servie **en parallèle pendant au moins un sprint** (2 semaines) tandis que la **nouvelle version majeure** est exposée sur son préfixe dédié (par exemple `/v2/score`), jusqu'à la bascule confirmée par les deux référents.
 
 ### 7.3 Procédure de demande de changement
 
@@ -310,5 +310,7 @@ La signature vaut accord des deux équipes sur l'ensemble du contrat dans la ver
 
 | Rôle                                          | Nom / Promotion                   | Version signée | Date       | Preuve (lien d'approbation de la PR)                      |
 | :-------------------------------------------- | :-------------------------------- | :------------: | :--------- | :-------------------------------------------------------- |
-| **Référent Technique Tech Lead (Dev)**        | Ruben Kabanga Muya (4A Tech Lead) |    `1.0.0`     | 18/12/2026 | https://github.com/aretwojay/projet-semestriel-4A/pull/46 |
-| **Référent Technique Data (Risque & Fraude)** | Boubacar Dembele (4A Data)        |    `1.0.0`     | 18/12/2026 | https://github.com/aretwojay/projet-semestriel-4A/pull/46 |
+| **Référent Technique Tech Lead (Dev)**        | Ruben Kabanga Muya (4A Tech Lead) |    `1.0.0`     | À signer   | À compléter                                               |
+| **Référent Technique Data (Risque & Fraude)** | Boubacar Dembele (4A Data)        |    `1.0.0`     | À signer   | À compléter                                               |
+
+> *Note de traçabilité (29/12/2026) :* ce tableau avait été rempli le 18/12/2026 avant que les points de la section 0 soient tranchés, avec un lien vers la PR au lieu des approbations individuelles. Il est remis à blanc : chaque référent le remplit lui-même, avec le permalien de son approbation (`#pullrequestreview-...`).

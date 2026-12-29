@@ -24,7 +24,10 @@ def check(label, cond):
 
 spec = yaml.safe_load(open(d / f"fraud-engine-contract-v{VERSION}.yaml", encoding="utf-8"))
 validate(spec)
-print("OpenAPI 3.1 : valide")
+print("OpenAPI 3.1 (contrat fraude) : valide")
+public_spec = yaml.safe_load(open(d / "openapi-public-v1.yaml", encoding="utf-8"))
+validate(public_spec)
+print("OpenAPI 3.1 (API publique) : valide")
 comps = spec["components"]["schemas"]
 
 
@@ -122,7 +125,7 @@ cases = [
     ("feedback-request", mutate(fb, scoringId=None), False, "scoringId null hors mode dégradé"),
     ("feedback-request", mutate(ex["feedback-request.degraded-mode.json"],
                                 scoringId="sc_5f2c9a1b7d3e4f60a8b9c0d1e2f3a4b5"), False, "scoringId en mode dégradé"),
-    ("feedback-request", mutate(fb, refundedCents=0), False, "ancien champ v1 refundedCents"),
+    ("feedback-request", mutate(fb, refundedCents=0), False, "ancien champ obsolète refundedCents"),
 ]
 for kind, doc, expected, label in cases:
     got = valid(kind, doc)

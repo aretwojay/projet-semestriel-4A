@@ -120,6 +120,12 @@ paths:
           $ref: '#/components/responses/ProblemError'
         '422':
           $ref: '#/components/responses/ProblemError'
+        '429':
+          $ref: '#/components/responses/ProblemError'
+        '500':
+          $ref: '#/components/responses/ProblemError'
+        '503':
+          $ref: '#/components/responses/ProblemError'
 components:
   securitySchemes:
     internalServiceAuth:
@@ -674,7 +680,7 @@ components:
       type: string
       pattern: ^1\.\d+\.\d+$
       example: 1.0.0
-      description: Version SemVer du contrat. Toute version 1.x.y est acceptée ; une version 1.x.y ou 3.x.y est rejetée en
+      description: Version SemVer du contrat. Toute version 1.x.y est acceptée ; une version 0.x.y ou 2.x.y est rejetée en
         422.
     SellerRiskScore:
       type: object

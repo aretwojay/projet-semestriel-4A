@@ -18,7 +18,7 @@
     "contractVersion": {
       "type": "string",
       "pattern": "^1\\.\\d+\\.\\d+$",
-      "description": "Version SemVer du contrat. Toute version 1.x.y est acceptée ; une version 1.x.y ou 3.x.y est rejetée en 422."
+      "description": "Version SemVer du contrat. Toute version 1.x.y est acceptée ; une version 0.x.y ou 2.x.y est rejetée en 422."
     },
     "scoringId": {
       "type": "string",

@@ -28,6 +28,10 @@ export type SellerRefundLeft = { sellerId: string; refundLeftCents: number };
 
 export type SellerRefund = { sellerId: string; refundCents: number };
 
+export type RefundBalance = { refundLeftCents: number; commissionLeftCents: number };
+
+export type RefundParts = { refundCents: number; commissionCents: number; netCents: number };
+
 export class InvalidAmountError extends Error {
   constructor(message: string) {
     super(message);
@@ -226,4 +230,31 @@ export function shareRefundBySeller(
     sellerId: seller.sellerId,
     refundCents: cents[index] ?? 0,
   }));
+}
+
+/**
+ * Splits one seller's refund into the commission Byte gives back and the net the seller gives back.
+ * The balance is what the sale has left once `PENDING` and `SUCCEEDED` refunds are deducted.
+ * Commission is `refund * commissionLeft / refundLeft` rounded half-up (exact BigInt), so the refund
+ * that empties the balance returns exactly the commission left, without any rounding drift.
+ */
+export function splitRefund(refundCents: number, balance: RefundBalance): RefundParts {
+  const { refundLeftCents, commissionLeftCents } = balance;
+  checkPositive(refundCents, "refundCents");
+  checkPositive(refundLeftCents, "refundLeftCents");
+  checkZeroOrMore(commissionLeftCents, "commissionLeftCents");
+  if (refundCents > refundLeftCents) {
+    throw new InvalidAmountError(
+      `refund (${refundCents}) is more than the refund left (${refundLeftCents})`,
+    );
+  }
+  if (commissionLeftCents > refundLeftCents) {
+    throw new InvalidAmountError("commissionLeftCents must not exceed refundLeftCents");
+  }
+
+  const refundLeft = BigInt(refundLeftCents);
+  const commissionCents = Number(
+    (2n * BigInt(refundCents) * BigInt(commissionLeftCents) + refundLeft) / (2n * refundLeft),
+  );
+  return { refundCents, commissionCents, netCents: refundCents - commissionCents };
 }

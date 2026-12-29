@@ -6,6 +6,7 @@ import {
   shareRefundBySeller,
   splitOrderBySeller,
   splitOrderInPayoutCurrency,
+  splitRefund,
 } from "../../src/domain/money.js";
 
 const sumOf = (values: number[]): number => values.reduce((sum, value) => sum + value, 0);
@@ -301,6 +302,56 @@ describe("refund shared by seller", () => {
   });
 });
 
+describe("commission returned on a refund", () => {
+  it("returns commission in proportion to the refund, so the seller only gives back the net", () => {
+    // seller_01: 69,00 EUR gross, 8,28 EUR commission, 60,72 EUR net received.
+    expect(splitRefund(6900, { refundLeftCents: 6900, commissionLeftCents: 828 })).toEqual({
+      refundCents: 6900,
+      commissionCents: 828,
+      netCents: 6072,
+    });
+    expect(splitRefund(3450, { refundLeftCents: 6900, commissionLeftCents: 828 })).toEqual({
+      refundCents: 3450,
+      commissionCents: 414,
+      netCents: 3036,
+    });
+  });
+
+  it("rounds half-up and leaves the difference to the last refund", () => {
+    // 100-cent sale with 10 cents commission: 3.30 -> 3, then 3.45 -> 3, then the 4 left.
+    expect(splitRefund(33, { refundLeftCents: 100, commissionLeftCents: 10 }).commissionCents).toBe(3);
+    expect(splitRefund(33, { refundLeftCents: 67, commissionLeftCents: 7 }).commissionCents).toBe(3);
+    expect(splitRefund(34, { refundLeftCents: 34, commissionLeftCents: 4 }).commissionCents).toBe(4);
+    expect(splitRefund(1, { refundLeftCents: 2, commissionLeftCents: 1 }).commissionCents).toBe(1);
+  });
+
+  it("stays exact on amounts whose product exceeds the safe integer range", () => {
+    expect(
+      splitRefund(8_261_766_709, {
+        refundLeftCents: 9_007_199_254_740_991,
+        commissionLeftCents: 4_503_599_627_370_495,
+      }),
+    ).toEqual({
+      refundCents: 8_261_766_709,
+      commissionCents: 4_130_883_354,
+      netCents: 4_130_883_355,
+    });
+  });
+
+  it("rejects a refund above what is left and inconsistent balances", () => {
+    const left = { refundLeftCents: 100, commissionLeftCents: 10 };
+    for (const refundCents of [0, -1, 1.5, 101]) {
+      expect(() => splitRefund(refundCents, left)).toThrow(InvalidAmountError);
+    }
+    expect(() => splitRefund(1, { refundLeftCents: 100, commissionLeftCents: -1 })).toThrow(
+      InvalidAmountError,
+    );
+    expect(() => splitRefund(1, { refundLeftCents: 100, commissionLeftCents: 101 })).toThrow(
+      InvalidAmountError,
+    );
+  });
+});
+
 describe("money invariants (seeded property check)", () => {
   // mulberry32: tiny deterministic random generator so failures are reproducible.
   function randomFrom(seed: number): () => number {
@@ -358,6 +409,42 @@ describe("money invariants (seeded property check)", () => {
           refundsLeft[index]?.refundLeftCents ?? 0,
         );
       });
+    }
+  });
+
+  it("gives back exactly the commission and the net after any sequence of partial refunds", () => {
+    const random = randomFrom(0xc0de);
+    const randomInt = (min: number, max: number): number =>
+      min + Math.floor(random() * (max - min + 1));
+
+    for (let run = 0; run < 2000; run += 1) {
+      const line = {
+        sellerId: "s",
+        grossCents: randomInt(1, 20_000),
+        commissionBps: randomInt(0, 5000),
+      };
+      const { grossCents, commissionCents } = splitOrderBySeller([line]);
+      const netCents = grossCents - commissionCents;
+      const context = JSON.stringify({ run, line });
+      let refundLeftCents = line.grossCents;
+      let commissionLeftCents = commissionCents;
+      let netReturned = 0;
+      while (refundLeftCents > 0) {
+        const part = splitRefund(randomInt(1, refundLeftCents), {
+          refundLeftCents,
+          commissionLeftCents,
+        });
+        expect(part.commissionCents, context).toBeGreaterThanOrEqual(0);
+        expect(part.netCents, context).toBeGreaterThanOrEqual(0);
+        // A failed refund gives its reservation back: the balance must be unchanged.
+        if (random() < 0.2) continue;
+        refundLeftCents -= part.refundCents;
+        commissionLeftCents -= part.commissionCents;
+        netReturned += part.netCents;
+        expect(netReturned, context).toBeLessThanOrEqual(netCents);
+      }
+      expect(commissionLeftCents, context).toBe(0);
+      expect(netReturned, context).toBe(netCents);
     }
   });
 

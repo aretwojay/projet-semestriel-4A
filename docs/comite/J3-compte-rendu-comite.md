@@ -1,10 +1,12 @@
 # Compte rendu — Comité de lancement commun J3 (Go / No-Go)
 
-> Modèle prérempli et aligné sur l'architecture retenue (`v1.0.0`). Les cases `☐` et champs entre crochets `[…]` sont à compléter et signer **en séance** par les référents.
+> Comité tenu le 18/12/2026. Les cases `☐` et champs entre crochets `[…]` restent à compléter d'après ce qui a été décidé en séance, puis à valider par les deux référents.
+>
+> Document mis à jour après la séance (30/12/2026) : la section 2 décrit les livrables dans leur état actuel. Ne cocher « Présenté » que pour ce qui a été montré le 18/12.
 
 | | |
 |---|---|
-| **Date** | Vendredi 18 décembre 2026 *(révisé pré-fusion le 29/12/2026)* · [heure début – heure fin] |
+| **Date** | Vendredi 18 décembre 2026 · [heure début – heure fin] |
 | **Lieu** | [salle / visio] |
 | **Projet** | **Byte** — plateforme de paiement en ligne · **Angle B (Marketplace)** |
 | **Rédacteur** | [nom] |
@@ -104,7 +106,7 @@ Justification : `[ ]`
 | :-: | :--- | :--- | :--- | :-: |
 | 1 | Confirmation écrite des 4 points §0 du contrat `v1.0.0` (dont `shipping_address_hash`) et fusion de la PR #53 dans `main` | Tech Lead + Data | 04/01/2027 | ☐ |
 | 2 | Alignement du générateur Data (`data/config/merchants.yaml`, `generate_transactions.py`, `data_dictionary.csv` avec `lignage`, dépendances épinglées) | Équipe Data | 04/01/2027 | ☐ |
-| 3 | Fusion des livrables docs/design/architecture/contrats/CI dans `main` + fermeture des branches obsolètes (`Deem50-patch-1`, `docs/etape1-livrables`) | Tech Lead | Avant Sprint 1 | ☐ |
+| 3 | Fusion des livrables docs/design/architecture/contrats/CI dans `main` (PR #53), puis mise à jour et fusion de la PR #49 (`Deem50-patch-1`, API de scoring Data) ; fermeture de la branche obsolète `docs/etape1-livrables` (PR #47) | Tech Lead + Data | Avant Sprint 1 | ☐ |
 | 4 | Ajout de `psp-emulator` et `fraud-mock` dans `docker-compose.yml` (MongoDB 7 déjà ajouté) | Tech Lead | Sprint 1–2 | ☐ |
 | 5 | Le socle API (`apps/api`, `money.ts`) a démarré avant le comité : le comité en prend acte | — | — | ☐ |
 | 6 | Réalisation effective de l'AIPD RGPD (scoring = profilage) avant soutenance / production | Tech Lead + Data | Avant 26/01 | ☐ |

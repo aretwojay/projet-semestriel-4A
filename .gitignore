@@ -3,4 +3,5 @@ dist/
 coverage/
 .env
 .superpowers/
+.playwright-mcp/
 apps/api/var/

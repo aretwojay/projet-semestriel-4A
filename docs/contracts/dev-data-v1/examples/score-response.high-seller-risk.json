@@ -1,0 +1,31 @@
+{
+  "contractVersion": "1.0.0",
+  "scoringId": "sc_0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b",
+  "transactionId": "tx_01937f4a8b2c7d419e6a5c1b22048355",
+  "globalScore": 47,
+  "featureScores": {
+    "amount": 35,
+    "country": 10,
+    "device": 40,
+    "velocity": 22,
+    "history": 30,
+    "seller_risk": 86
+  },
+  "sellerRiskScores": [
+    {
+      "sellerId": "seller_12",
+      "score": 86,
+      "reasonCodes": [
+        "NEW_SELLER_HIGH_VOLUME",
+        "BUYER_SELLER_LINK"
+      ]
+    }
+  ],
+  "reasonCodes": [
+    "HIGH_SELLER_RISK",
+    "BUYER_SELLER_LINK",
+    "SHARED_DEVICE"
+  ],
+  "modelVersion": "hgb-1.0.0",
+  "latencyMs": 52.7
+}

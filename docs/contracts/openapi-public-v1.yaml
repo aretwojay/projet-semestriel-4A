@@ -1,0 +1,614 @@
+openapi: 3.1.0
+info:
+  title: Byte Public Payment API
+  version: 1.0.0
+  description: >
+    Contrat de l'API publique de la plateforme de paiement Byte.
+    Byte est une plateforme d'encaissement (et non une marketplace) qui supporte la répartition
+    financière multi-vendeurs (Angle B — Marketplace) pour ses marchands clients.
+    Authentification machine-à-machine par OAuth2 client_credentials (JWT aud="byte-public-api", TTL 15 min),
+    distincte de l'authentification des utilisateurs des back-offices (aud="byte-backoffice").
+    Montants en centimes entiers, remboursements ancrés sur une capture réussie (POST /v1/captures/{captureId}/refunds),
+    idempotence obligatoire sur les créations et limitation du débit (429 + en-têtes RateLimit-*).
+servers:
+  - url: https://api.byte-pay.local
+    description: Local / Demo Environment
+security:
+  - oauth2ClientCredentials: []
+  - bearerAuth: []
+paths:
+  /oauth/token:
+    post:
+      summary: Obtain short-lived JWT via OAuth2 client_credentials
+      description: >
+        Accepte application/x-www-form-urlencoded (RFC 6749) et application/json.
+        L'authentification des back-offices (/auth/login) est strictement distincte.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/TokenRequest"
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TokenRequest"
+      responses:
+        "200":
+          description: Access token issued (15 min TTL, aud="byte-public-api")
+          headers:
+            RateLimit-Limit: { $ref: "#/components/headers/RateLimitLimit" }
+            RateLimit-Remaining: { $ref: "#/components/headers/RateLimitRemaining" }
+            RateLimit-Reset: { $ref: "#/components/headers/RateLimitReset" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [access_token, token_type, expires_in]
+                properties:
+                  access_token: { type: string }
+                  token_type: { type: string, enum: [Bearer] }
+                  expires_in: { type: integer, example: 900 }
+        "400": { $ref: "#/components/responses/ProblemError" }
+        "401": { $ref: "#/components/responses/ProblemError" }
+        "429": { $ref: "#/components/responses/RateLimitError" }
+
+  /v1/transactions:
+    post:
+      summary: Create a payment transaction (supports Angle B marketplace split)
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CorrelationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTransactionRequest"
+      responses:
+        "201":
+          description: Transaction created with hosted checkout URL
+          headers:
+            RateLimit-Limit: { $ref: "#/components/headers/RateLimitLimit" }
+            RateLimit-Remaining: { $ref: "#/components/headers/RateLimitRemaining" }
+            RateLimit-Reset: { $ref: "#/components/headers/RateLimitReset" }
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransactionSummary"
+        "400": { $ref: "#/components/responses/ProblemError" }
+        "401": { $ref: "#/components/responses/ProblemError" }
+        "403": { $ref: "#/components/responses/ProblemError" }
+        "409": { $ref: "#/components/responses/ProblemError" }
+        "422": { $ref: "#/components/responses/ProblemError" }
+        "429": { $ref: "#/components/responses/RateLimitError" }
+    get:
+      summary: List transactions (automatically scoped to merchant or isolated sellerId)
+      parameters:
+        - name: cursor
+          in: query
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: status
+          in: query
+          schema: { $ref: "#/components/schemas/TransactionStatus" }
+        - $ref: "#/components/parameters/CorrelationId"
+      responses:
+        "200":
+          description: Paginated transaction list
+          headers:
+            RateLimit-Limit: { $ref: "#/components/headers/RateLimitLimit" }
+            RateLimit-Remaining: { $ref: "#/components/headers/RateLimitRemaining" }
+            RateLimit-Reset: { $ref: "#/components/headers/RateLimitReset" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, nextCursor]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/TransactionSummary" }
+                  nextCursor:
+                    type: [string, "null"]
+        "401": { $ref: "#/components/responses/ProblemError" }
+        "403": { $ref: "#/components/responses/ProblemError" }
+        "429": { $ref: "#/components/responses/RateLimitError" }
+
+  /v1/transactions/{transactionId}:
+    get:
+      summary: Get transaction detail with operations, seller split and status history
+      parameters:
+        - name: transactionId
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: "#/components/parameters/CorrelationId"
+      responses:
+        "200":
+          description: Full transaction detail
+          headers:
+            RateLimit-Limit: { $ref: "#/components/headers/RateLimitLimit" }
+            RateLimit-Remaining: { $ref: "#/components/headers/RateLimitRemaining" }
+            RateLimit-Reset: { $ref: "#/components/headers/RateLimitReset" }
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransactionDetail"
+        "401": { $ref: "#/components/responses/ProblemError" }
+        "403": { $ref: "#/components/responses/ProblemError" }
+        "404": { $ref: "#/components/responses/ProblemError" }
+        "429": { $ref: "#/components/responses/RateLimitError" }
+
+  /v1/transactions/{transactionId}/operations:
+    get:
+      summary: List all Capture and Refund operations linked to a transaction
+      parameters:
+        - name: transactionId
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: "#/components/parameters/CorrelationId"
+      responses:
+        "200":
+          description: Ordered list of operations for the transaction
+          headers:
+            RateLimit-Limit: { $ref: "#/components/headers/RateLimitLimit" }
+            RateLimit-Remaining: { $ref: "#/components/headers/RateLimitRemaining" }
+            RateLimit-Reset: { $ref: "#/components/headers/RateLimitReset" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/OperationSummary" }
+        "401": { $ref: "#/components/responses/ProblemError" }
+        "403": { $ref: "#/components/responses/ProblemError" }
+        "404": { $ref: "#/components/responses/ProblemError" }
+        "429": { $ref: "#/components/responses/RateLimitError" }
+
+  /v1/operations/{operationId}:
+    get:
+      summary: Get a single Capture or Refund operation by ID
+      parameters:
+        - name: operationId
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: "#/components/parameters/CorrelationId"
+      responses:
+        "200":
+          description: Operation detail including per-seller allocations/reversals
+          headers:
+            RateLimit-Limit: { $ref: "#/components/headers/RateLimitLimit" }
+            RateLimit-Remaining: { $ref: "#/components/headers/RateLimitRemaining" }
+            RateLimit-Reset: { $ref: "#/components/headers/RateLimitReset" }
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OperationDetail"
+        "401": { $ref: "#/components/responses/ProblemError" }
+        "403": { $ref: "#/components/responses/ProblemError" }
+        "404": { $ref: "#/components/responses/ProblemError" }
+        "429": { $ref: "#/components/responses/RateLimitError" }
+
+  /v1/captures/{captureId}/refunds:
+    post:
+      summary: Request a partial or full refund anchored on a succeeded capture (proportional or targeted by sellerId)
+      parameters:
+        - name: captureId
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CorrelationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRefundRequest"
+      responses:
+        "202":
+          description: Refund operation accepted and queued (balance reserved immediately while PENDING)
+          headers:
+            RateLimit-Limit: { $ref: "#/components/headers/RateLimitLimit" }
+            RateLimit-Remaining: { $ref: "#/components/headers/RateLimitRemaining" }
+            RateLimit-Reset: { $ref: "#/components/headers/RateLimitReset" }
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OperationSummary"
+        "400": { $ref: "#/components/responses/ProblemError" }
+        "401": { $ref: "#/components/responses/ProblemError" }
+        "403": { $ref: "#/components/responses/ProblemError" }
+        "404": { $ref: "#/components/responses/ProblemError" }
+        "409": { $ref: "#/components/responses/ProblemError" }
+        "422": { $ref: "#/components/responses/ProblemError" }
+        "429": { $ref: "#/components/responses/RateLimitError" }
+
+  /v1/captures/{captureId}/disputes:
+    post:
+      summary: Open a simulated dispute / chargeback anchored on a succeeded capture (Bonus 1)
+      parameters:
+        - name: captureId
+          in: path
+          required: true
+          schema: { type: string }
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CorrelationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateDisputeRequest"
+      responses:
+        "201":
+          description: Dispute opened and forwarded to Data team via /v1/feedback
+          headers:
+            RateLimit-Limit: { $ref: "#/components/headers/RateLimitLimit" }
+            RateLimit-Remaining: { $ref: "#/components/headers/RateLimitRemaining" }
+            RateLimit-Reset: { $ref: "#/components/headers/RateLimitReset" }
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DisputeSummary"
+        "400": { $ref: "#/components/responses/ProblemError" }
+        "401": { $ref: "#/components/responses/ProblemError" }
+        "403": { $ref: "#/components/responses/ProblemError" }
+        "404": { $ref: "#/components/responses/ProblemError" }
+        "409": { $ref: "#/components/responses/ProblemError" }
+        "422": { $ref: "#/components/responses/ProblemError" }
+        "429": { $ref: "#/components/responses/RateLimitError" }
+
+  /v1/payment-links:
+    post:
+      summary: Create a standalone Payment Link and QR code payload (Bonus 2)
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+        - $ref: "#/components/parameters/CorrelationId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePaymentLinkRequest"
+      responses:
+        "201":
+          description: Payment link and QR URL generated
+          headers:
+            RateLimit-Limit: { $ref: "#/components/headers/RateLimitLimit" }
+            RateLimit-Remaining: { $ref: "#/components/headers/RateLimitRemaining" }
+            RateLimit-Reset: { $ref: "#/components/headers/RateLimitReset" }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, url, qrPayload, expiresAt]
+                properties:
+                  id: { type: string }
+                  url: { type: string, format: uri }
+                  qrPayload: { type: string }
+                  expiresAt: { type: string, format: date-time }
+        "400": { $ref: "#/components/responses/ProblemError" }
+        "401": { $ref: "#/components/responses/ProblemError" }
+        "403": { $ref: "#/components/responses/ProblemError" }
+        "409": { $ref: "#/components/responses/ProblemError" }
+        "422": { $ref: "#/components/responses/ProblemError" }
+        "429": { $ref: "#/components/responses/RateLimitError" }
+
+components:
+  securitySchemes:
+    oauth2ClientCredentials:
+      type: oauth2
+      description: Machine-to-machine merchant authentication (aud="byte-public-api", distinct from back-office login)
+      flows:
+        clientCredentials:
+          tokenUrl: https://api.byte-pay.local/oauth/token
+          scopes:
+            transactions:write: Create transactions and payment links
+            transactions:read: Read transactions and operations (scoped to merchant or sellerId)
+            refunds:write: Request refunds on succeeded captures
+            disputes:write: Open disputes on succeeded captures
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: >
+        Clé d'idempotence (8..128 car.). Même clé + même hash de requête : rejeu exact de la réponse mémorisée.
+        Même clé + payload différent : HTTP 409 Conflict. Rétention 30 jours.
+      schema: { type: string, minLength: 8, maxLength: 128 }
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: false
+      schema: { type: string, pattern: "^[A-Za-z0-9_-]{8,64}$" }
+
+  headers:
+    RateLimitLimit:
+      description: Nombre maximal de requêtes autorisées dans la fenêtre courante
+      schema: { type: integer, example: 120 }
+    RateLimitRemaining:
+      description: Nombre de requêtes restantes dans la fenêtre courante
+      schema: { type: integer, example: 118 }
+    RateLimitReset:
+      description: Secondes restantes avant réinitialisation de la fenêtre
+      schema: { type: integer, example: 42 }
+    RetryAfter:
+      description: Secondes d'attente recommandées avant nouvelle tentative
+      schema: { type: integer, example: 15 }
+
+  responses:
+    ProblemError:
+      description: RFC 9457 Problem Details error
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            required: [type, title, status, detail]
+            properties:
+              type: { type: string, example: "https://byte.dev/problems/validation-error" }
+              title: { type: string }
+              status: { type: integer }
+              detail: { type: string }
+              instance: { type: string }
+              correlationId: { type: string }
+    RateLimitError:
+      description: Too Many Requests — RFC 9457 rate limit exceeded
+      headers:
+        RateLimit-Limit: { $ref: "#/components/headers/RateLimitLimit" }
+        RateLimit-Remaining: { $ref: "#/components/headers/RateLimitRemaining" }
+        RateLimit-Reset: { $ref: "#/components/headers/RateLimitReset" }
+        Retry-After: { $ref: "#/components/headers/RetryAfter" }
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            required: [type, title, status, detail]
+            properties:
+              type: { type: string, example: "https://byte.dev/problems/rate-limited" }
+              title: { type: string, example: "Too Many Requests" }
+              status: { type: integer, example: 429 }
+              detail: { type: string }
+              correlationId: { type: string }
+
+  schemas:
+    TokenRequest:
+      type: object
+      required: [grant_type, client_id, client_secret]
+      properties:
+        grant_type:
+          type: string
+          enum: [client_credentials]
+        client_id:
+          type: string
+          example: app_bytemarket_live_01
+        client_secret:
+          type: string
+          format: password
+
+    TransactionStatus:
+      type: string
+      enum:
+        - PENDING
+        - CANCELLED
+        - EXPIRED
+        - FRAUD_ANALYZING
+        - MANUAL_REVIEW
+        - PROCESSING
+        - CAPTURED
+        - PARTIALLY_REFUNDED
+        - REFUNDED
+        - REFUSED
+
+    RefundReason:
+      type: string
+      enum: [CUSTOMER_REQUEST, FRAUD_SUSPECTED, SELLER_ISSUE, DUPLICATE, OTHER]
+
+    SellerLineItem:
+      type: object
+      required: [sellerId, grossCents]
+      properties:
+        sellerId: { type: string, example: seller_01 }
+        grossCents: { type: integer, minimum: 1, example: 12900 }
+        commissionBps: { type: integer, minimum: 0, maximum: 5000, example: 1200 }
+
+    Address:
+      type: object
+      required: [country]
+      properties:
+        line1: { type: string }
+        city: { type: string }
+        postalCode: { type: string }
+        country: { type: string, minLength: 2, maxLength: 2 }
+
+    CartItem:
+      type: object
+      required: [label, quantity, unitPriceCents]
+      properties:
+        sku: { type: string }
+        label: { type: string }
+        quantity: { type: integer, minimum: 1 }
+        unitPriceCents: { type: integer, minimum: 1 }
+        sellerId: { type: string }
+
+    CreateTransactionRequest:
+      type: object
+      required: [orderRef, amountCents, currency, sellers]
+      properties:
+        orderRef: { type: string, example: "#BYT-48292" }
+        amountCents: { type: integer, minimum: 1, example: 12900 }
+        currency: { type: string, enum: [EUR, USD, GBP, CHF] }
+        buyerEmail: { type: string, format: email }
+        customer:
+          type: object
+          properties:
+            externalId: { type: string }
+            email: { type: string, format: email }
+            isGuestCheckout: { type: boolean }
+            accountAgeDays: { type: [integer, "null"], minimum: 0 }
+        billingCountry: { type: string, minLength: 2, maxLength: 2 }
+        shippingCountry: { type: string, minLength: 2, maxLength: 2 }
+        billingAddress: { $ref: "#/components/schemas/Address" }
+        shippingAddress: { $ref: "#/components/schemas/Address" }
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/CartItem" }
+        returnUrl: { type: string, format: uri }
+        cancelUrl: { type: string, format: uri }
+        sellers:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/SellerLineItem" }
+
+    TransactionSummary:
+      type: object
+      required: [id, orderRef, amountCents, currency, status, checkoutUrl, correlationId]
+      properties:
+        id: { type: string }
+        orderRef: { type: string }
+        amountCents: { type: integer }
+        currency: { type: string }
+        status: { $ref: "#/components/schemas/TransactionStatus" }
+        captureId: { type: [string, "null"] }
+        checkoutUrl: { type: string, format: uri }
+        correlationId: { type: string }
+        fraudScore: { type: [integer, "null"] }
+        degradedMode: { type: boolean }
+
+    SellerAllocation:
+      type: object
+      required: [sellerId, grossCents, commissionCents, netCents]
+      properties:
+        sellerId: { type: string }
+        grossCents: { type: integer }
+        commissionCents: { type: integer }
+        netCents: { type: integer }
+
+    StatusHistoryEntry:
+      type: object
+      required: [fromStatus, toStatus, occurredAt]
+      properties:
+        fromStatus: { type: [string, "null"] }
+        toStatus: { $ref: "#/components/schemas/TransactionStatus" }
+        failureReason: { type: [string, "null"] }
+        occurredAt: { type: string, format: date-time }
+
+    TransactionDetail:
+      allOf:
+        - $ref: "#/components/schemas/TransactionSummary"
+        - type: object
+          required: [createdAt, settlementCurrency, settlementAmountCents, sellers, operations, statusHistory]
+          properties:
+            createdAt: { type: string, format: date-time }
+            settlementCurrency: { type: string, enum: [EUR, USD, GBP, CHF] }
+            settlementAmountCents: { type: integer }
+            sellers:
+              type: array
+              items: { $ref: "#/components/schemas/SellerAllocation" }
+            operations:
+              type: array
+              items: { $ref: "#/components/schemas/OperationSummary" }
+            statusHistory:
+              type: array
+              items: { $ref: "#/components/schemas/StatusHistoryEntry" }
+
+    CreateRefundRequest:
+      type: object
+      required: [mode, totalAmountCents]
+      properties:
+        mode: { type: string, enum: [PROPORTIONAL, TARGETED] }
+        totalAmountCents: { type: integer, minimum: 1 }
+        reason: { $ref: "#/components/schemas/RefundReason" }
+        lines:
+          type: array
+          items:
+            type: object
+            required: [sellerId, amountCents]
+            properties:
+              sellerId: { type: string }
+              amountCents: { type: integer, minimum: 1 }
+      allOf:
+        - if:
+            properties:
+              mode: { const: TARGETED }
+          then:
+            required: [lines]
+
+    OperationSummary:
+      type: object
+      required: [id, transactionId, type, amountCents, status]
+      properties:
+        id: { type: string }
+        transactionId: { type: string }
+        captureId: { type: [string, "null"] }
+        type: { type: string, enum: [CAPTURE, REFUND] }
+        amountCents: { type: integer }
+        status: { type: string, enum: [PENDING, SUCCEEDED, FAILED] }
+        createdAt: { type: string, format: date-time }
+
+    OperationDetail:
+      allOf:
+        - $ref: "#/components/schemas/OperationSummary"
+        - type: object
+          properties:
+            pspRef: { type: [string, "null"] }
+            reason: { type: [string, "null"] }
+            sellerAllocations:
+              type: array
+              items: { $ref: "#/components/schemas/SellerAllocation" }
+            sellerReversals:
+              type: array
+              items:
+                type: object
+                required: [sellerId, refundCents, commissionCents, netCents]
+                properties:
+                  sellerId: { type: string }
+                  refundCents: { type: integer, description: "Montant rendu à l'acheteur pour ce vendeur. Égal à commissionCents + netCents.", example: 3500 }
+                  commissionCents: { type: integer, description: "Commission que Byte restitue au vendeur, au prorata du remboursement.", example: 350 }
+                  netCents: { type: integer, description: "Montant débité du solde du vendeur.", example: 3150 }
+
+    CreateDisputeRequest:
+      type: object
+      required: [amountCents, reason]
+      properties:
+        amountCents: { type: integer, minimum: 1 }
+        reason: { type: string, enum: [FRAUDULENT_USE, NOT_RECEIVED, NOT_AS_DESCRIBED, DUPLICATE, OTHER] }
+        evidenceSummary: { type: string, maxLength: 1000 }
+
+    DisputeSummary:
+      type: object
+      required: [id, captureId, amountCents, reason, status, openedAt]
+      properties:
+        id: { type: string }
+        captureId: { type: string }
+        amountCents: { type: integer }
+        reason: { type: string }
+        status: { type: string, enum: [OPEN, WON, LOST] }
+        openedAt: { type: string, format: date-time }
+        resolvedAt: { type: [string, "null"], format: date-time }
+
+    CreatePaymentLinkRequest:
+      type: object
+      required: [label, amountCents, currency, sellers]
+      properties:
+        label: { type: string, example: "Atelier Maison - Commande directe" }
+        amountCents: { type: integer, minimum: 1 }
+        currency: { type: string, enum: [EUR, USD, GBP, CHF] }
+        expiresInMinutes: { type: integer, minimum: 5, maximum: 43200, default: 1440 }
+        sellers:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/SellerLineItem" }

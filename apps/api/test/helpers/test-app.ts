@@ -10,6 +10,7 @@ export interface TestApp {
   app: express.Express;
   pool: pg.Pool;
   logs: string[];
+  logSink: Writable;
   config: AppConfig;
 }
 
@@ -22,14 +23,14 @@ export async function buildTestApp(): Promise<TestApp> {
   });
   const pool = new pg.Pool({ connectionString: config.postgresUrl });
   const logs: string[] = [];
-  const sink = new Writable({
+  const logSink = new Writable({
     write(chunk, _encoding, callback) {
       logs.push(String(chunk));
       callback();
     },
   });
-  const logger = pino({ level: "info" }, sink);
-  return { app: buildApp({ config, pool, logger }), pool, logs, config };
+  const logger = pino({ level: "info" }, logSink);
+  return { app: buildApp({ config, pool, logger }), pool, logs, logSink, config };
 }
 
 export async function resetDb(pool: pg.Pool): Promise<void> {

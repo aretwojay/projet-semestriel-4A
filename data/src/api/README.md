@@ -1,0 +1,79 @@
+# API de scoring Data (squelette)
+
+Cartes Trello : **S1-06** (dépôt du moteur) et **S1-12** (première API de test). Responsable : Bako.
+
+## À quoi sert cette API
+
+Quand un acheteur paie, l'API des Tech Lead nous envoie le paiement (`POST /v1/score`). On répond par un score de risque de 0 à 100, des scores par famille et un score par vendeur. Les Tech Lead décident ensuite : accepter, revue manuelle ou refus (pas de 3-D Secure dans la v1.0.0). Plus tard, ils nous envoient ce qui s'est réellement passé (`POST /v1/feedback`) : paiement capturé, remboursement, litige. C'est ce qui nous sert d'étiquettes pour entraîner le modèle.
+
+Tout est défini par le contrat Dev-Data : `docs/contracts/`.
+
+## Ce que fait le squelette aujourd'hui
+
+| Route | Ce qu'elle fait |
+|---|---|
+| `GET /health` | Dit que le service tourne, avec la version du contrat et du modèle |
+| `POST /v1/score` | Vérifie le message, calcule un **score provisoire par règles simples**, renvoie la réponse au format du contrat et la journalise |
+| `POST /v1/feedback` | Vérifie le message, l'enregistre une seule fois (même `feedbackId` envoyé deux fois = un seul enregistrement), répond `202` |
+
+Contrôles faits à chaque appel, dans l'ordre :
+
+1. en-tête `X-Correlation-Id` présent et valide, sinon `400` ;
+2. jeton `Authorization: Bearer ...` correct, sinon `401` ;
+3. JSON lisible, sinon `400` ;
+4. version du contrat `1.x.y`, sinon `422 contract-version-unsupported` ;
+5. message conforme aux schémas JSON du contrat (champs obligatoires, types, **champs interdits comme `pan` ou `cvv`**), sinon `422 contract-violation` ;
+6. invariants métier de la section 4.5 non couverts par les schémas (somme des parts vendeurs = montant, etc.), sinon `422`.
+
+Les erreurs suivent le format Problem Details du contrat : `type`, `title`, `status`, `detail`, `correlationId`.
+
+## Ce qui reste provisoire
+
+- **Le score** (`scoring.py`) : des règles simples (pays différents, compte récent, vendeur récent...). Le vrai modèle de Youss le remplacera (carte S2-10) avec la même entrée et la même sortie.
+- **Le journal** (`SCORINGS` et `FEEDBACKS` dans `main.py`) : en mémoire, il est perdu à l'arrêt. Il ira dans la base PostgreSQL Data (carte S2-01).
+- `modelVersion` vaut `rules-0.1.0` tant que le vrai modèle n'est pas branché.
+
+## Les fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `main.py` | Les réglages, les 3 routes, les contrôles communs et le journal en mémoire |
+| `contract.py` | Validation contre les schémas JSON du contrat et invariants métier |
+| `scoring.py` | Score provisoire par règles |
+| `Dockerfile` | Image Docker de l'API |
+| `../../requirements-api.txt` | Dépendances, versions figées |
+| `../../tests/test_api.py` | 20 tests : exemples du contrat, erreurs, paiement normal et suspect |
+| `../../scripts/mesure_vitesse_api.py` | Mesure de vitesse (p95, p99, erreurs) à 50 requêtes/s |
+| `MESURES-VITESSE.md` | Seuils du contrat, méthode et résultats des mesures (S2-11) |
+
+## Réglages (variables d'environnement)
+
+| Variable | Défaut | Rôle |
+|---|---|---|
+| `INTERNAL_SERVICE_TOKEN` | `dev-only-token` | Jeton partagé avec les Tech Lead. **À changer hors poste de dev** |
+| `CONTRACT_DIR` | `docs/contracts/dev-data-v1` | Dossier du contrat (schémas et exemples) |
+| `CONTRACT_VERSION` | `1.0.0` | Version annoncée par l'API |
+| `MODEL_VERSION` | `rules-0.1.0` | Version du modèle annoncée |
+
+Si le contrat est renommé (par exemple en `v1.0.0` dans `dev-data-v1`), il suffit de changer `CONTRACT_DIR` et `CONTRACT_VERSION`.
+
+## Lancer en local (Windows)
+
+Depuis la racine du dépôt :
+
+```powershell
+python -m venv .venv-api
+.venv-api\Scripts\activate
+pip install -r data/requirements-api.txt
+python -m pytest data/tests/test_api.py -q
+uvicorn data.src.api.main:app --reload --port 8000
+```
+
+Puis ouvrir http://localhost:8000/docs : FastAPI affiche une page où l'on peut essayer chaque route.
+
+## Lancer avec Docker
+
+```bash
+docker build -f data/src/api/Dockerfile -t byte-fraud-engine .
+docker run -p 8000:8000 -e INTERNAL_SERVICE_TOKEN=change-moi byte-fraud-engine
+```

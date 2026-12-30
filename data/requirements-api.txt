@@ -1,0 +1,7 @@
+# API de scoring (data/src/api). Versions figées.
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+jsonschema==4.23.0
+# Tests
+httpx==0.28.1
+pytest==8.3.4

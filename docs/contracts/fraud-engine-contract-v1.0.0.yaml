@@ -12,7 +12,7 @@ info:
 
     Invariants métier non exprimables en JSON Schema : voir CONTRAT-VERITE-DEV-DATA-v1.md, section 4.5.
 
-    v1.0.0 : première version officielle, candidate à la co-signature J3 (voir CHANGELOG.md).'
+    v1.0.0 : première version officielle, cosignée le 30/12/2026 (voir CHANGELOG.md).'
 x-governance:
   contractVersion: 1.0.0
   versioningPolicy: 'SemVer. Les validateurs acceptent toute version 1.x.y (motif ^1\.\d+\.\d+$). MINOR : ajout rétrocompatible,

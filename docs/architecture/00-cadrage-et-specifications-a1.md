@@ -34,7 +34,7 @@ Les deux marchands de secteurs distincts alimentent les démonstrations, le site
 - **Répartition paiements et remboursements vérifiée par tests automatisés :** suite TDD dans `apps/api/test/domain/money.test.ts` (23 tests incluant 2 000 exécutions randomisées seedées sur `BigInt` et la méthode de Hamilton).
 - **Isolation stricte des données par vendeur :** filtrage ABAC obligatoire sur `jwt.sellerId` sur PostgreSQL, MongoDB et SSE pour le rôle `MARKETPLACE_SELLER`.
 
-> **Réserve J3 active (côté équipe Data) :** le générateur présent dans `data/` (`VoltMarket`/`TicketNest`, 11 vendeurs au total, EUR flottants, hashs 24 car., `shipping_address_hash`) doit être aligné sur le référentiel ci-dessus et la section 2 du contrat `v1.0.0`.
+> **Point en cours (côté équipe Data, accepté le 30/12/2026, issue #51) :** le générateur présent dans `data/` (`VoltMarket`/`TicketNest`, 11 vendeurs au total, EUR flottants, hashs 24 car., `shipping_address_hash`) doit être aligné sur le référentiel ci-dessus et la section 2 du contrat `v1.0.0`.
 
 ---
 

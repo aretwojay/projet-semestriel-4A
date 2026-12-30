@@ -8,7 +8,7 @@ Le sujet encourage une architecture en services découplés et « 2 ou 3 fonctio
 
 ## Options Évaluées
 1. **7+ applications séparées (`apps/checkout`, `apps/backoffice`, `packages/ui`, Storybook externe, `apps/workers`) + 3 bonus (`3-D Secure`, `Liens/QR`, `Observabilité`)** : coût d'outillage élevé ; 3-D Secure ajoute un état bloquant lourd côté Data ; l'observabilité partielle (logs pino seuls sans traces distribuées OTel) est déjà attendue pour le suivi qualité/perf.
-2. **Monorepo sobre (5 modules + `apps/fraud-mock`) + 2 bonus à forte valeur métier (`Gestion des contestations` + `Liens & QR codes de paiement`)** : un seul front React/Tailwind (`apps/web`) regroupant les espaces par routes, un SDK serveur pur (`packages/sdk`), et deux bonus alignés sur le contrat Data `v1.0.0` (candidat, non cosigné).
+2. **Monorepo sobre (5 modules + `apps/fraud-mock`) + 2 bonus à forte valeur métier (`Gestion des contestations` + `Liens & QR codes de paiement`)** : un seul front React/Tailwind (`apps/web`) regroupant les espaces par routes, un SDK serveur pur (`packages/sdk`), et deux bonus alignés sur le contrat Data `v1.0.0` (cosigné le 30/12/2026).
 
 ## Décision
 Retenir l'option 2 :

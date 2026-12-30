@@ -26,7 +26,7 @@ Le sujet récompense « 2 ou 3 fonctionnalités justifiées et abouties » plut�
 
 | Fait (sur `docs/fraud-contract` / `main`) | Reste à faire pour l'étape 2 |
 | :--- | :--- |
-| Dossier complet : J1/A1 (`00`), A2 (`01`–`04`, C4 L1/L2, MCD/MLD 14 tables + 4 collections Mongo, STRIDE/RGPD, budgets perf), **8 ADR autonomes**, Design System mis à jour, OpenAPI publique + Webhooks enrichis, contrat Data `v1.0.0` + `validate_contract.py` (CI prête), prototype interactif **6 écrans** (dont Back-office Admin et Config Fraude) | Confirmer les 4 points de la section 0 avec Data + fusionner PR #53 sur `main` ; aligner le générateur Data sur `merch_*` / 13 vendeurs / hashs 64 car. |
+| Dossier complet : J1/A1 (`00`), A2 (`01`–`04`, C4 L1/L2, MCD/MLD 14 tables + 4 collections Mongo, STRIDE/RGPD, budgets perf), **8 ADR autonomes**, Design System mis à jour, OpenAPI publique + Webhooks enrichis, contrat Data `v1.0.0` + `validate_contract.py` (CI prête), prototype interactif **6 écrans** (dont Back-office Admin et Config Fraude) | Fusionner la PR #61 (API de scoring Data) ; aligner le générateur Data sur `merch_*` / 13 vendeurs / hashs 64 car. |
 | Socle API (`@byte/api`) : config Zod, `X-Correlation-Id`, RFC 9457, redaction Pino étendue, migrations PG, `docker-compose.yml` (PG 16 + Mongo 7), CI (`typecheck` + `build` + `test` + `contracts` + `data-tests`) | Tranche 1 : tables domaine, OAuth2/JWT, `POST /v1/transactions`, `apps/fraud-mock` |
 | Calculs d'argent `money.ts` (`BigInt` + Hamilton) : **23/23 tests unitaires verts** (dont 2 000 tirages randomisés) + **6/6 tests socle** Testcontainers PostgreSQL (**29 tests API au total**) + **10/10 tests Data** | Cycle complet (PSP émulé, worker `jobs` `LISTEN/NOTIFY`, copie `SYNC_MONGO` + réconciliation horaire, SSE, remboursements sur capture, litiges, liens QR, `apps/web`, `@byte/sdk`, IA B8) |
 
@@ -44,7 +44,7 @@ Le sujet fixe 3 dates non négociables : **audit croisé** (branche `audit/perf-
 
 | Sprint | Dates | Objectif (démontrable en fin de sprint) | Modules | Revue commune Data |
 | :--- | :--- | :--- | :--- | :--- |
-| **1** | lun 21/12 → dim 03/01 | **Créer une transaction et payer** : migrations 14 tables, seed ByteMarket (13 vendeurs) / NovaTech Gear, OAuth2 `client_credentials` + JWT, `POST /v1/transactions` idempotent, `/checkout/:token` (confirmation + annulation `CANCELLED`), bouchon `apps/fraud-mock` | B1, B2, début B4 | **lun 04/01** *(clôture section 0 contrat)* |
+| **1** | lun 21/12 → dim 03/01 | **Créer une transaction et payer** : migrations 14 tables, seed ByteMarket (13 vendeurs) / NovaTech Gear, OAuth2 `client_credentials` + JWT, `POST /v1/transactions` idempotent, `/checkout/:token` (confirmation + annulation `CANCELLED`), bouchon `apps/fraud-mock` | B1, B2, début B4 | **lun 04/01** *(contrat cosigné le 30/12)* |
 | **2** | lun 04/01 → ven 15/01 | **Parcours J4 de bout en bout** : `@byte/sdk` minimal appelé depuis un panier de démonstration, `apps/psp-emulator`, worker PG `jobs` (`LISTEN/NOTIFY` + `locked_at` 60 s), vrai moteur Data + mode dégradé + file manuelle, webhooks HMAC (retries + rejeu), écran transactions `apps/web` en temps réel (SSE), remboursement partiel sur `capture_id` | B3, B4, B6, débuts B5 et B7 | **ven 15/01 = démo J4** |
 | **3** *(7 j)* | lun 18/01 → dim 24/01 | **Finitions, bonus & livrables** : copie `SYNC_MONGO` + réconciliation horaire, rattrapage SSE, reste des back-offices React/Tailwind (`apps/web`), `apps/demo-merchant` complet, **service IA B8**, **Liens & QR** (bonus 2), **Disputes** (bonus 1), traitement de l'audit reçu, rapports Q1–Q3 | B5, B7, B8, Bonus 1 & 2, Q1–Q3 | ven 22/01 |
 | **Gel J5** | dim 24/01 | Gel de version, dossier PDF finalisé | — | — |
@@ -58,6 +58,6 @@ Le sujet fixe 3 dates non négociables : **audit croisé** (branche `audit/perf-
 | Risque | Parade |
 | :--- | :--- |
 | Période des fêtes (Sprint 1) | Sprint 1 recentré sur la tranche verticale « créer une transaction et payer ». |
-| Désalignement générateur Data (`VoltMarket`/`TicketNest`, `shipping_address_hash`) | Bouchon `apps/fraud-mock` conforme à `v1.0.0` dès le Sprint 1 ; résolution planifiée à la revue commune du 04/01. |
+| Désalignement générateur Data (`VoltMarket`/`TicketNest`, `shipping_address_hash`) | Bouchon `apps/fraud-mock` conforme à `v1.0.0` dès le Sprint 1 ; alignement accepté par Data le 30/12 (issue #51), à vérifier à la revue commune du 04/01. |
 | Sprint 3 condensé (7 jours) | Priorité stricte au tronc commun (`SYNC_MONGO`, B5, B7, B8) et aux rapports ; si le temps manque, réduire d'abord la portée des deux bonus. |
 | Besoin ultérieur d'un broker externe (PG `jobs` retenu au comité du 18/12) | Interface `JobQueue` abstraite permettant une bascule vers Redis 7 + BullMQ ([ADR-002](../architecture/adr/ADR-002-async-jobs-postgresql.md)). |

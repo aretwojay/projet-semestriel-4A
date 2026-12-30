@@ -66,20 +66,21 @@ Ces livrables n'étaient pas sur `main` le 18/12 et n'ont pas été présentés 
 
 ### 3.2 Contrat Dev ↔ Data `v1.0.0` — 4 points de la section 0
 
-Le contrat n'était pas sur `main` le 18/12. Ces points restent à trancher avec l'équipe Data (cible : revue commune du 04/01/2027).
+Le contrat n'était pas sur `main` le 18/12 et n'a pas été traité au comité. L'équipe Data a donné ses réponses par écrit le **30/12/2026**, après la séance.
 
-| # | Point | Décision Data | Échéance |
+| # | Point | Réponse de Data (30/12/2026) | Suite |
 | :-: | :--- | :--- | :--- |
-| 1 | Référentiel commun (`merch_bytemarket` 13 vendeurs, `merch_novatech_gear`, centimes entiers, hashs 64 car.) vs générateur `data/` actuel (`VoltMarket`/`TicketNest`, EUR flottants, 24 car.) | ☐ Accepté ☐ Modifié : [ ] | 04/01/2027 |
-| 2 | Champ `refundReason` obligatoire sur `REFUND_SETTLED` | ☐ Accepté ☐ Modifié : [ ] | 04/01/2027 |
-| 3 | Latence `p99 ≤ 220 ms` (coupure client Dev `250 ms`) | ☐ Accepté ☐ Modifié : [ ] | 04/01/2027 |
-| 4 | **`shipping_address_hash`** (biais entraînement / inférence : présent dans `generate_transactions.py`, absent de `POST /v1/score`) | ☐ Retiré du modèle ML ☐ Ajout `MINOR 1.1.0` | 04/01/2027 |
+| 1 | Référentiel commun (`merch_bytemarket` 13 vendeurs, `merch_novatech_gear`, centimes entiers, hashs 64 car.) | ☑ Accepté | Générateur à aligner (issue #51) |
+| 2 | Champ `refundReason` obligatoire sur `REFUND_SETTLED` | ☑ Accepté | — |
+| 3 | Latence `p99 ≤ 220 ms` (coupure client Dev `250 ms`) | ☑ Accepté, 84 ms mesurés | À remesurer avec le modèle final : la mesure porte sur un score provisoire à règles |
+| 4 | **`shipping_address_hash`** (absent de `POST /v1/score`) | ☑ Retiré du modèle ML | Contrat inchangé |
 
 ### 3.3 Co-signature (PR #53)
-- Contrat `v1.0.0` **candidat, non cosigné** à ce jour : signature après levée des 4 points §0 et approbation de la PR #53 par chaque référent.
-- ☐ Co-signature après levée des 4 points §0, validation des précisions d'architecture (`threeDsOutcome: "NOT_REQUIRED"`, retries `10s..2h`) et fusion de la PR #53 dans `main`.
-- ☐ Co-signature reportée au `[date]` (motif : `[ ]`).
-- Permaliens GitHub des reviews (`#pullrequestreview-...`) : `[ ]`.
+
+☑ Contrat `v1.0.0` **cosigné le 30/12/2026**, après la séance :
+
+- Data : [approbation de Boubacar Dembele](https://github.com/aretwojay/projet-semestriel-4A/pull/53#pullrequestreview-6565659497) ;
+- Tech Lead : [approbation de Ruben Kabanga Muya](https://github.com/aretwojay/projet-semestriel-4A/pull/53#issuecomment-8235417560), auteur de la PR.
 
 ---
 
@@ -101,7 +102,7 @@ Détail : `docs/comite/J3-fonctionnalites-et-planning.md`.
 
 | Sprint | Dates | Objectif | Revue commune Data |
 |---|---|---|---|
-| **1** | 21/12 → 01/01 | Créer une transaction et payer (B1, B2, `apps/fraud-mock`, `CANCELLED`) | 04/01 *(clôture §0)* |
+| **1** | 21/12 → 01/01 | Créer une transaction et payer (B1, B2, `apps/fraud-mock`, `CANCELLED`) | 04/01 |
 | **2** | 04/01 → 15/01 | Cycle complet : PSP, worker `jobs`, `SYNC_MONGO` + réconciliation, webhooks HMAC, fraude + mode dégradé, remboursements sur capture, SSE | 15/01 = **démo J4** |
 | **3** *(7 j)* | 18/01 → 24/01 | Back-offices `apps/web`, `@byte/sdk` + `apps/demo-merchant`, IA B8, Disputes, Liens/QR, audit reçu, rapports Q1–Q3 | 22/01 |
 | **Gel J5** | 24/01 | Gel de la version | — |
@@ -113,7 +114,7 @@ Ajustement décidé par l'équipe Tech Lead après la séance. **Il remplace le 
 
 | Sprint | Dates | Objectif | Revue commune Data |
 |---|---|---|---|
-| **1** | 21/12 → 03/01 | Créer une transaction, page de paiement, `apps/fraud-mock` | 04/01 *(clôture §0)* |
+| **1** | 21/12 → 03/01 | Créer une transaction, page de paiement, `apps/fraud-mock` | 04/01 |
 | **2** | 04/01 → 15/01 | Parcours J4 complet : `@byte/sdk` minimal appelé depuis un panier de démonstration, PSP émulé, worker `jobs`, fraude + mode dégradé, webhook HMAC, écran transactions en temps réel (SSE), remboursement partiel | 15/01 = **démo J4** |
 | **3** *(7 j)* | 18/01 → 24/01 | `SYNC_MONGO` + réconciliation, rattrapage SSE, reste des back-offices `apps/web`, `apps/demo-merchant` complet, IA B8, Liens/QR, Disputes, audit reçu, rapports Q1–Q3 | 22/01 |
 
@@ -136,9 +137,9 @@ Ajustement décidé par l'équipe Tech Lead après la séance. **Il remplace le 
 
 | # | Point | Responsable | Échéance | Statut |
 | :-: | :--- | :--- | :--- | :-: |
-| 1 | Confirmation écrite des 4 points §0 du contrat `v1.0.0` (dont `shipping_address_hash`) et fusion de la PR #53 dans `main` | Tech Lead + Data | 04/01/2027 | ☐ |
+| 1 | Confirmation écrite des 4 points §0 du contrat `v1.0.0`, co-signature et fusion de la PR #53 dans `main` | Tech Lead + Data | 30/12/2026 | ☑ |
 | 2 | Alignement du générateur Data (`data/config/merchants.yaml`, `generate_transactions.py`, `data_dictionary.csv` avec `lignage`, dépendances épinglées) | Équipe Data | 04/01/2027 | ☐ |
-| 3 | Fusion des livrables docs/design/architecture/contrats/CI dans `main` (PR #53), puis mise à jour et fusion de la PR #49 (`Deem50-patch-1`, API de scoring Data) ; fermeture de la branche obsolète `docs/etape1-livrables` (PR #47) | Tech Lead + Data | 04/01/2027 | ☐ |
+| 3 | Après la PR #53 : relecture et fusion de la PR #61 (API de scoring Data en `v1.0.0`, remplace la PR #49) ; fermeture des PR obsolètes #47, #48 et #49 | Tech Lead + Data | 04/01/2027 | ☐ |
 | 4 | Ajout de `psp-emulator` et `fraud-mock` dans `docker-compose.yml` (MongoDB 7 déjà ajouté) | Tech Lead | Sprint 1–2 | ☐ |
 | 5 | Le socle API (`apps/api`, `money.ts`) a démarré avant le comité : le comité en prend acte | — | — | ☐ |
 | 6 | Réalisation effective de l'AIPD RGPD (scoring = profilage) avant soutenance / production | Tech Lead + Data | Avant 26/01 | ☐ |

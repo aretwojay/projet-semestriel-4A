@@ -97,6 +97,8 @@ Détail : `docs/comite/J3-fonctionnalites-et-planning.md`.
 
 ## 5. Planning des sprints
 
+### 5.1 Planning initial
+
 | Sprint | Dates | Objectif | Revue commune Data |
 |---|---|---|---|
 | **1** | 21/12 → 01/01 | Créer une transaction et payer (B1, B2, `apps/fraud-mock`, `CANCELLED`) | 04/01 *(clôture §0)* |
@@ -105,7 +107,22 @@ Détail : `docs/comite/J3-fonctionnalites-et-planning.md`.
 | **Gel J5** | 24/01 | Gel de la version | — |
 | **Rendu** | **26/01** | Dépôt des rendus | — |
 
-☐ Planning validé (dont point calendrier audit croisé 14/12 et Sprint 3 condensé de 7 j) ☐ À ajuster : `[ ]`
+### 5.2 Ajustement du 30/12/2026
+
+Ajustement décidé par l'équipe Tech Lead après la séance. **Il remplace le planning initial.** Les dates du gel, du rendu et de la soutenance ne changent pas.
+
+| Sprint | Dates | Objectif | Revue commune Data |
+|---|---|---|---|
+| **1** | 21/12 → 03/01 | Créer une transaction, page de paiement, `apps/fraud-mock` | 04/01 *(clôture §0)* |
+| **2** | 04/01 → 15/01 | Parcours J4 complet : `@byte/sdk` minimal appelé depuis un panier de démonstration, PSP émulé, worker `jobs`, fraude + mode dégradé, webhook HMAC, écran transactions en temps réel (SSE), remboursement partiel | 15/01 = **démo J4** |
+| **3** *(7 j)* | 18/01 → 24/01 | `SYNC_MONGO` + réconciliation, rattrapage SSE, reste des back-offices `apps/web`, `apps/demo-merchant` complet, IA B8, Liens/QR, Disputes, audit reçu, rapports Q1–Q3 | 22/01 |
+
+**Motifs :**
+- la démo J4 exige le SDK et le back-office en temps réel, prévus au Sprint 3 dans le planning initial ;
+- le Sprint 1 a pris du retard : la création de transaction et la page de paiement ne sont pas encore codées au 30/12 ;
+- la copie vers MongoDB n'est pas nécessaire à la démo J4, elle passe au Sprint 3.
+
+**Si le temps manque au Sprint 3 :** réduire d'abord la portée des deux bonus et garder le tronc commun complet.
 
 ---
 

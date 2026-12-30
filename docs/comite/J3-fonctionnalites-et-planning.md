@@ -1,7 +1,7 @@
 # Byte — Fonctionnalités supplémentaires et planning des sprints
 
 > Comité de lancement J3 · Décembre 2026 · Groupe 4A Tech Lead (Angle B — Marketplace)
-> Décidé au comité du 18/12/2026 : **GO**, **2 fonctionnalités supplémentaires validées**, **PostgreSQL pour les jobs (ADR-002)** et retrait du 3-D Secure. Reste à confirmer : le calendrier des sprints.
+> Décidé au comité du 18/12/2026 : **GO**, **2 fonctionnalités supplémentaires validées**, **PostgreSQL pour les jobs (ADR-002)** et retrait du 3-D Secure. Le calendrier des sprints a été ajusté le 30/12/2026 (section 3).
 
 ---
 
@@ -40,11 +40,13 @@ Le sujet fixe 3 dates non négociables : **audit croisé** (branche `audit/perf-
 > 1. La date de gel de branche pour l'audit croisé (**lun 14/12/2026**, PDF p. 9–10) précède le comité J3 du **18/12/2026** : l'audit croisé de notre branche porte donc sur l'état socle au 14/12, et le plan d'optimisation sera réévalué à l'issue du Sprint 2 (démo J4).
 > 2. Le **Sprint 3 est condensé à 7 jours** (lun 18/01 → dim 24/01) afin de respecter le gel J5 du 24/01 et le dépôt des rendus le 26/01 (écart assumé par rapport au format indicatif de 2 semaines).
 
+**Planning ajusté le 30/12/2026.** La démo J4 exige le SDK et le back-office en temps réel : ils passent au Sprint 2, et la copie vers MongoDB au Sprint 3. Planning initial et motifs : [compte rendu, section 5](./J3-compte-rendu-comite.md).
+
 | Sprint | Dates | Objectif (démontrable en fin de sprint) | Modules | Revue commune Data |
 | :--- | :--- | :--- | :--- | :--- |
-| **1** | lun 21/12 → ven 01/01 | **Créer une transaction et payer** : migrations 14 tables, seed ByteMarket (13 vendeurs) / NovaTech Gear, OAuth2 `client_credentials` + JWT, `POST /v1/transactions` idempotent, `/checkout/:token` (confirmation + annulation `CANCELLED`), bouchon `apps/fraud-mock` | B1, B2, début B4 | **lun 04/01** *(clôture section 0 contrat)* |
-| **2** | lun 04/01 → ven 15/01 | **Cycle complet de paiement** : `apps/psp-emulator`, worker PG `jobs` (`LISTEN/NOTIFY` + `locked_at` 60 s), copie `SYNC_MONGO` + réconciliation horaire, webhooks HMAC (retries + rejeu), vrai moteur Data + mode dégradé + file manuelle, remboursements sur `capture_id`, SSE temps réel | B3, B4, B6 | **ven 15/01 = démo J4** |
-| **3** *(7 j)* | lun 18/01 → dim 24/01 | **Finitions, bonus & livrables** : back-offices React/Tailwind (`apps/web`), `@byte/sdk` + `apps/demo-merchant`, **service IA B8**, **Disputes** (bonus 1), **Liens & QR** (bonus 2), traitement de l'audit reçu, rapports Q1–Q3 | B5, B7, B8, Bonus 1 & 2, Q1–Q3 | ven 22/01 |
+| **1** | lun 21/12 → dim 03/01 | **Créer une transaction et payer** : migrations 14 tables, seed ByteMarket (13 vendeurs) / NovaTech Gear, OAuth2 `client_credentials` + JWT, `POST /v1/transactions` idempotent, `/checkout/:token` (confirmation + annulation `CANCELLED`), bouchon `apps/fraud-mock` | B1, B2, début B4 | **lun 04/01** *(clôture section 0 contrat)* |
+| **2** | lun 04/01 → ven 15/01 | **Parcours J4 de bout en bout** : `@byte/sdk` minimal appelé depuis un panier de démonstration, `apps/psp-emulator`, worker PG `jobs` (`LISTEN/NOTIFY` + `locked_at` 60 s), vrai moteur Data + mode dégradé + file manuelle, webhooks HMAC (retries + rejeu), écran transactions `apps/web` en temps réel (SSE), remboursement partiel sur `capture_id` | B3, B4, B6, débuts B5 et B7 | **ven 15/01 = démo J4** |
+| **3** *(7 j)* | lun 18/01 → dim 24/01 | **Finitions, bonus & livrables** : copie `SYNC_MONGO` + réconciliation horaire, rattrapage SSE, reste des back-offices React/Tailwind (`apps/web`), `apps/demo-merchant` complet, **service IA B8**, **Liens & QR** (bonus 2), **Disputes** (bonus 1), traitement de l'audit reçu, rapports Q1–Q3 | B5, B7, B8, Bonus 1 & 2, Q1–Q3 | ven 22/01 |
 | **Gel J5** | dim 24/01 | Gel de version, dossier PDF finalisé | — | — |
 | **Rendu** | **mar 26/01** | Dépôt de l'ensemble des rendus | Toutes | — |
 | **Soutenance** | mar 02/02 | Présentation 30 min (groupe mixte Tech Lead + Data) | Toutes | — |
@@ -57,5 +59,5 @@ Le sujet fixe 3 dates non négociables : **audit croisé** (branche `audit/perf-
 | :--- | :--- |
 | Période des fêtes (Sprint 1) | Sprint 1 recentré sur la tranche verticale « créer une transaction et payer ». |
 | Désalignement générateur Data (`VoltMarket`/`TicketNest`, `shipping_address_hash`) | Bouchon `apps/fraud-mock` conforme à `v1.0.0` dès le Sprint 1 ; résolution planifiée à la revue commune du 04/01. |
-| Sprint 3 condensé (7 jours) | Priorité stricte à B5/B7/B8 et aux rapports ; la portée des écrans secondaires des bonus reste sobre. |
+| Sprint 3 condensé (7 jours) | Priorité stricte au tronc commun (`SYNC_MONGO`, B5, B7, B8) et aux rapports ; si le temps manque, réduire d'abord la portée des deux bonus. |
 | Besoin ultérieur d'un broker externe (PG `jobs` retenu au comité du 18/12) | Interface `JobQueue` abstraite permettant une bascule vers Redis 7 + BullMQ ([ADR-002](../architecture/adr/ADR-002-async-jobs-postgresql.md)). |

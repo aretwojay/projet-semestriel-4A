@@ -1,15 +1,15 @@
 # Compte rendu — Comité de lancement commun J3 (Go / No-Go)
 
-> Comité tenu le 18/12/2026. Les cases `☐` et champs entre crochets `[…]` restent à compléter d'après ce qui a été décidé en séance, puis à valider par les deux référents.
+> Comité tenu le 18/12/2026. Rédigé après la séance ; les cases `☐` et champs entre crochets `[…]` ne sont pas encore renseignés.
 >
-> Document mis à jour après la séance (30/12/2026) : la section 2 décrit les livrables dans leur état actuel. Ne cocher « Présenté » que pour ce qui a été montré le 18/12.
+> La section 2.1 liste ce qui a été présenté le 18/12 (contenu de `main` ce jour-là). La section 2.2 liste ce qui a été ajouté ensuite.
 
 | | |
 |---|---|
-| **Date** | Vendredi 18 décembre 2026 · [heure début – heure fin] |
-| **Lieu** | [salle / visio] |
+| **Date** | Vendredi 18 décembre 2026 · passage à 17h30 |
+| **Lieu** | Décode |
 | **Projet** | **Byte** — plateforme de paiement en ligne · **Angle B (Marketplace)** |
-| **Rédacteur** | [nom] |
+| **Rédacteur** | Ruben Kabanga Muya |
 | **Version** | 2.0 — à valider par les référents Tech Lead et Data |
 
 ---
@@ -18,43 +18,61 @@
 
 | Rôle | Nom | Présent |
 |---|---|:---:|
-| Référent technique Tech Lead | Ruben Kabanga Muya | ☐ |
-| Équipe Tech Lead | [nom] | ☐ |
-| Équipe Tech Lead | [nom] | ☐ |
-| Équipe Tech Lead | [nom] | ☐ |
+| Référent technique Tech Lead | Ruben Kabanga Muya | ☑ |
+| Équipe Tech Lead | Iris Ayivodji | ☑ |
+| Équipe Tech Lead | Gregory [nom complet] | ☑ |
 | Référent technique Data | Boubacar Dembele | ☐ |
 | Équipe Data | [nom] | ☐ |
 | Coach / intervenant | [nom] | ☐ |
 
 ---
 
-## 2. Livrables présentés
+## 2. Livrables
 
-| Livrable | Contenu | Emplacement (dépôt Git `projet-semestriel-4A`) | Présenté | Remarques du comité |
-|---|---|---|:---:|---|
-| **J1 / A1** — Cadrage & Spécifications | Marque Byte, problématique reformulée, Angle B, ByteMarket (13 vendeurs) & NovaTech Gear (secteurs & chiffres), 4 rôles RBAC + Acheteur + Intégrateur, règles remboursements/commissions `BigInt`/Hamilton, 10 US MoSCoW, risques P×I | `docs/architecture/00-cadrage-et-specifications-a1.md` | ☐ | [ ] |
-| **A2** — Architecture & 8 ADRs | C4 L1 & L2, MCD/MLD (14 tables PG dont `buyer_contacts` + 4 collections MongoDB), copie `SYNC_MONGO` (`LISTEN/NOTIFY` + `locked_at` + réconciliation horaire), STRIDE, RGPD, budgets de performance (API, Web Vitals, SSE, IA B8), 8 ADR autonomes | `docs/architecture/` (`README.md`, `01`–`04`, `adr/ADR-001..008`) | ☐ | [ ] |
-| **A3** — API publique & Webhooks | OpenAPI 3.1 (`POST /v1/captures/{captureId}/refunds`, `TransactionDetail`, opérations GET, `disputes`, `429` rate limit, RFC 9457) ; catalogue 9 webhooks signés HMAC + enveloppe & exemples | `docs/contracts/openapi-public-v1.yaml` & `webhooks-catalog-v1.md` | ☐ | [ ] |
-| **A3** — Contrat Data `v1.0.0` | Scoring, feedback, SLA, SemVer ; script `validate_contract.py` validant les 2 OpenAPI, les schémas JSON et 10 exemples (câblé en CI) | `docs/contracts/dev-data-v1/CONTRAT-VERITE-DEV-DATA-v1.md` | ☐ | [ ] |
-| **A3** — Design System & Prototype | Charte `apps/web` (espacements, garde-fous marchand, RGAA, catalogue composants) ; prototype 6 écrans sans 3DS : Marque, Back-office Marchand (4 vues incl. Config Fraude/Remboursements/Litiges/Webhooks), **Back-office Admin** (Kbis/impersonation), Checkout responsive multi-marchands avec annulation, Lien/QR, Site test ByteMarket (13 vendeurs) | `docs/design/DA-byte-design-system.md` & `docs/prototype/prototype.html` | ☐ | [ ] |
-| **Écrans fraude montrés à Data** | File de validation manuelle (`#BYT-48310`, score `28`, `country = 82`), config seuils, mode dégradé | `docs/prototype/prototype.html` | ☐ | [retours Data] |
+### 2.1 Présentés le 18/12/2026 (contenu de `main`)
+
+| Livrable | Contenu | Emplacement | Présenté |
+|---|---|---|:---:|
+| **Prototype** | 6 écrans : marque, checkout, 3-D Secure, back-office fraude, marketplace, lien / QR de paiement | `docs/prototype/prototype.html` | ☑ |
+| **Socle API** | Configuration, corrélation des requêtes, format d'erreur, migrations PostgreSQL, calculs d'argent (`money.ts`) et tests | `apps/api/` | ☑ |
+| **Générateur Data** | Génération de transactions synthétiques, échantillons, dictionnaire de données et tests | `data/` | ☑ |
+| **Infra & CI** | Docker Compose et intégration continue | `docker-compose.yml`, `.github/workflows/ci.yml` | ☑ |
+
+### 2.2 Ajoutés après la séance (PR #53)
+
+Ces livrables n'étaient pas sur `main` le 18/12 et n'ont pas été présentés au comité.
+
+| Livrable | Contenu | Emplacement |
+|---|---|---|
+| **J1 / A1** — Cadrage & Spécifications | Marque Byte, problématique reformulée, Angle B, ByteMarket (13 vendeurs) & NovaTech Gear (secteurs & chiffres), 4 rôles RBAC + Acheteur + Intégrateur, règles remboursements/commissions `BigInt`/Hamilton, 10 US MoSCoW, risques P×I | `docs/architecture/00-cadrage-et-specifications-a1.md` |
+| **A2** — Architecture & 8 ADRs | C4 L1 & L2, MCD/MLD (14 tables PG dont `buyer_contacts` + 4 collections MongoDB), copie `SYNC_MONGO` (`LISTEN/NOTIFY` + `locked_at` + réconciliation horaire), STRIDE, RGPD, budgets de performance (API, Web Vitals, SSE, IA B8), 8 ADR autonomes | `docs/architecture/` (`README.md`, `01`–`04`, `adr/ADR-001..008`) |
+| **A3** — API publique & Webhooks | OpenAPI 3.1 (`POST /v1/captures/{captureId}/refunds`, `TransactionDetail`, opérations GET, `disputes`, `429` rate limit, RFC 9457) ; catalogue 9 webhooks signés HMAC + enveloppe & exemples | `docs/contracts/openapi-public-v1.yaml` & `webhooks-catalog-v1.md` |
+| **A3** — Contrat Data `v1.0.0` | Scoring, feedback, SLA, SemVer ; script `validate_contract.py` validant les 2 OpenAPI, les schémas JSON et 10 exemples (câblé en CI) | `docs/contracts/dev-data-v1/CONTRAT-VERITE-DEV-DATA-v1.md` |
+| **A3** — Design System & Prototype | Charte `apps/web` (espacements, garde-fous marchand, RGAA, catalogue composants) ; nouvelle version du prototype, 6 écrans sans 3DS : Marque, Back-office Marchand (4 vues incl. Config Fraude/Remboursements/Litiges/Webhooks), **Back-office Admin** (Kbis/impersonation), Checkout responsive multi-marchands avec annulation, Lien/QR, Site test ByteMarket (13 vendeurs) | `docs/design/DA-byte-design-system.md` & `docs/prototype/prototype.html` |
 
 ---
 
-## 3. Points techniques & contrat Dev ↔ Data à valider en séance
+## 3. Décisions techniques & contrat Dev ↔ Data
 
-### 3.1 Architecture asynchrone — Point ADR-002 (Worker PostgreSQL `jobs`)
-| Sujet | Décision du comité |
-|---|---|
-| Utilisation de la table PostgreSQL `jobs` (`SKIP LOCKED` + `LISTEN/NOTIFY` + fallback `500 ms` + `locked_at` 60 s) à la place d'un broker externe Redis/BullMQ ([ADR-002](../architecture/adr/ADR-002-async-jobs-postgresql.md)) | ☐ Validée tel quel ☐ Bascule exigée vers Redis 7 + BullMQ (Sprint 1) |
+### 3.1 Décisions prises en séance
+
+| # | Décision | Prise en compte dans la PR #53 |
+| :-: | :--- | :--- |
+| 1 | **PostgreSQL pour les jobs** | Table `jobs`, sans Redis ni BullMQ ([ADR-002](../architecture/adr/ADR-002-async-jobs-postgresql.md)) |
+| 2 | **Retirer le 3-D Secure** | Retiré du prototype et de la machine à états ; `threeDsOutcome` vaut toujours `NOT_REQUIRED` |
+| 3 | **Dissocier Byte d'une marketplace** | Byte est la plateforme de paiement ; ByteMarket (marketplace) et NovaTech Gear (vente directe) sont deux de ses marchands |
+| 4 | **Mieux gérer les remboursements** | Remboursements rattachés à une capture, plafonnés par vendeur, commission restituée au prorata ([ADR-007](../architecture/adr/ADR-007-capture-anchored-refunds-and-hamilton.md)) |
 
 ### 3.2 Contrat Dev ↔ Data `v1.0.0` — 4 points de la section 0
+
+Le contrat n'était pas sur `main` le 18/12. Ces points restent à trancher avec l'équipe Data (cible : revue commune du 04/01/2027).
+
 | # | Point | Décision Data | Échéance |
 | :-: | :--- | :--- | :--- |
-| 1 | Référentiel commun (`merch_bytemarket` 13 vendeurs, `merch_novatech_gear`, centimes entiers, hashs 64 car.) vs générateur `data/` actuel (`VoltMarket`/`TicketNest`, EUR flottants, 24 car.) | ☐ Accepté ☐ Modifié : [ ] | [ex. 04/01/2027] |
-| 2 | Champ `refundReason` obligatoire sur `REFUND_SETTLED` | ☐ Accepté ☐ Modifié : [ ] | [ ] |
-| 3 | Latence `p99 ≤ 220 ms` (coupure client Dev `250 ms`) | ☐ Accepté ☐ Modifié : [ ] | [ ] |
-| 4 | **`shipping_address_hash`** (biais entraînement / inférence : présent dans `generate_transactions.py`, absent de `POST /v1/score`) | ☐ Retiré du modèle ML ☐ Ajout `MINOR 1.1.0` | [ ] |
+| 1 | Référentiel commun (`merch_bytemarket` 13 vendeurs, `merch_novatech_gear`, centimes entiers, hashs 64 car.) vs générateur `data/` actuel (`VoltMarket`/`TicketNest`, EUR flottants, 24 car.) | ☐ Accepté ☐ Modifié : [ ] | 04/01/2027 |
+| 2 | Champ `refundReason` obligatoire sur `REFUND_SETTLED` | ☐ Accepté ☐ Modifié : [ ] | 04/01/2027 |
+| 3 | Latence `p99 ≤ 220 ms` (coupure client Dev `250 ms`) | ☐ Accepté ☐ Modifié : [ ] | 04/01/2027 |
+| 4 | **`shipping_address_hash`** (biais entraînement / inférence : présent dans `generate_transactions.py`, absent de `POST /v1/score`) | ☐ Retiré du modèle ML ☐ Ajout `MINOR 1.1.0` | 04/01/2027 |
 
 ### 3.3 Co-signature (PR #53)
 - Contrat `v1.0.0` **candidat, non cosigné** à ce jour : signature après levée des 4 points §0 et approbation de la PR #53 par chaque référent.
@@ -70,7 +88,7 @@
 |---|---|
 | **Gestion des contestations (Disputes)** — `OPEN` / `WON` / `LOST`, impact solde, feedback Data | ☐ Validée ☐ Refusée ☐ À revoir |
 | **Liens et QR codes de paiement** — encaissement sans site marchand (`POST /v1/payment-links`) | ☐ Validée ☐ Refusée ☐ À revoir |
-| *Hors bonus (retrait acté)* : 3-D Secure retiré (`NOT_REQUIRED`) ; pino + `X-Correlation-Id` inclus au tronc commun | ☐ Pris acte |
+| *Hors bonus* : 3-D Secure | ☑ Retrait décidé (section 3.1) |
 
 Détail : `docs/comite/J3-fonctionnalites-et-planning.md`.
 
@@ -106,7 +124,7 @@ Justification : `[ ]`
 | :-: | :--- | :--- | :--- | :-: |
 | 1 | Confirmation écrite des 4 points §0 du contrat `v1.0.0` (dont `shipping_address_hash`) et fusion de la PR #53 dans `main` | Tech Lead + Data | 04/01/2027 | ☐ |
 | 2 | Alignement du générateur Data (`data/config/merchants.yaml`, `generate_transactions.py`, `data_dictionary.csv` avec `lignage`, dépendances épinglées) | Équipe Data | 04/01/2027 | ☐ |
-| 3 | Fusion des livrables docs/design/architecture/contrats/CI dans `main` (PR #53), puis mise à jour et fusion de la PR #49 (`Deem50-patch-1`, API de scoring Data) ; fermeture de la branche obsolète `docs/etape1-livrables` (PR #47) | Tech Lead + Data | Avant Sprint 1 | ☐ |
+| 3 | Fusion des livrables docs/design/architecture/contrats/CI dans `main` (PR #53), puis mise à jour et fusion de la PR #49 (`Deem50-patch-1`, API de scoring Data) ; fermeture de la branche obsolète `docs/etape1-livrables` (PR #47) | Tech Lead + Data | 04/01/2027 | ☐ |
 | 4 | Ajout de `psp-emulator` et `fraud-mock` dans `docker-compose.yml` (MongoDB 7 déjà ajouté) | Tech Lead | Sprint 1–2 | ☐ |
 | 5 | Le socle API (`apps/api`, `money.ts`) a démarré avant le comité : le comité en prend acte | — | — | ☐ |
 | 6 | Réalisation effective de l'AIPD RGPD (scoring = profilage) avant soutenance / production | Tech Lead + Data | Avant 26/01 | ☐ |
@@ -117,5 +135,5 @@ Justification : `[ ]`
 
 | Rôle | Nom | Date | Validation |
 |---|---|---|---|
-| Référent technique Tech Lead | Ruben Kabanga Muya | `[ ]` | ☐ |
+| Référent technique Tech Lead | Ruben Kabanga Muya | 30/12/2026 | ☑ |
 | Référent technique Data | Boubacar Dembele | `[ ]` | ☐ |

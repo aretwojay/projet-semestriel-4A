@@ -133,7 +133,7 @@ flowchart LR
   - Si le worker plante en plein traitement, le job est automatiquement récupéré au bout de **60 secondes** (`visibility timeout`).
 - **Backoff & rejeu :** 6 tentatives espacées (`10s`, `30s`, `2m`, `10m`, `30m`, `2h`). Au-delà de 6 échecs, passage à `FAILED` avec alerte et bouton de rejeu manuel en un clic depuis le back-office.
 
-> *Validation J3 :* le choix PostgreSQL `jobs` vs broker externe (BullMQ/Redis) est argumenté dans [ADR-002](./adr/ADR-002-async-jobs-postgresql.md), incluant un plan de bascule rapide si le comité pédagogique exige un broker dédié.
+> *Validé au comité J3 du 18/12/2026 :* le choix PostgreSQL `jobs` vs broker externe (BullMQ/Redis) est argumenté dans [ADR-002](./adr/ADR-002-async-jobs-postgresql.md), avec un plan de bascule si un broker dédié devenait nécessaire.
 
 ### 4.2 Copie Intelligente PostgreSQL → MongoDB (`SYNC_MONGO`)
 | Aspect | Spécification retenue |

@@ -1,7 +1,7 @@
 # Byte — Fonctionnalités supplémentaires et planning des sprints
 
 > Comité de lancement J3 · Décembre 2026 · Groupe 4A Tech Lead (Angle B — Marketplace)
-> À valider en séance : les **2 fonctionnalités supplémentaires**, le choix **PostgreSQL `jobs` (ADR-002)** et le calendrier des sprints.
+> Décidé au comité du 18/12/2026 : **PostgreSQL pour les jobs (ADR-002)** et retrait du 3-D Secure. Décision à consigner : les **2 fonctionnalités supplémentaires** et le calendrier des sprints.
 
 ---
 
@@ -58,4 +58,4 @@ Le sujet fixe 3 dates non négociables : **audit croisé** (branche `audit/perf-
 | Période des fêtes (Sprint 1) | Sprint 1 recentré sur la tranche verticale « créer une transaction et payer ». |
 | Désalignement générateur Data (`VoltMarket`/`TicketNest`, `shipping_address_hash`) | Bouchon `apps/fraud-mock` conforme à `v1.0.0` dès le Sprint 1 ; résolution planifiée à la revue commune du 04/01. |
 | Sprint 3 condensé (7 jours) | Priorité stricte à B5/B7/B8 et aux rapports ; la portée des écrans secondaires des bonus reste sobre. |
-| Exigence jury d'un broker externe (vs PG `jobs`) | Interface `JobQueue` abstraite permettant une bascule vers Redis 7 + BullMQ dès le Sprint 1 si demandée en comité J3 ([ADR-002](../architecture/adr/ADR-002-async-jobs-postgresql.md)). |
+| Besoin ultérieur d'un broker externe (PG `jobs` retenu au comité du 18/12) | Interface `JobQueue` abstraite permettant une bascule vers Redis 7 + BullMQ ([ADR-002](../architecture/adr/ADR-002-async-jobs-postgresql.md)). |

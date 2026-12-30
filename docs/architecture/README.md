@@ -15,7 +15,7 @@
   - **3-D Secure** : retiré car trop lourd côté Data et Checkout (Byte envoie systématiquement `threeDsOutcome: "NOT_REQUIRED"` au contrat Data `v1.0.0`).
   - **Statut `AUTHORIZED`** : flux direct en 1 étape (analyse fraude et revue manuelle avant capture PSP).
   - **Ledger en partie double (`ledger_entries`)** : `captures` et `refunds` (+ leurs allocations vendeurs) suffisent comme vérité financière.
-  - **Redis / BullMQ** : remplacé par la table PostgreSQL `jobs` avec `LISTEN/NOTIFY` + fallback `setTimeout` 500 ms et un worker Node.js léger *(choix soumis à validation en comité J3 — voir [ADR-002](./adr/ADR-002-async-jobs-postgresql.md))*.
+  - **Redis / BullMQ** : remplacé par la table PostgreSQL `jobs` avec `LISTEN/NOTIFY` + fallback `setTimeout` 500 ms et un worker Node.js léger *(choix retenu au comité J3 du 18/12/2026 — voir [ADR-002](./adr/ADR-002-async-jobs-postgresql.md))*.
 
 ---
 
@@ -37,7 +37,7 @@
 | ID | Fichier | Sujet | Décision retenue |
 | :--- | :--- | :--- | :--- |
 | **ADR-001** | [ADR-001-postgresql-mongodb-sync.md](./adr/ADR-001-postgresql-mongodb-sync.md) | PostgreSQL / MongoDB & copie | PostgreSQL vérité financière + MongoDB 4 collections ; copie unidirectionnelle `SYNC_MONGO` dans la même transaction SQL, `sequence_number` + réconciliation horaire. |
-| **ADR-002** | [ADR-002-async-jobs-postgresql.md](./adr/ADR-002-async-jobs-postgresql.md) | File asynchrone | Table PostgreSQL `jobs` (`SKIP LOCKED` + `LISTEN/NOTIFY` + fallback `setTimeout` 500 ms + `locked_at` 60 s). Alternative BullMQ/Redis documentée si le jury exige un broker externe. |
+| **ADR-002** | [ADR-002-async-jobs-postgresql.md](./adr/ADR-002-async-jobs-postgresql.md) | File asynchrone | Table PostgreSQL `jobs` (`SKIP LOCKED` + `LISTEN/NOTIFY` + fallback `setTimeout` 500 ms + `locked_at` 60 s). Alternative BullMQ/Redis documentée comme plan de bascule. |
 | **ADR-003** | [ADR-003-realtime-protocol-sse.md](./adr/ADR-003-realtime-protocol-sse.md) | Protocole temps réel | **SSE** (`Last-Event-ID`, tickets éphémères / cookies `HttpOnly` + token checkout, HTTP/2, pont worker → API via `LISTEN/NOTIFY`), comparé à WebSocket `ws`, Socket.io et Long Polling. |
 | **ADR-004** | [ADR-004-end-to-end-idempotency.md](./adr/ADR-004-end-to-end-idempotency.md) | Idempotence de bout en bout | 4 niveaux : table `idempotency_keys` (`UNIQUE`), no-op machine à états, index unique `eventId` MongoDB, `X-Byte-Event-Id` webhooks. |
 | **ADR-005** | [ADR-005-fraud-engine-sla-degraded.md](./adr/ADR-005-fraud-engine-sla-degraded.md) | Moteur de fraude & mode dégradé | Appel synchrone `POST /v1/score` (`AbortController` `250 ms`), repli paramétrable par marchand, `apps/fraud-mock`, sans 3DS (`threeDsOutcome: "NOT_REQUIRED"`). |

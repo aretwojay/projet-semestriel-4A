@@ -1,7 +1,7 @@
 # ADR-002 : Traitements Asynchrones via Table PostgreSQL `jobs` (`SKIP LOCKED` + `LISTEN/NOTIFY`)
 
-- **Statut :** Proposé pour validation au comité J3
-- **Date :** 2026-12-21 *(mis à jour le 2026-12-29)*
+- **Statut :** Accepté (choix de PostgreSQL retenu au comité J3 du 18/12/2026)
+- **Date :** 2026-12-21 *(mis à jour le 2026-12-30)*
 
 ## Contexte
 Les traitements asynchrones de Byte couvrent l'envoi à l'émulateur PSP (`PSP_SEND`), la copie PG → MongoDB (`SYNC_MONGO`), la livraison de webhooks signés avec backoff exponentiel (`WEBHOOK_SEND`), la rétroaction fraude (`FRAUD_FEEDBACK`) et la réconciliation horaire (`RECONCILE_MONGO`). Le cahier des charges (p. 7 et p. 11) demande une file de messages justifiée par un ADR (ex. RabbitMQ, BullMQ, Redis Streams).
@@ -14,7 +14,7 @@ Les traitements asynchrones de Byte couvrent l'envoi à l'émulateur PSP (`PSP_S
 ## Décision
 Retenir l'option 3 (**PostgreSQL `jobs` + `LISTEN/NOTIFY`**) pour sa sobriété opérationnelle et son atomicité transactionnelle stricte. Un backoff exponentiel sur 6 tentatives (`10s`, `30s`, `2m`, `10m`, `30m`, `2h`) puis statut `FAILED` rejouable en un clic couvrent les besoins de résilience.
 
-> **Point de validation J3 & plan de bascule :** si l'équipe pédagogique exige explicitement un broker externe distinct de PostgreSQL au titre de l'exigence *« file de messages »* (p. 11), le contrat d'interface du worker est abstrait derrière une interface `JobQueue` permettant d'activer **Redis 7 + BullMQ** en Sprint 1 sans modifier la logique métier ni les schémas OpenAPI.
+> **Plan de bascule :** le comité J3 du 18/12/2026 a retenu PostgreSQL. Si un besoin ultérieur imposait un broker externe distinct de PostgreSQL, le contrat d'interface du worker est abstrait derrière une interface `JobQueue` permettant d'activer **Redis 7 + BullMQ** sans modifier la logique métier ni les schémas OpenAPI.
 
 ## Conséquences
 - **Positives :** zéro conteneur Redis à opérer, cohérence atomique garantie (impossible d'avoir un paiement sans son job), réveil quasi instantané (< 100 ms) via `LISTEN/NOTIFY`, coût mémoire nul en plus de PostgreSQL.

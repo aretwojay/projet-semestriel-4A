@@ -1,6 +1,6 @@
 # ADR-008 : Topologie Monorepo (5 Modules) & Sélection des 2 Bonus (/5 pts)
 
-- **Statut :** Accepté (bonus soumis à validation J3)
+- **Statut :** Accepté (2 bonus validés au comité J3 du 18/12/2026)
 - **Date :** 2026-12-21 *(mis à jour le 2026-12-29)*
 
 ## Contexte

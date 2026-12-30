@@ -19,11 +19,12 @@
 | Rôle | Nom | Présent |
 |---|---|:---:|
 | Référent technique Tech Lead | Ruben Kabanga Muya | ☑ |
-| Équipe Tech Lead | Iris Ayivodji | ☑ |
-| Équipe Tech Lead | Gregory [nom complet] | ☑ |
-| Référent technique Data | Boubacar Dembele | ☐ |
-| Équipe Data | [nom] | ☐ |
-| Coach / intervenant | [nom] | ☐ |
+| Équipe Tech Lead | Havila Iris Ayivodji | ☑ |
+| Équipe Tech Lead | Amidou Gregori Badiane | ☑ |
+| Coach | Karl | ☑ |
+| Référent technique Data | Boubacar Dembele | Absent |
+
+L'équipe Data n'était pas présente à ce passage.
 
 ---
 
@@ -86,8 +87,8 @@ Le contrat n'était pas sur `main` le 18/12. Ces points restent à trancher avec
 
 | Fonctionnalité | Décision du comité |
 |---|---|
-| **Gestion des contestations (Disputes)** — `OPEN` / `WON` / `LOST`, impact solde, feedback Data | ☐ Validée ☐ Refusée ☐ À revoir |
-| **Liens et QR codes de paiement** — encaissement sans site marchand (`POST /v1/payment-links`) | ☐ Validée ☐ Refusée ☐ À revoir |
+| **Gestion des contestations (Disputes)** — `OPEN` / `WON` / `LOST`, impact solde, feedback Data | ☑ Validée |
+| **Liens et QR codes de paiement** — encaissement sans site marchand (`POST /v1/payment-links`) | ☑ Validée |
 | *Hors bonus* : 3-D Secure | ☑ Retrait décidé (section 3.1) |
 
 Détail : `docs/comite/J3-fonctionnalites-et-planning.md`.
@@ -110,17 +111,13 @@ Détail : `docs/comite/J3-fonctionnalites-et-planning.md`.
 
 ## 6. Décision
 
-☐ **GO** — l'étape 2 démarre.
-☐ **GO sous réserves** — l'étape 2 démarre, les réserves ci-dessous sont levées aux dates indiquées.
-☐ **NO-GO** — nouveau comité fixé au `[date]`.
-
-Justification : `[ ]`
+☑ **GO** — l'étape 2 démarre.
 
 ---
 
-## 7. Réserves et plan d'action
+## 7. Points à suivre et plan d'action
 
-| # | Réserve | Responsable | Échéance | Statut |
+| # | Point | Responsable | Échéance | Statut |
 | :-: | :--- | :--- | :--- | :-: |
 | 1 | Confirmation écrite des 4 points §0 du contrat `v1.0.0` (dont `shipping_address_hash`) et fusion de la PR #53 dans `main` | Tech Lead + Data | 04/01/2027 | ☐ |
 | 2 | Alignement du générateur Data (`data/config/merchants.yaml`, `generate_transactions.py`, `data_dictionary.csv` avec `lignage`, dépendances épinglées) | Équipe Data | 04/01/2027 | ☐ |

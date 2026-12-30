@@ -1,7 +1,7 @@
 # Byte — Fonctionnalités supplémentaires et planning des sprints
 
 > Comité de lancement J3 · Décembre 2026 · Groupe 4A Tech Lead (Angle B — Marketplace)
-> Décidé au comité du 18/12/2026 : **PostgreSQL pour les jobs (ADR-002)** et retrait du 3-D Secure. Décision à consigner : les **2 fonctionnalités supplémentaires** et le calendrier des sprints.
+> Décidé au comité du 18/12/2026 : **GO**, **2 fonctionnalités supplémentaires validées**, **PostgreSQL pour les jobs (ADR-002)** et retrait du 3-D Secure. Reste à confirmer : le calendrier des sprints.
 
 ---
 

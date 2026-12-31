@@ -16,10 +16,13 @@ from . import contract, scoring
 
 # Réglages (variables d'environnement)
 REPO_ROOT = Path(__file__).resolve().parents[3]
-TOKEN = os.getenv("INTERNAL_SERVICE_TOKEN", "dev-only-token")
+TOKEN = os.getenv("INTERNAL_SERVICE_TOKEN", "").strip()
+if not TOKEN:
+    # Pas de jeton par défaut : l'API refuse de démarrer plutôt que d'être ouverte.
+    raise RuntimeError("INTERNAL_SERVICE_TOKEN est vide ou absent : l'API ne démarre pas")
 CONTRACT_DIR = os.getenv("CONTRACT_DIR", str(REPO_ROOT / "docs/contracts/dev-data-v1"))
 CONTRACT_VERSION = os.getenv("CONTRACT_VERSION", "1.0.0")
-MODEL_VERSION = os.getenv("MODEL_VERSION", "rules-0.1.0")
+MODEL_VERSION = os.getenv("MODEL_VERSION", "rules-0.2.0")
 
 SCORE_SCHEMA = contract.load_validator(CONTRACT_DIR, "score-request")
 FEEDBACK_SCHEMA = contract.load_validator(CONTRACT_DIR, "feedback-request")

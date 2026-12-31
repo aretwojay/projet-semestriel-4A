@@ -29,7 +29,7 @@ Les erreurs suivent le format Problem Details du contrat : `type`, `title`, `sta
 
 ## Ce qui reste provisoire
 
-- **Le score** (`scoring.py`) : des règles simples (pays différents, compte récent, vendeur récent...). Le vrai modèle de Youss le remplacera (carte S2-10) avec la même entrée et la même sortie.
+- **Le score** (`scoring.py`) : des règles simples (pays différents, rafale d'achats, compte récent, vendeur récent...). Le score global suit la famille la plus risquée, plus 10 points par alerte forte en plus : une fraude évidente dépasse 85, un paiement normal reste sous 30. Le vrai modèle de Youss le remplacera (carte S2-10) avec la même entrée et la même sortie.
 - **Le journal** (`SCORINGS` et `FEEDBACKS` dans `main.py`) : en mémoire, il est perdu à l'arrêt. Il ira dans la base PostgreSQL Data (carte S2-01).
 - `modelVersion` vaut `rules-0.1.0` tant que le vrai modèle n'est pas branché.
 
@@ -50,10 +50,10 @@ Les erreurs suivent le format Problem Details du contrat : `type`, `title`, `sta
 
 | Variable | Défaut | Rôle |
 |---|---|---|
-| `INTERNAL_SERVICE_TOKEN` | `dev-only-token` | Jeton partagé avec les Tech Lead. **À changer hors poste de dev** |
+| `INTERNAL_SERVICE_TOKEN` | *(aucune, obligatoire)* | Jeton partagé avec les Tech Lead. Sans lui, l'API refuse de démarrer |
 | `CONTRACT_DIR` | `docs/contracts/dev-data-v1` | Dossier du contrat (schémas et exemples) |
 | `CONTRACT_VERSION` | `1.0.0` | Version annoncée par l'API |
-| `MODEL_VERSION` | `rules-0.1.0` | Version du modèle annoncée |
+| `MODEL_VERSION` | `rules-0.2.0` | Version du modèle annoncée |
 
 Si le contrat est renommé (par exemple en `v1.0.0` dans `dev-data-v1`), il suffit de changer `CONTRACT_DIR` et `CONTRACT_VERSION`.
 
@@ -66,6 +66,7 @@ python -m venv .venv-api
 .venv-api\Scripts\activate
 pip install -r data/requirements-api.txt
 python -m pytest data/tests/test_api.py -q
+$env:INTERNAL_SERVICE_TOKEN = "mon-jeton-local"
 uvicorn data.src.api.main:app --reload --port 8000
 ```
 

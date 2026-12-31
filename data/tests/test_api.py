@@ -124,3 +124,97 @@ def test_bad_token_is_rejected():
 def test_latency_is_reported():
     body = client.post("/v1/score", json=load("score-request.bytemarket"), headers=HEADERS).json()
     assert 0 <= body["latencyMs"] < 150
+
+
+# --- Corrections de la revue de Ruben (PR 61) ---
+
+def test_invalid_date_is_rejected_on_score():
+    req = load("score-request.bytemarket") | {"timestampIso": "2026-13-45T99:00:00Z"}
+    r = client.post("/v1/score", json=req, headers=HEADERS)
+    assert r.status_code == 422
+    assert "timestampIso" in r.json()["detail"]
+
+
+def test_invalid_date_is_rejected_on_feedback():
+    fb = load("feedback-request.psp-captured") | {"occurredAt": "pas-une-date"}
+    r = client.post("/v1/feedback", json=fb, headers=HEADERS)
+    assert r.status_code == 422
+    assert "occurredAt" in r.json()["detail"]
+
+
+def test_errors_never_echo_the_received_value():
+    pan = "4111111111111111"
+    for req in (load("score-request.bytemarket") | {"pan": pan},
+                load("score-request.bytemarket") | {"cardBin6": pan}):
+        r = client.post("/v1/score", json=req, headers=HEADERS)
+        assert r.status_code == 422
+        assert pan not in r.text
+
+
+def test_api_refuses_to_start_without_token():
+    import os
+    import subprocess
+    import sys
+    env = {k: v for k, v in os.environ.items() if k != "INTERNAL_SERVICE_TOKEN"}
+    for value in (None, "", "   "):
+        if value is not None:
+            env["INTERNAL_SERVICE_TOKEN"] = value
+        p = subprocess.run([sys.executable, "-c", "import data.src.api.main"],
+                           cwd=main.REPO_ROOT, env=env, capture_output=True, text=True)
+        assert p.returncode != 0
+        assert "INTERNAL_SERVICE_TOKEN" in p.stderr
+
+
+def test_seller_must_belong_to_merchant():
+    req = copy.deepcopy(load("score-request.bytemarket"))
+    req["sellerSplits"][0]["sellerId"] = "merch_novatech_gear_house"
+    r = client.post("/v1/score", json=req, headers=HEADERS)
+    assert r.status_code == 422
+    assert "merch_novatech_gear_house" in r.json()["detail"]
+
+
+def test_same_currency_means_same_amount():
+    req = load("score-request.bytemarket") | {"settlementAmountCents": 12000}
+    assert client.post("/v1/score", json=req, headers=HEADERS).status_code == 422
+
+
+def test_cumulative_refund_cannot_be_lower_than_this_refund():
+    fb = load("feedback-request.partial-refund")
+    fb = fb | {"cumulativeRefundedCents": fb["refundAmountCents"] - 1}
+    assert client.post("/v1/feedback", json=fb, headers=HEADERS).status_code == 422
+
+
+def test_bad_token_is_rejected_on_feedback():
+    headers = HEADERS | {"Authorization": "Bearer mauvais-jeton"}
+    r = client.post("/v1/feedback", json=load("feedback-request.psp-captured"), headers=headers)
+    assert r.status_code == 401
+
+
+def test_feedback_sent_twice_is_stored_once():
+    fb = load("feedback-request.psp-captured") | {"feedbackId": "fb_" + "a" * 32}
+    before = len(main.FEEDBACKS)
+    for _ in range(2):
+        r = client.post("/v1/feedback", json=fb, headers=HEADERS)
+        assert r.status_code == 202
+    assert len(main.FEEDBACKS) == before + 1
+
+
+def obvious_fraud():
+    """Carte et IP étrangères, livraison ailleurs, rafale d'achats, achat sans compte."""
+    req = copy.deepcopy(load("score-request.bytemarket"))
+    req.update(ipCountry="NG", cardCountry="BR", shippingCountry="RU", velocityTx1h=8,
+               isGuestCheckout=True, buyerAccountAgeDays=None)
+    return req
+
+
+def test_obvious_fraud_goes_above_refusal_threshold():
+    body = client.post("/v1/score", json=obvious_fraud(), headers=HEADERS).json()
+    assert body["globalScore"] >= 85
+    assert "CONSISTENT_GEO" not in body["reasonCodes"]
+    assert "LOW_VELOCITY" not in body["reasonCodes"]
+
+
+def test_single_alert_goes_to_manual_review_zone():
+    req = load("score-request.bytemarket") | {"ipCountry": "DE"}
+    body = client.post("/v1/score", json=req, headers=HEADERS).json()
+    assert 30 < body["globalScore"] < 85

@@ -10,6 +10,7 @@ Usage, depuis la racine du dépôt, avec l'API lancée :
     python data/scripts/mesure_vitesse_api.py --url http://localhost:8000 --nombre 1000
 """
 import argparse
+import os
 import asyncio
 import copy
 import json
@@ -94,7 +95,8 @@ async def mesurer(url, jeton, nombre, rythme):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--url", default="http://localhost:8000")
-    parser.add_argument("--jeton", default="dev-only-token")
+    parser.add_argument("--jeton", default=os.getenv("INTERNAL_SERVICE_TOKEN", ""),
+                        help="jeton de l'API (par défaut : INTERNAL_SERVICE_TOKEN)")
     parser.add_argument("--nombre", type=int, default=1000)
     parser.add_argument("--rythme", type=float, default=50, help="requêtes par seconde")
     parser.add_argument("--sortie", help="fichier JSON où écrire les résultats")

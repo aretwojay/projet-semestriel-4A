@@ -18,7 +18,7 @@ def seller_score(seller, today):
     age_days = (today - date.fromisoformat(seller["sellerOnboardedAt"][:10])).days
     if age_days < 30:
         return 80, ["NEW_SELLER_HIGH_VOLUME", "HIGH_SELLER_RISK"]
-    if age_days < 60:
+    if age_days < 90:
         return 60, ["NEW_SELLER_HIGH_VOLUME"]
     return 10, []
 

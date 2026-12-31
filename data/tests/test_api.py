@@ -247,6 +247,18 @@ def test_weak_signals_alone_stay_acceptable():
         assert r.json()["globalScore"] <= 30
 
 
+@pytest.mark.parametrize("onboarded, expected", [
+    ("2026-11-20", 80),  # 11 jours
+    ("2026-09-17", 60),  # 75 jours
+    ("2026-09-02", 10),  # 90 jours
+])
+def test_recent_seller_is_risky_for_90_days(onboarded, expected):
+    req = copy.deepcopy(load("score-request.bytemarket"))  # paiement du 2026-12-01
+    req["sellerSplits"][0]["sellerOnboardedAt"] = f"{onboarded}T09:00:00.000Z"
+    body = client.post("/v1/score", json=req, headers=HEADERS).json()
+    assert body["featureScores"]["seller_risk"] == expected
+
+
 def test_low_velocity_needs_both_counters():
     req = load("score-request.bytemarket")
     for missing in ("velocityTx1h", "velocityTx24h"):

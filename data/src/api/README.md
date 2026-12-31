@@ -29,7 +29,7 @@ Les erreurs suivent le format Problem Details du contrat : `type`, `title`, `sta
 
 ## Ce qui reste provisoire
 
-- **Le score** (`scoring.py`) : des règles simples (pays différents, rafale d'achats, compte récent, vendeur récent...). Le score global suit la famille la plus risquée, plus 10 points par alerte forte en plus : une fraude évidente dépasse 85, un paiement normal, un achat sans compte ou une commande de 500 à 999 restent sous 30. Le vrai modèle de Youss le remplacera (carte S2-10) avec la même entrée et la même sortie.
+- **Le score** (`scoring.py`) : des règles simples (pays différents, rafale d'achats, compte récent, vendeur récent...). Le score global suit la famille la plus risquée, plus 10 points par alerte forte en plus : une fraude évidente dépasse 85, un paiement normal, un achat sans compte ou une commande de 500 à 999 restent sous 30. Un vendeur vaut 80 s'il est inscrit depuis moins de 30 jours, 60 jusqu'à 90 jours. Le vrai modèle de Youss le remplacera (carte S2-10) avec la même entrée et la même sortie.
 - **Le journal** (`SCORINGS` et `FEEDBACKS` dans `main.py`) : en mémoire, il est perdu à l'arrêt. Il ira dans la base PostgreSQL Data (carte S2-01).
 - `modelVersion` vaut `rules-0.1.0` tant que le vrai modèle n'est pas branché.
 

@@ -29,7 +29,7 @@ Les erreurs suivent le format Problem Details du contrat : `type`, `title`, `sta
 
 ## Ce qui reste provisoire
 
-- **Le score** (`scoring.py`) : des règles simples (pays différents, rafale d'achats, compte récent, vendeur récent...). Le score global suit la famille la plus risquée, plus 10 points par alerte forte en plus : une fraude évidente dépasse 85, un paiement normal reste sous 30. Le vrai modèle de Youss le remplacera (carte S2-10) avec la même entrée et la même sortie.
+- **Le score** (`scoring.py`) : des règles simples (pays différents, rafale d'achats, compte récent, vendeur récent...). Le score global suit la famille la plus risquée, plus 10 points par alerte forte en plus : une fraude évidente dépasse 85, un paiement normal, un achat sans compte ou une commande de 500 à 999 restent sous 30. Le vrai modèle de Youss le remplacera (carte S2-10) avec la même entrée et la même sortie.
 - **Le journal** (`SCORINGS` et `FEEDBACKS` dans `main.py`) : en mémoire, il est perdu à l'arrêt. Il ira dans la base PostgreSQL Data (carte S2-01).
 - `modelVersion` vaut `rules-0.1.0` tant que le vrai modèle n'est pas branché.
 
@@ -42,7 +42,7 @@ Les erreurs suivent le format Problem Details du contrat : `type`, `title`, `sta
 | `scoring.py` | Score provisoire par règles |
 | `Dockerfile` | Image Docker de l'API |
 | `../../requirements-api.txt` | Dépendances, versions figées |
-| `../../tests/test_api.py` | 20 tests : exemples du contrat, erreurs, paiement normal et suspect |
+| `../../tests/test_api.py` | Tests : exemples du contrat, erreurs, invariants, jeton, score |
 | `../../scripts/mesure_vitesse_api.py` | Mesure de vitesse (p95, p99, erreurs) à 50 requêtes/s |
 | `MESURES-VITESSE.md` | Seuils du contrat, méthode et résultats des mesures (S2-11) |
 

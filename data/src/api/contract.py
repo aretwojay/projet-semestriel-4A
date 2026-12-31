@@ -7,6 +7,7 @@ Les messages d'erreur citent le champ et la règle, jamais la valeur reçue :
 une valeur peut être une donnée sensible envoyée par erreur (numéro de carte...).
 """
 import json
+import re
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -41,8 +42,9 @@ def describe(error):
     where = "/".join(str(p) for p in error.path) or "message"
     if error.validator == "additionalProperties" and isinstance(error.instance, dict):
         allowed = set(error.schema.get("properties", {}))
-        extra = ", ".join(sorted(k for k in error.instance if k not in allowed))
-        return f"{where} : champ(s) non autorisé(s) : {extra}"
+        # Le nom du champ vient de l'émetteur : on ne le cite que s'il n'a que des lettres.
+        extra = sorted(k for k in error.instance if k not in allowed and re.fullmatch("[A-Za-z_]{1,40}", k))
+        return f"{where} : champ(s) non autorisé(s)" + (f" : {', '.join(extra)}" if extra else "")
     if error.validator == "required":
         missing = [k for k in error.validator_value if k not in error.instance]
         return f"{where} : champ(s) obligatoire(s) manquant(s) : {', '.join(missing)}"

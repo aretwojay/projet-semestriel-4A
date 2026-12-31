@@ -218,3 +218,38 @@ def test_single_alert_goes_to_manual_review_zone():
     req = load("score-request.bytemarket") | {"ipCountry": "DE"}
     body = client.post("/v1/score", json=req, headers=HEADERS).json()
     assert 30 < body["globalScore"] < 85
+
+
+@pytest.mark.parametrize("pan", ["4111111111111111", "4111-1111-1111-1111", "4111 1111 1111 1111"])
+def test_card_number_as_field_name_or_header_is_not_repeated(pan):
+    req = load("score-request.bytemarket")
+    r = client.post("/v1/score", json=req | {pan: "x"}, headers=HEADERS)
+    assert r.status_code == 422
+    assert pan not in r.text
+    # Dans l'en-tête, que l'erreur vienne de l'en-tête lui-même ou du message.
+    r = client.post("/v1/score", json=req | {"cvv": "x"}, headers=HEADERS | {"X-Correlation-Id": pan})
+    assert r.status_code in (400, 422)
+    assert pan not in r.text
+
+
+def with_amount(cents):
+    req = copy.deepcopy(load("score-request.bytemarket"))
+    req["sellerSplits"][0]["grossCents"] += cents - req["amountCents"]
+    return req | {"amountCents": cents, "settlementAmountCents": cents}
+
+
+def test_weak_signals_alone_stay_acceptable():
+    """Seuil d'acceptation donné en exemple par le contrat : 30."""
+    guest = {"isGuestCheckout": True, "buyerAccountAgeDays": None}
+    for req in (load("score-request.novatech-guest-checkout"), with_amount(60000), with_amount(60000) | guest):
+        r = client.post("/v1/score", json=req, headers=HEADERS)
+        assert r.status_code == 200, r.text
+        assert r.json()["globalScore"] <= 30
+
+
+def test_low_velocity_needs_both_counters():
+    req = load("score-request.bytemarket")
+    for missing in ("velocityTx1h", "velocityTx24h"):
+        partial = {k: v for k, v in req.items() if k != missing}
+        assert "LOW_VELOCITY" not in client.post("/v1/score", json=partial, headers=HEADERS).json()["reasonCodes"]
+    assert "LOW_VELOCITY" in client.post("/v1/score", json=req, headers=HEADERS).json()["reasonCodes"]

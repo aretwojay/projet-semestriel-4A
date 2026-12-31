@@ -37,6 +37,9 @@ FEEDBACKS = {}
 
 def error(status, slug, detail, corr):
     """Erreur au format Problem Details du contrat."""
+    # Un X-Correlation-Id invalide, ou qui ressemble à un numéro de carte, n'est pas recopié.
+    if not CORRELATION_ID.match(corr) or re.fullmatch(r"\d{13,19}", re.sub("[-_]", "", corr)):
+        corr = ""
     body = {"type": f"https://byte.dev/problems/{slug}", "title": slug,
             "status": status, "detail": detail, "correlationId": corr}
     return JSONResponse(body, status_code=status, media_type="application/problem+json")

@@ -27,7 +27,8 @@ def score(req):
     today = date.fromisoformat(req["timestampIso"][:10])
     codes = []
 
-    amount = 60 if req["amountCents"] >= 50000 else 10
+    # Signal faible dès 500, alerte forte dès 1 000 (paniers moyens : 89 et 129 EUR).
+    amount = 60 if req["amountCents"] >= 100000 else 25 if req["amountCents"] >= 50000 else 10
     if amount > 10:
         codes.append("AMOUNT_ABOVE_MERCHANT_AVG")
 
@@ -54,7 +55,7 @@ def score(req):
         codes.append("HIGH_VELOCITY_CARD")
 
     new_account = req["isGuestCheckout"] or req["buyerAccountAgeDays"] < 7
-    history = 45 if new_account else 10
+    history = 25 if new_account else 10  # signal faible : ne suffit pas pour une revue
     if new_account:
         codes.append("NEW_ACCOUNT")
 
@@ -79,7 +80,8 @@ def score(req):
     # Signaux rassurants, seulement s'ils sont vrais.
     if req["ipCountry"] == req["billingCountry"] == req["cardCountry"] == req["shippingCountry"]:
         codes.append("CONSISTENT_GEO")
-    if tx_1h <= 1 and tx_24h < 10:
+    counters_sent = req.get("velocityTx1h") is not None and req.get("velocityTx24h") is not None
+    if counters_sent and tx_1h <= 1 and tx_24h < 10:
         codes.append("LOW_VELOCITY")
 
     return {

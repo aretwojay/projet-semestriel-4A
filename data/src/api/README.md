@@ -1,6 +1,6 @@
 # API de scoring Data (squelette)
 
-Cartes Trello : **S1-06** (dépôt du moteur) et **S1-12** (première API de test). Responsable : Bako.
+Cartes Trello : **S1-06** (dépôt du moteur) et **S1-12** (première API de test).
 
 ## À quoi sert cette API
 

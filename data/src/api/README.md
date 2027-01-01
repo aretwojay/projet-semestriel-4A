@@ -31,7 +31,7 @@ Les erreurs suivent le format Problem Details du contrat : `type`, `title`, `sta
 
 - **Le score** (`scoring.py`) : des règles simples (pays différents, rafale d'achats, compte récent, vendeur récent...). Le score global suit la famille la plus risquée, plus 10 points par alerte forte en plus : une fraude évidente dépasse 85, un paiement normal, un achat sans compte ou une commande de 500 à 999 restent sous 30. Un vendeur vaut 80 s'il est inscrit depuis moins de 30 jours, 60 jusqu'à 90 jours. Le vrai modèle de Youss le remplacera (carte S2-10) avec la même entrée et la même sortie.
 - **Le journal** (`SCORINGS` et `FEEDBACKS` dans `main.py`) : en mémoire, il est perdu à l'arrêt. Il ira dans la base PostgreSQL Data (carte S2-01).
-- `modelVersion` vaut `rules-0.1.0` tant que le vrai modèle n'est pas branché.
+- `modelVersion` vaut `rules-0.2.0` tant que le vrai modèle n'est pas branché.
 
 ## Les fichiers
 
@@ -56,6 +56,52 @@ Les erreurs suivent le format Problem Details du contrat : `type`, `title`, `sta
 | `MODEL_VERSION` | `rules-0.2.0` | Version du modèle annoncée |
 
 Si le contrat est renommé (par exemple en `v1.0.0` dans `dev-data-v1`), il suffit de changer `CONTRACT_DIR` et `CONTRACT_VERSION`.
+
+## Brancher l'API côté Dev
+
+Pour remplacer `fraud-mock`. Pas besoin de la base ni du modèle Data : l'API répond déjà avec les règles.
+
+**1. Lancer** (depuis la racine du dépôt) :
+
+```bash
+docker build -f data/src/api/Dockerfile -t byte-fraud-engine .
+docker run --rm -p 8000:8000 -e INTERNAL_SERVICE_TOKEN=dev_only_internal_service_token_change_me byte-fraud-engine
+curl http://localhost:8000/health
+```
+
+Port 8000 déjà pris : `-p 8001:8000`. Sous Windows : `curl.exe`.
+
+**2. Dans votre `.env`** :
+
+```
+FRAUD_ENGINE_URL=http://localhost:8000
+INTERNAL_SERVICE_TOKEN=dev_only_internal_service_token_change_me
+```
+
+Si votre API tourne dans Docker : `FRAUD_ENGINE_URL=http://host.docker.internal:8000`.
+
+**3. Tester un score** :
+
+```bash
+curl -X POST http://localhost:8000/v1/score \
+  -H "Authorization: Bearer dev_only_internal_service_token_change_me" \
+  -H "X-Correlation-Id: corr_demo_0001" \
+  -H "Content-Type: application/json" \
+  --data @docs/contracts/dev-data-v1/examples/score-request.bytemarket.json
+```
+
+Réponse `200` avec `globalScore`, `featureScores`, `sellerRiskScores`, `reasonCodes` et `scoringId` (à renvoyer dans `/v1/feedback`, réponse `202`).
+
+**Erreurs**
+
+| Code | Cause |
+|---|---|
+| `400` | JSON illisible ou `X-Correlation-Id` absent |
+| `401` | Mauvais jeton |
+| `422` | Message hors contrat (champ manquant, champ interdit comme `pan`) |
+| `5xx` ou pas de réponse | Moteur indisponible : mode dégradé |
+
+**Côté Dev** : coupure à 250 ms ; en cas de timeout ou de `5xx`, appliquer `degradedFallbackDecision` (`MANUAL_REVIEW` par défaut) puis envoyer le feedback avec `degradedMode: true` (exemple `feedback-request.degraded-mode.json`). Mesuré à 50 requêtes/s avec Docker : p99 de 84 ms (voir `MESURES-VITESSE.md`).
 
 ## Lancer en local (Windows)
 

@@ -24,6 +24,22 @@ jobs:
       - run: npm run build --workspace=@byte/api
       - run: npm test --workspace=@byte/api -- --coverage
 
+      
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck --workspace=@byte/web
+      - run: npm run format:check --workspace=@byte/web
+      - run: npm test --workspace=@byte/web
+      - run: npm run build --workspace=@byte/web    
+
   contracts:
     runs-on: ubuntu-latest
     timeout-minutes: 5
